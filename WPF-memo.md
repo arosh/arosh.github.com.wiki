@@ -246,3 +246,57 @@ namespace Image
     }
 }
 ```
+
+## Graphics
+
+```xml
+<Window x:Class="Graphics.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MainWindow" Height="350" Width="525">
+    
+    <!--
+    WPFにおけるグラフィックスのお勉強
+    
+    Shapeの具象クラス
+    
+    * Ellipse 楕円
+    * Rectangle 短形（長方形）
+    * Line 直線
+    * Polyline 連続直線
+    * Path パス（Geometryと一緒に使う）
+    * Polygon 多角形
+    
+    Shapeはそのまま置ける
+    
+    Geometryは図形のみ。（色や線の太ささえ書けない）
+    Pathの中に（キャンバス的に）Geometry～クラスを置ける
+    
+    PathGeometryは複雑な図形を書くための？もの。
+    PathGeometry.Figure内に、
+    * LineSegment
+    * PolyLineSegment
+    * ArcSegment
+    * BezierSegment
+    * PolyBezierSegment
+    などの直線がかけるデータがある
+    -->
+    <Canvas>
+        <Path Fill="Red" Stroke="Black" StrokeThickness="4">
+            <Path.Data>
+                <PathGeometry>
+                    <PathGeometry.Figures>
+                        <PathFigure StartPoint="0,0" IsClosed="True">
+                            <PathFigure.Segments>
+                                <LineSegment Point="0,300" />
+                                <LineSegment Point="400,300" />
+                                <LineSegment Point="400,0" />
+                            </PathFigure.Segments>
+                        </PathFigure>
+                    </PathGeometry.Figures>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </Canvas>
+</Window>
+```
