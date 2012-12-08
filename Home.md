@@ -5,3 +5,11 @@ Gistに貼り付けていたものをまとめました
 * [scala-ioのためのbuild.sbt(Scala2.9用)](https://github.com/arosh/arosh.github.com/wiki/build.sbt-for-scala-io)
 * [com.twitter.util.Evalのサンプル](https://github.com/arosh/arosh.github.com/wiki/example-for-com.twitter.util.Eval)
 * [lift-jsonとDispatchのサンプル](https://github.com/arosh/arosh.github.com/wiki/example-for-lift-json-and-dispatch)
+* [Scala 2.10 future sample](https://github.com/arosh/arosh.github.com/wiki/Scala-2.10-future-sample)
+* [scala useful methods](https://github.com/arosh/arosh.github.com/wiki/scala-useful-methods)
+
+## アルゴリズム関係
+
+* [与えられた点は三角形内部に存在するか？](https://github.com/arosh/arosh.github.com/wiki/AOJ-0012-A-Point-in-a-Triangle)
+* [CCW関数実例](https://github.com/arosh/arosh.github.com/wiki/AOJ-0035-Is-it-Convex%3F)
+* [難しめのBFS](https://github.com/arosh/arosh.github.com/wiki/AOJ-1046-Ghost-Buster!)
