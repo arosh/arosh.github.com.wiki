@@ -10,6 +10,8 @@ Gistに貼り付けていたものをまとめました
 
 ## アルゴリズム関係
 
+* [TopCoderのテンプレート](https://github.com/arosh/arosh.github.com/wiki/template-for-topcoder-srm)
+* [Prim法](https://github.com/arosh/arosh.github.com/wiki/Prim)
 * [与えられた点は三角形内部に存在するか？](https://github.com/arosh/arosh.github.com/wiki/AOJ-0012-A-Point-in-a-Triangle)
 * [CCW関数実例](https://github.com/arosh/arosh.github.com/wiki/AOJ-0035-Is-it-Convex%3F)
 * [難しめのBFS](https://github.com/arosh/arosh.github.com/wiki/AOJ-1046-Ghost-Buster!)
