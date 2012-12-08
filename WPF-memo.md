@@ -1,6 +1,6 @@
 ## Panel
 
-```mxml
+```xml
 <Window x:Class="Tutrial.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -150,7 +150,7 @@
 
 ## Image
 
-```mxml
+```xml
 <Window x:Class="Image.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -199,7 +199,7 @@
 </Window>
 ```
 
-```cs
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Linq;
