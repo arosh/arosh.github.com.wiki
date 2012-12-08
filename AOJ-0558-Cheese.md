@@ -1,4 +1,4 @@
-```scala
+```cpp
 #include <cstdio>
 #include <queue>
 #include <utility>
