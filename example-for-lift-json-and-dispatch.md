@@ -1,3 +1,7 @@
+### 今ならjson4sを使ったほうがいいです
+
+参考: [lift-jsonの代わりにjson4sを使うべき？ - scalaとか・・・](http://d.hatena.ne.jp/xuwei/20121101/1351721889)
+
 ```scala
 import net.liftweb.json._
 import dispatch._
