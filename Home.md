@@ -7,6 +7,7 @@ Gistに貼り付けていたものをまとめました
 * [lift-jsonとDispatchのサンプル](https://github.com/arosh/arosh.github.com/wiki/example-for-lift-json-and-dispatch)
 * [Scala 2.10 future sample](https://github.com/arosh/arosh.github.com/wiki/Scala-2.10-future-sample)
 * [scala useful methods](https://github.com/arosh/arosh.github.com/wiki/scala-useful-methods)
+* [モナドに関する殴り書き](https://github.com/arosh/arosh.github.com/wiki/scala-haskell-monad)
 
 ## アルゴリズム関係
 
@@ -15,3 +16,7 @@ Gistに貼り付けていたものをまとめました
 * [与えられた点は三角形内部に存在するか？](https://github.com/arosh/arosh.github.com/wiki/AOJ-0012-A-Point-in-a-Triangle)
 * [CCW関数実例](https://github.com/arosh/arosh.github.com/wiki/AOJ-0035-Is-it-Convex%3F)
 * [難しめのBFS](https://github.com/arosh/arosh.github.com/wiki/AOJ-1046-Ghost-Buster!)
+
+## その他
+
+* [gnome terminalでフォントを設定できない](https://github.com/arosh/arosh.github.com/wiki/gnome-terminal%E3%81%A7%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84)
