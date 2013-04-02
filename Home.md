@@ -16,6 +16,7 @@ Gistに貼り付けていたものをまとめました
 * [与えられた点は三角形内部に存在するか？](https://github.com/arosh/arosh.github.com/wiki/AOJ-0012-A-Point-in-a-Triangle)
 * [CCW関数実例](https://github.com/arosh/arosh.github.com/wiki/AOJ-0035-Is-it-Convex%3F)
 * [強連結成分分解](https://github.com/arosh/arosh.github.com/wiki/StronglyConnectedComponent)
+* [Union Find](https://github.com/arosh/arosh.github.com/wiki/UnionFind)
 
 ## その他
 
