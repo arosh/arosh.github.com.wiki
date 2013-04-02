@@ -1,3 +1,4 @@
+```cpp
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -35,3 +36,4 @@ $TESTCODE$
 
 $DEFAULTMAIN$
 $ENDCUT$
+```
