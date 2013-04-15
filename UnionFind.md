@@ -25,5 +25,11 @@ struct UnionFind {
     int size(int x) {
         return -par[root(x)];
     }
+
+    int distinct() {
+        int res = 0;
+        for(int i = 0; i < (int)par.size(); i++) res += (par[i] < 0);
+        return res;
+    }
 };
 ```
