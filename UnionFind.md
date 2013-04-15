@@ -15,7 +15,7 @@ struct UnionFind {
         return root(x) == root(y);
     }
 
-    void unite(int x, int y) {
+    void merge(int x, int y) {
         x = root(x), y = root(y);
         if(x != y) {
             par[x] += par[y]; par[y] = x;
