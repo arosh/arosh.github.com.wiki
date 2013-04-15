@@ -1,5 +1,4 @@
-```scala
-#include <algorithm>
+```cpp
 #include <vector>
 using namespace std;
 
@@ -19,7 +18,6 @@ struct UnionFind {
     void unite(int x, int y) {
         x = root(x), y = root(y);
         if(x != y) {
-            if(size(x) < size(y)) swap(x, y);
             par[x] += par[y]; par[y] = x;
         }
     }
