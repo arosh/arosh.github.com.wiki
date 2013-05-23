@@ -18,6 +18,7 @@ Gistに貼り付けていたものをまとめました
 * [強連結成分分解](https://github.com/arosh/arosh.github.com/wiki/StronglyConnectedComponent)
 * [Union Find](https://github.com/arosh/arosh.github.com/wiki/UnionFind)
 * [困ったときの解法メモ](https://github.com/arosh/arosh.github.com/wiki/%E5%9B%B0%E3%81%A3%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AE%E8%A7%A3%E6%B3%95%E3%83%A1%E3%83%A2)
+* [二分探索の練習](https://gist.github.com/arosh/5364486)
 
 ## その他
 
