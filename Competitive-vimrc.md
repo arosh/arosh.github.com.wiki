@@ -1,4 +1,4 @@
-```
+```viml
 set nu                  " number
 " syntax on
 " filetype plugin indent on
