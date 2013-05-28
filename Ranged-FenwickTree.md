@@ -9,10 +9,11 @@
 
 #### add(l, r, x)
 
-bit0.add(l, -x * l);
-bit1.add(l, x);
-bit0.add(r, x * r);
-bit1.add(r, -x);
+* bit0.add(l, -x * l);
+* bit1.add(l, x);
+* bit0.add(r, x * r);
+* bit1.add(r, -x);
 
 #### sum(l, r)
-bit0.sum(r) + r*bit1.sum(r) - bit0.sum(l) - l*bit1.sum(l);
+
+* bit0.sum(r) + r*bit1.sum(r) - bit0.sum(l) - l*bit1.sum(l);
