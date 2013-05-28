@@ -2,8 +2,9 @@
 
 以下のような操作を実装したBITを2つ作り、bit0、bit1とします。
 
-bit::add(i,x) → 0-indexedでのi番目の要素にxを足す
-bit::sum(i) → [0, i) の合計を返す
+* bit::add(i,x) → 0-indexedでのi番目の要素にxを足す
+* bit::sum(i) → [0, i) の合計を返す
+
 次に、区間に対する操作を実装した関数を実装します。[l, r)にxを足す関数をadd(l, r, x)、[l, r)の和を計算する関数をsum(l, r)とします。
 
 ## add(l, r, x)
