@@ -1,8 +1,10 @@
 ```cpp
 #include <vector>
+#include <algorithm>
 
 using namespace std;
 
+#define REP(i,n) for(int i = 0; i < (int)n; ++i)
 #define FOR(it,c) for(__typeof((c).begin()) it = (c).begin(); it != (c).end(); ++it)
 
 struct Graph {
