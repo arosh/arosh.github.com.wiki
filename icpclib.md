@@ -1,0 +1,472 @@
+## テンプレート
+
+### .vimrc
+
+```vimrc
+set nu              	" number
+" syntax on
+" filetype plugin indent on
+set ts=4 sw=4 sts=4 et  " tabstop shiftwidth softtabstop expandtab
+set is hls ic       	" incsearch hlsearch ignorecase
+set sm mat=0        	" showmatch matchtime=0
+```
+
+### Makefile
+
+```
+CXXFLAGS = -O2 -g -Wall -Wextra -Wfloat-equal -Wshadow -ftrapv
+LDLIBS = -lm
+```
+
+### 基本
+
+```cpp
+template <class T, class U>
+T lexical_cast(const U& from) {
+    stringstream ss;
+    ss << from;
+    T to;
+    ss >> to;
+    return to;
+}
+
+string fill_zero(int num, int len) {
+    char str[80];
+    sprintf(str, "%0*d", len, num);
+    return string(str);
+}
+```
+
+### STL
+
+```cpp
+vector<int> v;
+v.erase(remove(v.begin(), v.end()), v.end());
+v.erase(unique(v.begin(), v.end()), v.end());
+rotate(v.begin(), v.begin() + 2, v.end());
+```
+
+### 文字列の基本操作
+
+```cpp
+vector<string> splitAll(string s, string t) {
+    vector<string> v;
+    for(int p = 0; (p = s.find(t)) != string::npos; ) {
+   	 v.push_back(s.substr(0, p));
+   	 s = s.substr(p + t.size());
+    }
+    v.push_back(s);
+    return v;
+}
+
+string replaceAll(string s, string f, string t) {
+    string r;
+    for(int p = 0; (p = s.find(f)) != string::npos; ) {
+   	 r += substr(0, p) + t;
+   	 s = s.substr(p + f.size());
+    }
+    return r + s;
+}
+```
+
+## データ構造
+
+### UnionFind
+
+```cpp
+struct UnionFind {
+    vector<int> data;
+    UnionFind(int v) : data(v, -1) { }
+
+    int root(int x) {
+        return par[x] < 0 ? x : data[x] = root(data[x]);
+    }
+
+    bool same(int x, int y) {
+        return root(x) == root(y);
+    }
+
+    void merge(int x, int y) {
+        x = root(x), y = root(y);
+        if(x != y) {
+            data[x] += data[y]; data[y] = x;
+        }
+    }
+
+    int size(int x) {
+        return -data[root(x)];
+    }
+
+    int distinct() {
+        int res = 0;
+        for(int i = 0; i < (int)data.size(); i++) res += (data[i] < 0);
+        return res;
+    }
+}
+```
+
+### BinaryIndexTree
+
+* 区間の和、および値の更新が O(log n) で行える
+* 節点はすべての値の合計を持つことになるので、桁あふれしないかどうか検討せよ (typedefしたほうがいいかも？)
+* 蟻本の実装は閉区間だが、この実装は半開区間である
+
+#### 区間に対するクエリ
+
+```cpp
+struct BIT {
+    int n;
+    vector<int> data;
+
+    BIT(int size) : n(size), data(n+1, 0) { }
+
+    void add(int k, int a) {
+        k++;
+        while(k <= n) data[k] += a, k += (k & -k);
+    }
+
+    // [0, i) の和(半開区間に注意)
+    int sum(int k) {
+        int s = 0;
+        while(k > 0) s += data[k], k -= (k & -k);
+        return s;
+    }
+
+    void update(int k, int a) {
+        int p = sum(k + 1) - sum(k);
+        add(k, -p);
+        add(k, a);
+    }
+};
+```
+
+##### add(l, r, x) // [l,r)にxを足す
+
+```cpp
+* bit0.add(l, -x * l);
+* bit1.add(l, x);
+* bit0.add(r, x * r);
+* bit1.add(r, -x);
+```
+
+##### sum(l, r) // [l, r)の和を計算
+
+```cpp
+bit0.sum(r) + r*bit1.sum(r) - bit0.sum(l) - l*bit1.sum(l);
+```
+
+### RangeMinimumQuery
+
+```
+// 節点の数はn-1個！
+
+const int inf = (int)1e9;
+
+struct RMQ {
+    vector<int> data;
+    int n;
+
+    RMQ(int size) {
+        n = 1;
+        while(n < size) n *= 2;
+        data = vector<int>(2*n-1, inf);
+    }
+
+    // 0オリジンでk番目の要素をaに変更する
+    void update(int k, int a) {
+        k += n-1;
+        data[k] = a;
+        while(k > 0) {
+            k = (k-1)/2;
+            data[k] = min(data[2*k+1], data[2*k+2]);
+        }
+    }
+
+    // minimum [a, b)
+    int q(int a, int b) {
+        return subq(a, b, 0, 0, n);
+    }
+
+    int subq(int a, int b, int k, int l, int r) {
+        if(r <= a || b <= l) return inf;
+
+        if(a <= l && r <= b) return data[k];
+        else return min(subq(a, b, 2*k+1, l, (l+r)/2), subq(a, b, 2*k+2, (l+r)/2, r));
+    }
+};
+```
+
+## グラフ理論
+
+### オイラー閉路・ハミルトン閉路
+
+* すべての辺を1度だけ通る閉路 → オイラー閉路
+* すべての頂点を1度だけ通る閉路 → ハミルトン閉路
+
+### 無向グラフのオイラー路問題 (ケーニヒスベルクの問題)
+
+* 始点と終点が同じ → グラフが連結で、すべての頂点の次数が偶数
+* 始点と終点が異なる → グラフが連結で、始点と終点の次数が奇数で、その他は偶数
+
+### 有向グラフのオイラー路問題 (ケーニヒスベルクの問題)
+
+* 始点と終点が同じ → グラフが連結で、すべての頂点について入次数と出次数が同じ
+* 始点と終点が異なる → ？
+
+### PrimとKruskal
+
+* Primは最小全域**木**を求めるアルゴリズム
+* Kruskalは最小全域**森**を求めるアルゴリズム
+
+### グラフの最短経路復元
+
+```cpp
+Const int INF = (int)1e9;
+typedef pair<int, int> P;
+
+struct Edge {
+    int to, cost;
+    Edge(int t, int c) : to(t), cost(c) { }
+};
+
+pair<int, vector<int> > dijkstra_with_route(const vector<vector<Edge> > &edges, const int from, const int to) {
+    vector<int> dist(edges.size(), INF);
+    vector<int> prev(edges.size(), -1);
+
+    priority_queue<P, vector<P>, greater<P> > Q;
+    Q.push(P(0, from));
+    dist[from] = 0;
+
+    while(!Q.empty()) {
+        P p = Q.top(); Q.pop();
+        int v = p.second;
+        int d = p.first;
+        if(v == to) break;
+        if(d > dist[v]) continue;
+        for(int i = 0; i < (int)edges[v].size(); i++) {
+            Edge e = edges[v][i];
+            int c = d + e.cost;
+            if(c < dist[e.to]) {
+                dist[e.to] = c;
+                Q.push(P(c, e.to));
+                prev[e.to] = v;
+            }
+        }
+    }
+
+    vector<int> res;
+    int u = to;
+    while(u != from) {
+        res.push_back(u);
+        u = prev[u];
+    }
+    res.push_back(from);
+    reverse(res.begin(), res.end());
+    return make_pair(dist[to], res);
+}
+```
+
+### 巡回セールスマン問題
+
+v = 0 からはじまり、v = 0で終わるとき
+
+```cpp
+const int MAX_N = 16;
+const int inf = (int)1e9;
+
+int d[MAX_N][MAX_N];
+int dp[MAX_N][1 << MAX_N];
+
+int tsp(int v, int b) {
+    if(dp[v][b] != -1) return dp[v][b];
+    // 全ての頂点を経由し、戻ってきた
+    if(b == (1 << N) - 1 && v == 0) return 0;
+
+    int res = inf;
+    for(int i = 0; i < N; i++) {
+        if(b & (1 << i)) continue;
+        res = min(res, tsp(b | (1 << i), i) + d[v][i]);
+    }
+    return dp[v][b] = res;
+}
+
+int solve() {
+    memset(dp, -1, sizeof(dp));
+    return tsp(0, 0); // 呼び出し注意！
+}
+```
+
+## 構文解析
+
+### 再帰下降型パーサー
+
+res_t の決め方に注意しよう
+
+```cpp
+using namespace std;
+typedef string::const_iterator iter;
+typedef int res_t;
+
+res_t expr(iter &p);
+res_t term(iter& p);
+res_t factor(iter& p);
+res_t elem(iter& p);
+
+res_t expr(iter& p) {
+    res_t r = term(p);
+    while(true) {
+        if(*p == '+') {
+            ++p;
+            r += term(p);
+        }
+        else if(*p == '-') {
+            ++p;
+            r += term(p);
+        }
+        else {
+            break;
+        }
+    }
+    return r;
+}
+
+res_t term(iter& p) {
+    res_t r = factor(p);
+    while(true) {
+        if(*p == '*') {
+            ++p;
+            r *= term(p);
+        }
+        else if(*p == '/') {
+            ++p;
+            r /= term(p);
+        }
+        else {
+            break;
+        }
+    }
+    return r;
+}
+
+res_t factor(iter& p) {
+    if(*p == '(') {
+        ++p;
+        res_t r = expr(p);
+        ++p;
+        return r;
+    }
+    
+    return elem(p);
+}
+
+res_t elem(iter& p) {
+    int r = 0;
+    while(isdigit(*p)) {
+        r *= 10;
+        r += *p -'0';
+    }
+    return r;
+}
+```
+
+## サイコロ
+
+もっと複雑な構造物の場合は、面の移動を配列に全列挙したほうが結果的に楽に書けるかも？
+
+```cpp
+enum FACE { TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT };
+
+template<typename T>
+struct Dice {
+    T var[6]; int id[6];
+    Dice() {
+        id[0] = TOP, id[1] = FRONT, id[2] = LEFT;
+        id[3] = RIGHT, id[4] = BACK, id[5] = BOTTOM;
+    }
+    T& operator[] (FACE f) { return var[id[f]]; }
+    const T& operator[] (FACE f) const { return var[id[f]]; }
+    bool operator ==(const Dice<T>& a) const {
+        const Dice<T>& b = *this;
+        for(int i = 0; i < 6; i++) {
+            if(a[i] != b[i]) return false;
+        }
+        return true;
+    }
+    // a -> b, b -> c, c -> d, d -> a
+    void roll(FACE a, FACE b, FACE c, FACE d) {
+        int value = id[d];
+        id[d] = id[c], id[c] = id[b], id[b] = id[a], id[a] = value;
+    }
+    // FRONTがRIGHTに移動する
+    void roll_r() { roll(FRONT, RIGHT, BACK, LEFT); }
+    // FRONTがTOPに移動する
+    void roll_u() { roll(FRONT, TOP, BACK, BOTTOM); }
+    // TOP, RIGHT, BOTTOM, LEFTが時計回りに移動する
+    void roll_c() { roll(TOP, RIGHT, BOTTOM, LEFT); }
+    // roll_rとroll_uを交互に行いながら、毎回roll_cを4回行う
+    bool eq(const Dice& d) {
+        for(int k = 0; k < 6; k++) {
+            for(int i = 0; i < 4; i++) {
+                if(*this == d) return true;
+                roll_c();
+            }
+            if(k % 2 == 0) roll_r();
+            else roll_u();
+        }
+    }
+};
+```
+
+## 数学
+
+### 互いに素
+
+* aとbが互いに素 := gcd(a,b)=1
+* 整数a,bが互いに素であれば ax+by=1 を満たす整数x,yが存在する
+* aとb1が互いに素 && aとb2が互いに素 => aとb1*b2は互いに素
+* aとbが互いに素 <=> 2a-1と2b-1が互いに素
+* 異なる2つの素数は互いに素
+* 連続する2つの整数は互いに素 ∵gcd(n,n+1)=gcd(n,(n+1)%n)=gcd(n,1)=1
+
+### オイラーのφ関数
+
+φ(n) := i <- 1..n について gcd(n,i)==1 の個数
+
+### べき剰余
+
+x^k % m を計算する。m^2 < INT_MAX ならば桁あふれしない
+
+```cpp
+int powMod(int x, int k, int m) {
+    if (k == 0)   	 return 1;
+
+    if (k % 2 == 0)    return powMod(x*x%m, k/2, m);
+    else    		 return x * powMod(x, k-1, m) % m;
+}
+```
+
+### Nim
+
+石の山がN個あり、それぞれA[i]個の石を含んでいます。AliceとBobは交互に空でない山を1つ選び、そこから1つ以上の石をとります。Aliceの番からはじまり、最後の石を取ったほうが勝ちです。両者が最善を尽くした場合、勝つのはどちらですか？
+
+* A[1] ^ A[2] ^ ... A[N] != 0 → 先手 (Alice) の勝ち
+* A[1] ^ A[2] ^ ... A[N] != 0 → 後手 (Bob) の勝ち
+
+## その他
+
+### 解法を思いつかない時
+
+* 実装する前に手で解いてみよう
+* とりあえず図を書いてみよう
+* グラフに落として考えてみよう (辺のコストの付け方を工夫してみよう)
+* 二分探索とかで解けませんか？
+
+### バグった時
+
+* 1-origin, 0-origin, (i, j) <-> (x, y) or (y, x)
+* 開区間, 閉区間
+* オーバーフロー, 誤差, -0.000
+* 変数の初期化
+* for文の書き間違え for(int j = 0; j < N; i++) ← REPマクロに書き換えてみる？
+* メモ化するのを忘れている
+* Sample Input は例外的な処理 (解が存在しない場合, etc...) にも対応しているか？
