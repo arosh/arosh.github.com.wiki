@@ -20,7 +20,7 @@ LDLIBS = -lm
 
 ### 基本
 
-```c_cpp
+```cpp
 template <class T, class U>
 T lexical_cast(const U& from) {
     stringstream ss;
