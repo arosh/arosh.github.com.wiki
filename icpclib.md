@@ -4,8 +4,8 @@
 
 ```vim
 set nu              	" number
-" syntax on
-" filetype plugin indent on
+syntax on
+filetype plugin indent on
 set ts=4 sw=4 sts=4 et  " tabstop shiftwidth softtabstop expandtab
 set is hls ic       	" incsearch hlsearch ignorecase
 set sm mat=0        	" showmatch matchtime=0
@@ -79,7 +79,7 @@ struct UnionFind {
     UnionFind(int v) : data(v, -1) { }
 
     int root(int x) {
-        return par[x] < 0 ? x : data[x] = root(data[x]);
+        return data[x] < 0 ? x : data[x] = root(data[x]);
     }
 
     bool same(int x, int y) {
