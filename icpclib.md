@@ -446,6 +446,26 @@ int powMod(int x, int k, int m) {
 }
 ```
 
+### 組み合わせ
+
+```cpp
+const int MAX_N = 10;
+const int MAX_K = 10;
+int dp[MAX_N][MAX_K];
+
+int comb(int n, int k) {
+    if(k < 0 || k > n) return 0;
+    if(n == 0) return 1;
+    if(dp[n][k] > 0) return dp[n][k];
+
+    return dp[n][k] = comb(n-1, k-1) + comb(n-1, k);
+}
+
+int main() {
+    memset(dp, 0, sizeof(dp));
+}
+```
+
 ### Nim
 
 石の山がN個あり、それぞれA[i]個の石を含んでいます。AliceとBobは交互に空でない山を1つ選び、そこから1つ以上の石をとります。Aliceの番からはじまり、最後の石を取ったほうが勝ちです。両者が最善を尽くした場合、勝つのはどちらですか？
