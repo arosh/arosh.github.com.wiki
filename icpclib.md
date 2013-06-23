@@ -97,7 +97,7 @@ struct UnionFind {
         return -data[root(x)];
     }
 
-    int distinct() {
+    int count_union() {
         int res = 0;
         for(int i = 0; i < (int)data.size(); i++) res += (data[i] < 0);
         return res;
