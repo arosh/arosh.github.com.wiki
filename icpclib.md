@@ -374,6 +374,8 @@ res_t elem(iter& p) {
 
 もっと複雑な構造物の場合は、面の移動を配列に全列挙したほうが結果的に楽に書けるかも？
 
+TODO: サイコロの展開図
+
 ```cpp
 enum FACE { TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT };
 
