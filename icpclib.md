@@ -144,10 +144,10 @@ struct BIT {
 ##### add(l, r, x) // [l,r)にxを足す
 
 ```cpp
-* bit0.add(l, -x * l);
-* bit1.add(l, x);
-* bit0.add(r, x * r);
-* bit1.add(r, -x);
+bit0.add(l, -x * l);
+bit1.add(l, x);
+bit0.add(r, x * r);
+bit1.add(r, -x);
 ```
 
 ##### sum(l, r) // [l, r)の和を計算
