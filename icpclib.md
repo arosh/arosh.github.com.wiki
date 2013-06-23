@@ -2,7 +2,7 @@
 
 ### .vimrc
 
-```vimrc
+```vim
 set nu              	" number
 " syntax on
 " filetype plugin indent on
@@ -13,14 +13,14 @@ set sm mat=0        	" showmatch matchtime=0
 
 ### Makefile
 
-```
+```make
 CXXFLAGS = -O2 -g -Wall -Wextra -Wfloat-equal -Wshadow -ftrapv
 LDLIBS = -lm
 ```
 
 ### 基本
 
-```cpp
+```c_cpp
 template <class T, class U>
 T lexical_cast(const U& from) {
     stringstream ss;
