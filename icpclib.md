@@ -376,7 +376,7 @@ struct L : vector<P> {
     }
 };
 
-double C {
+struct C {
     P p; double r;
     C(P p = P(), double r = 0) : p(p), r(r) { }
 };
