@@ -339,7 +339,7 @@ D outp(P a, P b) {
 }
 
 D norm(P p) {
-    return dot(a, a);
+    return inp(a, a);
 }
 
 D abs(P p) {
@@ -366,9 +366,13 @@ P rot(P p, D angle) {
 }
 
 struct L : vector<P> {
-    Line(P a = P(), P b = P()) {
+    Line(P a, P b) {
         this->push_back(a);
         this->push_back(b);
+    }
+
+    Line() {
+        this->resize(2);
     }
 };
 
