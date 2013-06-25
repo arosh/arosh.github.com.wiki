@@ -297,6 +297,87 @@ int solve() {
 }
 ```
 
+## 幾何
+
+### 基本
+
+```cpp
+#include <cmath>
+typedef double D;
+const D eps = 1e-8;
+const D inf = 1e9;
+const D pi = M_PI;
+
+struct P {
+    D x, y;
+    P(D x, D y) : x(x), y(y) { }
+    P() { }
+};
+
+P operator +(P a, P b) {
+    a.x += b.x, a.y += b.y;
+    return a;
+}
+
+P operator -(P a, P b) {
+    a.x -= b.x, a.y -= b.y;
+    return a;
+}
+
+// スカラー倍
+P operator *(P p, D s) {
+    p.x *= s, p.y *= s;
+    return p;
+}
+
+D inp(P a, P b) {
+    return a.x*b.x + a.y*b.y;
+}
+
+D outp(P a, P b) {
+    return a.x*b.y - a.y*b.x;
+}
+
+D norm(P p) {
+    return dot(a, a);
+}
+
+D abs(P p) {
+    return sqrt(norm(p));
+}
+
+D arg(P p) {
+    return atan2(p.y, p.x);
+}
+
+bool eq(P a, P b) {
+    return abs(a-b) < eps;
+}
+
+P rot90(P p) {
+    return P(-p.y, p.x);
+}
+
+P rot(P p, D angle) {
+    P q;
+    q.x = cos(angle)*p.x - sin(angle)*p.y;
+    q.y = sin(angle)*p.x + cos(angle)*p.y;
+    return q;
+}
+
+struct L : vector<P> {
+    Line(P a = P(), P b = P()) {
+        this->push_back(a);
+        this->push_back(b);
+    }
+};
+
+double C {
+    P p; double r;
+    C(P p = P(), double r = 0) : p(p), r(r) { }
+};
+```
+
 ## 構文解析
 
 ### 再帰下降型パーサー
