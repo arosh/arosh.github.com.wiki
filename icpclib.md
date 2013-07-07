@@ -390,6 +390,12 @@ P projection(L l, P p) {
     double t = inp(b, a) / norm(a);
     return l[0] + a * t;
 }
+
+// 直線lに対する点pの反射
+// (lについて対称なpの像)
+P reflection(L l, P p) {
+    return p + (projection(l, p) - p) * 2;
+}
 ```
 
 ## 構文解析
