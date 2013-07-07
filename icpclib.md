@@ -160,7 +160,6 @@ bit0.sum(r) + r*bit1.sum(r) - bit0.sum(l) - l*bit1.sum(l);
 
 ```
 // 節点の数はn-1個！
-
 const int INF = (int)1e9;
 
 struct RMQ {
@@ -189,7 +188,7 @@ struct RMQ {
     }
 
     int subq(int a, int b, int k, int l, int r) {
-        if(r <= a || b <= l) return inf;
+        if(r <= a || b <= l) return INF;
 
         if(a <= l && r <= b) return data[k];
         else return min(subq(a, b, 2*k+1, l, (l+r)/2), subq(a, b, 2*k+2, (l+r)/2, r));
