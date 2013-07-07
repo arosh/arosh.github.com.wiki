@@ -161,7 +161,7 @@ bit0.sum(r) + r*bit1.sum(r) - bit0.sum(l) - l*bit1.sum(l);
 ```
 // 節点の数はn-1個！
 
-const int inf = (int)1e9;
+const int INF = (int)1e9;
 
 struct RMQ {
     vector<int> data;
@@ -170,7 +170,7 @@ struct RMQ {
     RMQ(int size) {
         n = 1;
         while(n < size) n *= 2;
-        data = vector<int>(2*n-1, inf);
+        data = vector<int>(2*n-1, INF);
     }
 
     // 0オリジンでk番目の要素をaに変更する
