@@ -301,7 +301,9 @@ int solve() {
 ### 基本
 
 ```cpp
+#include <vector>
 #include <cmath>
+using namespace std;
 typedef double D;
 const D eps = 1e-8;
 const D inf = 1e9;
@@ -395,6 +397,19 @@ P projection(L l, P p) {
 // (lについて対称なpの像)
 P reflection(L l, P p) {
     return p + (projection(l, p) - p) * 2;
+}
+
+int ccw(P a, P b, P c) {
+    b = b - a; c = c - a;
+
+    // a - b - c が折れ曲がるとき
+    if(outp(b, c) > EPS)  return +1; // 反時計回り
+    if(outp(b, c) < -EPS) return -1; // 時計回り
+
+    // a - b - c 直線上に並ぶとき
+    if(inp(b, c) < 0)     return +2; // c - a - b
+    if(norm(b) < norm(c)) return -2; // a - b - c
+    return 0;                        // a - c - b
 }
 ```
 
