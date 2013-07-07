@@ -102,7 +102,7 @@ struct UnionFind {
         for(int i = 0; i < (int)data.size(); i++) res += (data[i] < 0);
         return res;
     }
-}
+};
 ```
 
 ### BinaryIndexTree
