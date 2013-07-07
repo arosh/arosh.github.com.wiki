@@ -218,6 +218,40 @@ struct RMQ {
 * Primは最小全域**木**を求めるアルゴリズム
 * Kruskalは最小全域**森**を求めるアルゴリズム
 
+### ダイクストラ法
+
+```cpp
+struct Edge {
+    int from, to, cost;
+    Edge(int f, int t, int c) : from(f), to(t), cost(c) { }
+    bool operator <(const Edge& e) const {
+        return cost < e.cost;
+    }
+};
+
+const int INF = (int)1e9;
+typedef pair<int, int> P;
+
+vector<int> dijkstra(const vector<vector<Edge> >& g, int s) {
+    vector<int> res(g.size(), INF);
+    priority_queue<P, vector<P>, greater<P> > Q;
+    Q.push(P(0, s));
+    res[s] = 0;
+    while(!Q.empty()) {
+        P p = Q.top(); Q.pop();
+        if(p.first > res[p.second]) continue;
+        for(int i = 0; i < (int)g[p.second].size(); i++) {
+            Edge e = g[p.second][i];
+            if(res[e.to] > p.first + e.cost) {
+                res[e.to] = p.first + e.cost;
+                Q.push(P(res[e.to], e.to));
+            }
+        }
+    }
+    return res;
+}
+```
+
 ### グラフの最短経路復元
 
 ```cpp
