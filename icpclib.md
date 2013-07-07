@@ -357,6 +357,7 @@ P rot90(P p) {
     return P(-p.y, p.x);
 }
 
+// angleはもちろんradian
 P rot(P p, D angle) {
     P q;
     q.x = cos(angle)*p.x - sin(angle)*p.y;
@@ -365,12 +366,12 @@ P rot(P p, D angle) {
 }
 
 struct L : vector<P> {
-    Line(P a, P b) {
+    L(P a, P b) {
         this->push_back(a);
         this->push_back(b);
     }
 
-    Line() {
+    L() {
         this->resize(2);
     }
 };
@@ -379,6 +380,16 @@ struct C {
     P p; double r;
     C(P p = P(), double r = 0) : p(p), r(r) { }
 };
+
+// 直線lに対する点pの写像
+// (l上にpから垂線を引いたときの交点を求める)
+// normで合ってます(absではありません)
+P projection(L l, P p) {
+    P a = l[1] - l[0];
+    P b = p - l[0];
+    double t = inp(b, a) / norm(a);
+    return l[0] + a * t;
+}
 ```
 
 ## 構文解析
