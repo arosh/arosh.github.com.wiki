@@ -341,7 +341,7 @@ int solve() {
 ```cpp
 typedef double D;
 const D EPS = 1e-8;
-const D INF = 1e9;
+const D INF = 1e100;
 const D PI = M_PI;
 
 struct P {
