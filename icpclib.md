@@ -69,6 +69,16 @@ string replaceAll(string s, string f, string t) {
 }
 ```
 
+## ビット操作
+
+```cpp
+#include <algorithm>
+
+int bit_count(unsigned int b) { return __builtin_popcount(b); } // (1 << 1) | (1 << 3) => 2
+int bit_right(unsigned int b) { return __builtin_ctz(b); }      // (1 << 1) | (1 << 3) => 1
+int bit_left(unsigned int b) { return 31 - __builtin_clz(b); }  // (1 << 1) | (1 << 3) => 3
+```
+
 ## データ構造
 
 ### UnionFind
