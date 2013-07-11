@@ -584,6 +584,20 @@ struct Dice {
 
 φ(n) := i <- 1..n について gcd(n,i)==1 の個数
 
+```cpp
+vector<int> euler(int n) {
+    vector<int> res(++n);
+    for(int i = 0; i < n; i++) res[i] = i;
+    for(int i = 2; i < n; i++) {
+        if(res[i] == i) {
+            for(int j = i; j < n; j += i)
+                res[j] = res[j]/i*(i-1);
+        }
+    }
+    return res;
+}
+```
+
 ### べき剰余
 
 x^k % m を計算する。m^2 < INT_MAX ならば桁あふれしない
