@@ -339,59 +339,30 @@ int solve() {
 ### 基本
 
 ```cpp
-#include <vector>
-#include <cmath>
-using namespace std;
 typedef double D;
-const D eps = 1e-8;
-const D inf = 1e9;
-const D pi = M_PI;
+const D EPS = 1e-8;
+const D INF = 1e9;
+const D PI = M_PI;
 
 struct P {
     D x, y;
-    P(D x, D y) : x(x), y(y) { }
+    P(D x_, D y_) : x(x_), y(y_) { }
     P() { }
 };
 
-P operator +(P a, P b) {
-    a.x += b.x, a.y += b.y;
-    return a;
-}
+P operator +(P a, P b) { return P(a.x + b.x, a.y + b.y); }
+P operator -(P a, P b) { return P(a.x - b.x, a.y - b.y); }
+P operator *(P p, D s) { return P(p.x * s, p.y * s); }
 
-P operator -(P a, P b) {
-    a.x -= b.x, a.y -= b.y;
-    return a;
-}
+D inp(P a, P b) { return a.x*b.x + a.y*b.y; }
+D outp(P a, P b) { return a.x*b.y - a.y*b.x; }
 
-// スカラー倍
-P operator *(P p, D s) {
-    p.x *= s, p.y *= s;
-    return p;
-}
+D norm(P p) { return inp(p, p); }
+D abs(P p) { return sqrt(norm(p)); }
 
-D inp(P a, P b) {
-    return a.x*b.x + a.y*b.y;
-}
+bool eq(P a, P b) { return abs(a - b) < EPS; }
 
-D outp(P a, P b) {
-    return a.x*b.y - a.y*b.x;
-}
-
-D norm(P p) {
-    return inp(p, p);
-}
-
-D abs(P p) {
-    return sqrt(norm(p));
-}
-
-D arg(P p) {
-    return atan2(p.y, p.x);
-}
-
-bool eq(P a, P b) {
-    return abs(a-b) < eps;
-}
+D arg(P p) { return atan2(p.y, p.x); }
 
 P rot90(P p) {
     return P(-p.y, p.x);
@@ -417,8 +388,9 @@ struct L : vector<P> {
 };
 
 struct C {
-    P p; double r;
-    C(P p = P(), double r = 0) : p(p), r(r) { }
+    P p; D r;
+    C(P p_, D r_) : p(p_), r(r_) { }
+    C() { }
 };
 
 // 直線lに対する点pの写像
