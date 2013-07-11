@@ -69,7 +69,7 @@ string replaceAll(string s, string f, string t) {
 }
 ```
 
-## ビット操作
+### ビット操作
 
 ```cpp
 #include <algorithm>
