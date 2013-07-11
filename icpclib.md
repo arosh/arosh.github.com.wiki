@@ -228,10 +228,6 @@ struct RMQ {
 * Primは最小全域**木**を求めるアルゴリズム
 * Kruskalは最小全域**森**を求めるアルゴリズム
 
-### ワーシャル-フロイド法
-
-d[i][i] = 0 !!!
-
 ### ダイクストラ法
 
 ```cpp
@@ -268,51 +264,15 @@ vector<int> dijkstra(const vector<vector<Edge> >& g, int s) {
 
 ### グラフの最短経路復元
 
-```cpp
-Const int INF = (int)1e9;
-typedef pair<int, int> P;
+`d[j] = d[i] + cost[i][k];` と更新された時に `prev[j] = i;` みたいなことをすればよい。蟻本p.98を参照
 
-struct Edge {
-    int to, cost;
-    Edge(int t, int c) : to(t), cost(c) { }
-};
+### ベルマンフォード法
 
-pair<int, vector<int> > dijkstra_with_route(const vector<vector<Edge> > &edges, const int from, const int to) {
-    vector<int> dist(edges.size(), INF);
-    vector<int> prev(edges.size(), -1);
+負の辺があっても動作する。負の閉路の検出が行える。蟻本p.95を参照。
 
-    priority_queue<P, vector<P>, greater<P> > Q;
-    Q.push(P(0, from));
-    dist[from] = 0;
+### ワーシャル-フロイド法
 
-    while(!Q.empty()) {
-        P p = Q.top(); Q.pop();
-        int v = p.second;
-        int d = p.first;
-        if(v == to) break;
-        if(d > dist[v]) continue;
-        for(int i = 0; i < (int)edges[v].size(); i++) {
-            Edge e = edges[v][i];
-            int c = d + e.cost;
-            if(c < dist[e.to]) {
-                dist[e.to] = c;
-                Q.push(P(c, e.to));
-                prev[e.to] = v;
-            }
-        }
-    }
-
-    vector<int> res;
-    int u = to;
-    while(u != from) {
-        res.push_back(u);
-        u = prev[u];
-    }
-    res.push_back(from);
-    reverse(res.begin(), res.end());
-    return make_pair(dist[to], res);
-}
-```
+`d[i][i] = 0` にしないと死ぬ。
 
 ### 巡回セールスマン問題
 
