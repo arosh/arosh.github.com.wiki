@@ -39,6 +39,8 @@ string fill_zero(int num, int len) {
 
 ### STL
 
+TODO: map, set, lower_boundの比較関数
+
 ```cpp
 vector<int> v;
 v.erase(remove(v.begin(), v.end()), v.end());
