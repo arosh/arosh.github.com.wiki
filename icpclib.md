@@ -75,10 +75,9 @@ string replaceAll(string s, string f, string t) {
 
 ```cpp
 #include <algorithm>
-
-int bit_count(unsigned int b) { return __builtin_popcount(b); } // (1 << 1) | (1 << 3) => 2
-int bit_right(unsigned int b) { return __builtin_ctz(b); }      // (1 << 1) | (1 << 3) => 1
-int bit_left(unsigned int b) { return 31 - __builtin_clz(b); }  // (1 << 1) | (1 << 3) => 3
+int bitcount(unsigned int b) { return __builtin_popcount(b); } // (1 << 1) | (1 << 3) => 2
+int bitright(unsigned int b) { return __builtin_ctz(b); }      // (1 << 1) | (1 << 3) => 1
+int bitleft(unsigned int b) { return 31 - __builtin_clz(b); }  // (1 << 1) | (1 << 3) => 3
 ```
 
 ## データ構造
@@ -364,8 +363,6 @@ struct Graph {
 
 ## 幾何
 
-### 基本
-
 ```cpp
 typedef double D;
 const D EPS = 1e-8;
@@ -374,7 +371,7 @@ const D PI = M_PI;
 
 struct P {
     D x, y;
-    P(D x_, D y_) : x(x_), y(y_) { }
+    P(D xs, D ys) : x(xs), y(ys) { }
     P() { }
 };
 
@@ -396,8 +393,7 @@ P rot90(P p) {
     return P(-p.y, p.x);
 }
 
-// angleはもちろんradian
-P rot(P p, D angle) {
+P rot(P p, D angle) { // angleはラジアン
     P q;
     q.x = cos(angle)*p.x - sin(angle)*p.y;
     q.y = sin(angle)*p.x + cos(angle)*p.y;
@@ -405,19 +401,13 @@ P rot(P p, D angle) {
 }
 
 struct L : vector<P> {
-    L(P a, P b) {
-        this->push_back(a);
-        this->push_back(b);
-    }
-
-    L() {
-        this->resize(2);
-    }
+    L(P a, P b) { push_back(a); push_back(b); }
+    L() { this->resize(2); }
 };
 
 struct C {
     P p; D r;
-    C(P p_, D r_) : p(p_), r(r_) { }
+    C(P ps, D rs) : p(ps), r(rs) { }
     C() { }
 };
 
@@ -427,7 +417,7 @@ struct C {
 P projection(L l, P p) {
     P a = l[1] - l[0];
     P b = p - l[0];
-    double t = inp(b, a) / norm(a);
+    D t = inp(b, a) / norm(a);
     return l[0] + a * t;
 }
 
@@ -455,27 +445,29 @@ int ccw(P a, P b, P c) {
 
 ### 再帰下降型パーサー
 
-res_t の決め方に注意しよう
+関数の返り値について検討せよ。
+BNFは書いたほうが良いですよ…
 
 ```cpp
 typedef string::const_iterator iter;
-typedef int res_t;
 
-res_t expr(iter &p);
-res_t term(iter& p);
-res_t factor(iter& p);
-res_t elem(iter& p);
+int expr(iter &p);
+int term(iter& p);
+int factor(iter& p);
+int number(iter& p);
 
-res_t expr(iter& p) {
-    res_t r = term(p);
+int expr(iter& p) {
+    int r = term(p);
     while(true) {
         if(*p == '+') {
             ++p;
-            r += term(p);
+            int rs = term(p);
+            r += rs;
         }
         else if(*p == '-') {
             ++p;
-            r += term(p);
+            int rs = term(p);
+            r -= rs;
         }
         else {
             break;
@@ -484,16 +476,18 @@ res_t expr(iter& p) {
     return r;
 }
 
-res_t term(iter& p) {
-    res_t r = factor(p);
+int term(iter& p) {
+    int r = factor(p);
     while(true) {
         if(*p == '*') {
-            ++p;
-            r *= term(p);
+            p++;
+            int rs = factor(p);
+            r *= rs;
         }
         else if(*p == '/') {
-            ++p;
-            r /= term(p);
+            p++;
+            int rs = factor(p);
+            r /= rs;
         }
         else {
             break;
@@ -502,22 +496,23 @@ res_t term(iter& p) {
     return r;
 }
 
-res_t factor(iter& p) {
+int factor(iter& p) {
     if(*p == '(') {
-        ++p;
-        res_t r = expr(p);
-        ++p;
+        ++p; // skip (
+        int r = expr(p);
+        ++p; // skip )
         return r;
     }
     
-    return elem(p);
+    return number(p);
 }
 
-res_t elem(iter& p) {
+int number(iter& p) {
     int r = 0;
     while(isdigit(*p)) {
         r *= 10;
         r += *p -'0';
+        p++;
     }
     return r;
 }
@@ -642,16 +637,19 @@ int main() {
 
 ## その他
 
+### コードを書く前に
+
+* Outputは読みましたか？
+* 1つくらいはサンプルを手で解きましたか？
+
 ### 解法を思いつかない時
 
 * とりあえずソート
 * 全探索は本当に無理なの？
 * オーダー的に間に合いそうなループはどんなもの？ オーダーは最悪ケースで見積もれ
-* 実装する前に手で解いてみよう
 * とりあえず図を書いてみよう
 * グラフに落として考えてみよう (辺のコストの付け方を工夫してみよう)
-* 二分探索とかで解けませんか？
-* D問題は大半がDPかDijkstraかDFS
+* 最大値の最小化 or 最小値の最大化 → 二分探索
 * 小さい問題から大きい問題に拡張できる → DP
 * 大きい問題を小さい問題に分割できる → メモ化再帰
 * 実は順番はどうでもいい → bitDP
