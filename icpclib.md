@@ -366,7 +366,7 @@ struct Graph {
 ```cpp
 typedef double D;
 const D EPS = 1e-8;
-const D INF = 1e100;
+const D INF = 1e10;
 const D PI = M_PI;
 
 struct P {
