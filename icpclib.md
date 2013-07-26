@@ -393,10 +393,10 @@ P rot90(P p) {
     return P(-p.y, p.x);
 }
 
-P rot(P p, D angle) { // angleはラジアン
+P rot(P p, D radian) {
     P q;
-    q.x = cos(angle)*p.x - sin(angle)*p.y;
-    q.y = sin(angle)*p.x + cos(angle)*p.y;
+    q.x = cos(radian)*p.x - sin(radian)*p.y;
+    q.y = sin(radian)*p.x + cos(radian)*p.y;
     return q;
 }
 
@@ -412,8 +412,6 @@ struct C {
 };
 
 // 直線lに対する点pの写像
-// (l上にpから垂線を引いたときの交点を求める)
-// normで合ってます(absではありません)
 P projection(L l, P p) {
     P a = l[1] - l[0];
     P b = p - l[0];
@@ -422,7 +420,6 @@ P projection(L l, P p) {
 }
 
 // 直線lに対する点pの反射
-// (lについて対称なpの像)
 P reflection(L l, P p) {
     return p + (projection(l, p) - p) * 2;
 }
@@ -438,6 +435,34 @@ int ccw(P a, P b, P c) {
     if(inp(b, c) < 0)     return +2; // c - a - b
     if(norm(b) < norm(c)) return -2; // a - b - c
     return 0;                        // a - c - b
+}
+
+bool iSS(L s, L t) {
+    return ccw(s[0], s[1], t[0]) * ccw(s[0], s[1], t[1]) <= 0 &&
+        ccw(t[0], t[1], s[0]) * ccw(t[0], t[1], s[1]) <= 0;
+}
+
+bool iSP(L s, P p) {
+    return ccw(s[0], s[1], p) == 0;
+}
+
+D dSP(L s, P p) {
+    P r = projection(s, p);
+    if(iSP(s, r)) return abs(r - p);
+    return min(abs(s[0] - p), abs(s[1] - p));
+}
+
+D dSS(L s, L t) {
+    if(iSS(s, t)) return 0;
+    return min(min(dSP(s, t[0]), dSP(s, t[1])),
+            min(dSP(t, s[0]), dSP(t, s[1])));
+}
+
+/* 線分に使うときはiSS(s,t)を確認すること */
+P cLL(L l, L m) {
+    D d = outp(m[1] - m[0], l[1] - l[0]);
+    if(abs(d) < EPS) throw "s // t !";
+    return l[0] + (l[1] - l[0]) * outp(m[1] - m[0], m[1] - l[0]) * (1.0 / d);
 }
 ```
 
