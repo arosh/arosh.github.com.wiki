@@ -1,5 +1,5 @@
+```csharp
 // ref: http://hos.ac/blog/#blog0001
-```cs
 class SkewHeap<T> where T : IComparable<T>
 {
     private HeapNode root;
