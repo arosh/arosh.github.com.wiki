@@ -27,6 +27,11 @@ class SkewHeap<T> where T : IComparable<T>
         }
     }
 
+    public bool Empty()
+    {
+        return root == null;
+    }
+
     public void Push(T value)
     {
         if (root == null)
