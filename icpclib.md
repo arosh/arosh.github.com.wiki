@@ -44,13 +44,31 @@ string fill_zero(int num, int len) {
 
 ### STL
 
-TODO: map, set, lower_boundの比較関数
-
 ```cpp
+// remove, unique, rotate
 vector<int> v;
 v.erase(remove(v.begin(), v.end()), v.end());
 v.erase(unique(v.begin(), v.end()), v.end());
 rotate(v.begin(), v.begin() + 2, v.end());
+
+// mapやsetの比較関数
+struct Node {
+    int fst, snd;
+    Node(int f, int s) : fst(f), snd(s) { }
+};
+
+struct CmpNode {
+    bool operator()(const Node& a, const Node& b) {
+        if(a.fst != b.fst) return a.fst < b.fst;
+        return a.snd < b.snd;
+    }
+};
+
+set<Node, CmpNode> s;
+
+// map#[]にmap#sizeはダメ。ゼッタイ。
+std::map<int, int> dict;
+dict[123] = dict.size(); // dict[123] = 0 or 1
 ```
 
 ### 文字列の基本操作
