@@ -57,14 +57,14 @@ struct Node {
     Node(int f, int s) : fst(f), snd(s) { }
 };
 
-struct CmpNode {
+struct NodeCmp {
     bool operator()(const Node& a, const Node& b) {
         if(a.fst != b.fst) return a.fst < b.fst;
         return a.snd < b.snd;
     }
 };
 
-set<Node, CmpNode> s;
+set<Node, NodeCmp> s;
 
 // map#[]にmap#sizeはダメ。ゼッタイ。
 std::map<int, int> dict;
