@@ -99,8 +99,14 @@ string replaceAll(string s, string f, string t) {
 ```cpp
 #include <algorithm>
 int bitcount(unsigned int b) { return __builtin_popcount(b); } // (1 << 1) | (1 << 3) => 2
+// 0を入れるとキケン！！！
 int bitright(unsigned int b) { return __builtin_ctz(b); }      // (1 << 1) | (1 << 3) => 1
 int bitleft(unsigned int b) { return 31 - __builtin_clz(b); }  // (1 << 1) | (1 << 3) => 3
+
+// unsigned long long な場合は
+__builtin_popcountll();
+__builtin_ctzll();
+__builtin_clzll();
 ```
 
 ## データ構造
