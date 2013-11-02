@@ -337,19 +337,16 @@ int solve() {
 ### 強連結成分分解
 
 ```cpp
-#define REP(i,n) for(int i = 0; i < (int)n; ++i)
-#define FOR(it,c) for(__typeof((c).begin()) it = (c).begin(); it != (c).end(); ++it)
-
-struct Graph {
+struct Scc {
     const int V; // 頂点数
     vector<vector<int> > G, revG; // グラフの隣接リスト表現と、その逆グラフ
-    vector<int> cmp; // scc()を呼ぶと、トポロジカル順序が入る
+    vector<int> order; // scc()を呼ぶと、トポロジカル順序が入る
 
     vector<int> vs; // 帰りがけ順序
     vector<char> used; // bfs用(vector<bool>回避のためにcharにした)
 
     // @param v 頂点数
-    Graph(int v) : V(v), G(v), revG(v), cmp(v), used(v) { }
+    Scc(int v) : V(v), G(v), revG(v), order(v), used(v) { }
 
     void add_edge(int from, int to) {
         G[from].push_back(to);
@@ -358,8 +355,7 @@ struct Graph {
 
     void dfs(int v) {
         used[v] = true;
-        FOR(it, G[v]) {
-            int to = *it;
+        for(int to : G[v]) {
             if(used[to] == false) dfs(to);
         }
         vs.push_back(v);
@@ -367,24 +363,28 @@ struct Graph {
 
     void rdfs(int v, int k) {
         used[v] = true;
-        cmp[v] = k;
-        FOR(it, revG[v]) {
-            int to = *it;
+        order[v] = k;
+        for(int to : revG[v]) {
             if(used[to] == false) rdfs(to, k);
         }
     }
 
     // @return 強連結成分を潰してDAGを作ったときの頂点数
-    int scc() {
+    int compute() {
         vs.clear();
         fill(used.begin(), used.end(), false);
-        REP(v, V) if(used[v] == false) dfs(v);
+        for(int i = 0; i < V; i++) {
+            if(used[i] == false) dfs(i);
+        }
 
         int k = 0;
         reverse(vs.begin(), vs.end());
         fill(used.begin(), used.end(), false);
 
-        FOR(it, vs) if(used[*it] == false) rdfs(*it, k++);
+        for(int v : vs) {
+            if(used[v] == false) rdfs(v, k++);
+        }
+
         return k;
     }
 };
