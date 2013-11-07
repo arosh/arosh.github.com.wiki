@@ -672,11 +672,12 @@ vector<int> euler(int n) {
 x^k % m を計算する。m^2 < INT_MAX ならば桁あふれしない
 
 ```cpp
-int powMod(int x, int k, int m) {
-    if (k == 0)     return 1;
-
-    if (k % 2 == 0) return powMod(x*x%m, k/2, m);
-    else            return x * powMod(x, k-1, m) % m;
+lint powMod(lint x, lint y, lint mod) {
+    lint res = 1;
+    for(; y > 0; y >>= 1, (x *= x) %= mod) {
+        if(y & 1) (res *= x) %= mod;
+    }
+    return res;
 }
 ```
 
