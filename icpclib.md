@@ -620,13 +620,13 @@ struct Dice {
 ### シンプソン法
 
 ```cpp
-double simpson(double l, double r, int div = 1) {
-  const double h = (r - l) / (2 * div);
+double simpson(double L, double R, int div = 1) {
+  const double h = (R - L) / (2 * div);
   double s = 0.0, t = 0.0;
   for(int i = 1; i <= 2 * div - 3; i += 2) {
-    s += f(l + h*i); t += f(l + h*(i + 1));
+    s += f(L + h*i); t += f(L + h*(i + 1));
   }
-  return h / 3 * (f(l) + f(r) + 4*(s + f(r - h)) + 2*t);
+  return h / 3 * (f(L) + f(R) + 4*(s + f(R - h)) + 2*t);
 }
 ```
 
