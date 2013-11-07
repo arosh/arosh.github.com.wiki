@@ -609,11 +609,26 @@ struct Dice {
 
 正方行列Aの特性多項式をg(t)としたとき g(A)=O
 
-### 連立一次方程式の解の
+### 連立一次方程式の解の存在条件
 
 * if   rank(A) = rank(A|b) = n → 唯一解をもつ
 * elif rank(A) = rank(A|b)     → 解を複数もつ
 * else                         → 解なし
+
+## 数値計算
+
+### シンプソン法
+
+```cpp
+double simpson(double l, double r, int div = 1) {
+  const double h = (r - l) / (2 * div);
+  double s = 0.0, t = 0.0;
+  for(int i = 1; i <= 2 * div - 3; i += 2) {
+    s += f(l + h*i); t += f(l + h*(i + 1));
+  }
+  return h / 3 * (f(l) + f(r) + 4*(s + f(r - h)) + 2*t);
+}
+```
 
 ## 数学
 
