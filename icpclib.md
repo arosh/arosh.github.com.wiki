@@ -14,9 +14,7 @@ set ts=4 sw=4 sts=4 et  " tabstop shiftwidth softtabstop expandtab
 set is hls ic       	" incsearch hlsearch ignorecase
 set sm mat=0        	" showmatch matchtime=0
 
-" 普通は入れなくても動くと思うが、挙動不審なとき用の設定
-" -----
-" BackSpaceでなんでも消す
+" BackSpaceでなんでも消す (たぶん不要)
 set backspace=indent,eol,start
 ```
 
