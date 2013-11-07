@@ -374,6 +374,8 @@ struct Scc {
 
 ## 幾何
 
+TODO: 宇宙船演算子を作る
+
 ```cpp
 typedef double D;
 const D EPS = 1e-8;
@@ -606,6 +608,12 @@ struct Dice {
 ### ケイリー・ハミルトンの定理
 
 正方行列Aの特性多項式をg(t)としたとき g(A)=O
+
+### 連立一次方程式の解の
+
+* if   rank(A) = rank(A|b) = n → 唯一解をもつ
+* elif rank(A) = rank(A|b)     → 解を複数もつ
+* else                         → 解なし
 
 ## 数学
 
