@@ -28,18 +28,13 @@ LDLIBS = -lm
 ```cpp
 template <class T, class U>
 T lexical_cast(const U& from) {
-    stringstream ss;
-    ss << from;
     T to;
-    ss >> to;
+    stringstream ss;
+    ss << from; ss >> to;
     return to;
 }
 
-string fill_zero(int num, int len) {
-    char str[80];
-    sprintf(str, "%0*d", len, num);
-    return string(str);
-}
+printf("%0*d", 4, 123); // => 0123
 ```
 
 ### STL
@@ -97,11 +92,10 @@ string replaceAll(string s, string f, string t) {
 ### ビット操作
 
 ```cpp
-#include <algorithm>
-int bitcount(unsigned int b) { return __builtin_popcount(b); } // (1 << 1) | (1 << 3) => 2
+__builtin_popcount(b); // (1 << 1) | (1 << 3) => 2
 // 0を入れるとキケン！！！
-int bitright(unsigned int b) { return __builtin_ctz(b); }      // (1 << 1) | (1 << 3) => 1
-int bitleft(unsigned int b) { return 31 - __builtin_clz(b); }  // (1 << 1) | (1 << 3) => 3
+__builtin_ctz(b);      // (1 << 1) | (1 << 3) => 1
+31 - __builtin_clz(b); // (1 << 1) | (1 << 3) => 3
 
 // unsigned long long な場合は
 __builtin_popcountll();
@@ -117,26 +111,21 @@ __builtin_clzll();
 struct UnionFind {
     vector<int> data;
     UnionFind(int v) : data(v, -1) { }
-
     int root(int x) {
         return data[x] < 0 ? x : data[x] = root(data[x]);
     }
-
     bool same(int x, int y) {
         return root(x) == root(y);
     }
-
     void merge(int x, int y) {
         x = root(x), y = root(y);
         if(x != y) {
             data[x] += data[y]; data[y] = x;
         }
     }
-
     int size(int x) {
         return -data[root(x)];
     }
-
     int count_union() {
         int res = 0;
         for(int i = 0; i < (int)data.size(); i++) res += (data[i] < 0);
@@ -155,21 +144,17 @@ struct UnionFind {
 struct BIT {
     int n;
     vector<int> data;
-
     BIT(int size) : n(size), data(n+1, 0) { }
-
     void add(int k, int a) {
         k++;
         while(k <= n) data[k] += a, k += (k & -k);
     }
-
     // [0, i) の和(半開区間に注意)
     int sum(int k) {
         int s = 0;
         while(k > 0) s += data[k], k -= (k & -k);
         return s;
     }
-
     void update(int k, int a) {
         int p = sum(k + 1) - sum(k);
         add(k, -p);
@@ -201,17 +186,14 @@ bit0.sum(r) + r*bit1.sum(r) - bit0.sum(l) - l*bit1.sum(l);
 ```
 // 節点の数はn-1個！
 const int INF = (int)1e9;
-
 struct RMQ {
     vector<int> data;
     int n;
-
     RMQ(int size) {
         n = 1;
         while(n < size) n *= 2;
         data = vector<int>(2*n-1, INF);
     }
-
     // 0オリジンでk番目の要素をaに変更する
     void update(int k, int a) {
         k += n-1;
@@ -221,12 +203,10 @@ struct RMQ {
             data[k] = min(data[2*k+1], data[2*k+2]);
         }
     }
-
     // minimum [a, b)
     int q(int a, int b) {
         return subq(a, b, 0, 0, n);
     }
-
     int subq(int a, int b, int k, int l, int r) {
         if(r <= a || b <= l) return INF;
 
@@ -557,7 +537,6 @@ int factor(iter& p) {
         ++p; // skip )
         return r;
     }
-    
     return number(p);
 }
 
