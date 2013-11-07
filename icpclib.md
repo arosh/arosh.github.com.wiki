@@ -615,6 +615,41 @@ struct Dice {
 * elif rank(A) = rank(A|b)     → 解を複数もつ
 * else                         → 解なし
 
+### 掃き出し法
+
+```cpp
+bool EQ(double a, double b) { return abs(a - b) < 1e-8; }
+typedef vector<double> Vec;
+typedef vector<Vec> Mat;
+
+bool solve_mat(Mat B, Vec& x) {
+    const int N = B.size();
+
+    for(int i = 0; i < N; i++) {
+        int pivot = i;
+        for(int r = i + 1; r < N; r++) {
+            if(abs(B[r][i]) > abs(B[pivot][i])) pivot = r;
+        }
+        B[i].swap(B[pivot]);
+
+        if(EQ(B[i][i], 0)) return false;
+        // 本来ならば0や1になる要素の計算をサボる
+        for(int j = i + 1; j < N + 1; j++) B[i][j] /= B[i][i];
+        for(int r = 0; r < N; r++) {
+            if(r == i) continue;
+            double mul = B[r][i];
+            for(int j = i + 1; j < N + 1; j++) {
+                B[r][j] -= B[i][j] * mul;
+            }
+        }
+    }
+
+    x.resize(N);
+    for(int i = 0; i < N; i++) x[i] = B[i][N];
+    return true;
+}
+```
+
 ## 数値計算
 
 ### シンプソン法
