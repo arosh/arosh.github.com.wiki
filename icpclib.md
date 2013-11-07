@@ -709,6 +709,10 @@ dp[i][j] := i個の品物をj個以下のグループに分けるときの分け
 
 参考: [Tech Tips: 分割数を考える](http://techtipshoge.blogspot.jp/2011/01/blog-post_28.html)
 
+## カタラン数
+
+C_n := n+1個の葉を持つ二分木の作り方の総数
+
 ## その他
 
 ### コードを書く前に
