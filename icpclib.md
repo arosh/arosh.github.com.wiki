@@ -716,7 +716,26 @@ double simpson(double L, double R, int div = 1) {
 
 ### 逆元
 
-// TODO
+ax≡1 (mod m) を満たすxをaの逆元という。ax=1 (mod m) を満たすxが存在することと ax=1+km を満たすkが存在することは同値であり、ax-km=1 となるx,kを探せば良い。
+
+```cpp
+int extgcd(int a, int b, int &x, int &y) {
+  int d = a;
+  if (b != 0) {
+    d = extgcd(b, a % b, y, x);
+    y -= (a / b) * x;
+  } else {
+    x = 1; y = 0;
+  }
+  return d;
+}
+
+int mod_inv(int a, int m) {
+  int x, y;
+  extgcd(a, m, x, y);
+  return (m + x % m) % m;
+}
+```
 
 ### オイラーのφ関数
 
