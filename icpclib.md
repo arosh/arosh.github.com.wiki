@@ -372,6 +372,40 @@ struct Scc {
 };
 ```
 
+### トポロジカルソート
+
+```cpp
+struct TopologicalSort {
+    const int N;
+    vector<vector<int> > G;
+    vector<char> used;
+    vector<int> ord;
+    TopologicalSort(int n) : N(n), G(n) { }
+
+    void add_edge(int from, int to) {
+        G[from].push_back(to);
+    }
+
+    void dfs(int v) {
+        used[v] = true;
+        for(int i : G[v]) {
+            if(used[i] == false) dfs(i);
+        }
+        ord.push_back(v);
+    }
+
+    // ordに結果が入る
+    void sort() {
+        used.assign(N, false);
+        ord.clear();
+        for(int i = 0; i < N; i++) {
+            if(used[i] == false) dfs(i);
+        }
+        reverse(ord.begin(), ord.end());
+    }
+};
+```
+
 ## 幾何
 
 TODO: 宇宙船演算子を作る
