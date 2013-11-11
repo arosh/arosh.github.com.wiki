@@ -21,7 +21,7 @@ set backspace=indent,eol,start
 ### Makefile
 
 ```make
-CXXFLAGS = -O2 -g -Wall -Wextra -Wfloat-equal -Wshadow -ftrapv
+CXXFLAGS = -O2 -g -std=c++11 -Wall -Wextra -Wshadow -ftrapv
 LDLIBS = -lm
 ```
 
@@ -84,7 +84,7 @@ vector<string> splitAll(string s, string t) {
 string replaceAll(string s, string f, string t) {
     string r;
     for(int p = 0; (p = s.find(f)) != string::npos; ) {
-   	 r += substr(0, p) + t;
+   	 r += s.substr(0, p) + t;
    	 s = s.substr(p + f.size());
     }
     return r + s;
@@ -103,6 +103,14 @@ __builtin_ctz(b);      // (1 << 1) | (1 << 3) => 1
 __builtin_popcountll();
 __builtin_ctzll();
 __builtin_clzll();
+
+// 左シフトの穴埋めは0であることが保証される
+// unsignedの右シフトの穴埋めは0であることが保証される
+// signedの右シフトの穴埋めは0であることが保証されない
+
+S = S & ~(1 << k); // k番目のビットの消去
+S = S & -S; // 最も右の1ビット
+S = -S & (S + 1); // 最も右の0ビット
 ```
 
 ## データ構造
@@ -305,7 +313,7 @@ int tsp(int v, int b) {
     int res = inf;
     for(int i = 0; i < N; i++) {
         if(b & (1 << i)) continue;
-        res = min(res, tsp(b | (1 << i), i) + d[v][i]);
+        res = min(res, tsp(i, b | (1 << i)) + d[v][i]);
     }
     return dp[v][b] = res;
 }
