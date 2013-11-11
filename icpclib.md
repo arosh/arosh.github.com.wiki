@@ -416,6 +416,8 @@ struct TopologicalSort {
 
 ## 幾何
 
+鏡ゲー
+
 TODO: 宇宙船演算子を作る
 
 ```cpp
@@ -525,13 +527,14 @@ P cLL(L l, L m) {
 
 ### 再帰下降型パーサー
 
-関数の返り値について検討せよ。
-BNFは書いたほうが良いですよ…
+* 関数の返り値について検討
+* 本当にLL(1)？BNFは書いたほうが良いですよ
+* 右から読むとLL(1)のパターン
 
 ```cpp
 typedef string::const_iterator iter;
 
-int expr(iter &p);
+int expr(iter& p);
 int term(iter& p);
 int factor(iter& p);
 int number(iter& p);
