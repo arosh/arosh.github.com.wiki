@@ -257,16 +257,63 @@ struct RMQ {
         }
     }
     // minimum [a, b)
-    int q(int a, int b) {
-        return subq(a, b, 0, 0, N);
+    int minimum(int a, int b) {
+        return minimum_sub(a, b, 0, 0, N);
     }
-    int subq(int a, int b, int k, int l, int r) {
+    int minimum_sub(int a, int b, int k, int l, int r) {
         if(r <= a || b <= l) return INF;
         if(a <= l && r <= b) return data[k];
         
-        return min(subq(a, b, 2*k + 1, l, (l + r)/2),
-                   subq(a, b, 2*k + 2, (l + r)/2, r));
+        return min(minimum_sub(a, b, 2*k + 1, l, (l + r)/2),
+                   minimum_sub(a, b, 2*k + 2, (l + r)/2, r));
     }
+};
+```
+
+### StarrySkyTree
+
+```cpp
+struct StarrySkyTree {
+	int N;
+	vector<int64> seg_add;
+	vector<int64> seg_min;
+	RangeQuery(int size) : N(size) {
+		int n = 1;
+		while(n < size) n *= 2;
+		seg_add.assign(2*n - 1, 0LL);
+		seg_min.assign(2*n - 1, 0LL);
+	}
+	void add(int a, int b, int64 x) {
+		add_sub(a, b, x, 0, 0, N);
+	}
+	void add_sub(int a, int b, int64 x, int k, int l, int r) {
+		if(r <= a || b <= l) return;
+		if(a <= l && r <= b) {
+			seg_add[k] += x;
+			while(k > 0) {
+				k = (k - 1) / 2;
+				seg_min[k] = min(seg_min[2*k + 1] + seg_add[2*k + 1],
+					         seg_min[2*k + 2] + seg_add[2*k + 2]);
+			}
+		}
+		else {
+			add_sub(a, b, x, 2*k + 1, l, (l + r)/2);
+			add_sub(a, b, x, 2*k + 2, (l + r)/2, r);
+		}
+	}
+	int64 minimum(int a, int b) {
+		return minimum_sub(a, b, 0, 0, N);
+	}
+	int64 minimum_sub(int a, int b, int k, int l, int r) {
+		if(r <= a || b <= l) return INF;
+		if(a <= l && r <= b) {
+			return seg_min[k] + seg_add[k];
+		}
+		else {
+			return min(minimum_sub(a, b, 2*k + 1, l, (l + r)/2),
+				   minimum_sub(a, b, 2*k + 2, (l + r)/2, r)) + seg_add[k];
+		}
+	}
 };
 ```
 
