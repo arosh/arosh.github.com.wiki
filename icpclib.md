@@ -249,7 +249,7 @@ struct RMQ {
     }
     // 0オリジンでk番目の要素をaに変更する
     void update(int k, int a) {
-        k += N-1; // 葉に移動
+        k += N - 1; // 葉に移動
         data[k] = a;
         while(k > 0) {
             k = (k - 1)/2;
@@ -262,9 +262,10 @@ struct RMQ {
     }
     int subq(int a, int b, int k, int l, int r) {
         if(r <= a || b <= l) return INF;
-
         if(a <= l && r <= b) return data[k];
-        else return min(subq(a, b, 2*k+1, l, (l+r)/2), subq(a, b, 2*k+2, (l+r)/2, r));
+        
+        return min(subq(a, b, 2*k + 1, l, (l + r)/2),
+                   subq(a, b, 2*k + 2, (l + r)/2, r));
     }
 };
 ```
