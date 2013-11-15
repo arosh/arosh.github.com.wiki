@@ -891,6 +891,21 @@ int main() {
 }
 ```
 
+### Stern-Brocot木
+
+小さい順に分数を列挙する
+
+```cpp
+void stern_brocot(int ax = 0, int ay = 1, int bx = 1, int by = 0) {
+    int mx = ax + bx; // 分子
+    int my = ay + by; // 分母
+    // 何らかの制限をかける
+    stern_brocot(ax, ay, mx, my);
+    // 何かする
+    stern_brocot(mx, my, bx, by);
+}
+```
+
 ### Nim
 
 石の山がN個あり、それぞれA[i]個の石を含んでいます。AliceとBobは交互に空でない山を1つ選び、そこから1つ以上の石をとります。Aliceの番からはじまり、最後の石を取ったほうが勝ちです。両者が最善を尽くした場合、勝つのはどちらですか？
