@@ -273,11 +273,11 @@ struct RMQ {
 ### StarrySkyTree
 
 ```cpp
-struct StarrySkyTree {
+struct SegTree {
     int N;
     vector<int64> seg_add;
     vector<int64> seg_min;
-    RangeQuery(int size) {
+    SegTree(int size) {
         N = 1;
         while(N < size) N *= 2;
         seg_add.assign(2*N - 1, 0LL);
