@@ -258,7 +258,7 @@ struct RMQ {
     }
     // minimum [a, b)
     int q(int a, int b) {
-        return subq(a, b, 0, 0, n);
+        return subq(a, b, 0, 0, N);
     }
     int subq(int a, int b, int k, int l, int r) {
         if(r <= a || b <= l) return INF;
