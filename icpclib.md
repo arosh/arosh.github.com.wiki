@@ -115,8 +115,9 @@ S = -S & (S + 1); // 最も右の0ビット
 
 ### 二分探索
 
-* Xがminより小さかったりmaxより大きかったりする場合の処理は？
 * ansはminから始めるのかmaxから始めるのかよく考えよう
+* Xがminより小さかったりmaxより大きかったりする場合の処理は？最初と最後に番兵を仕込むと良いかも？
+
 
 ```cpp
 int X = ...;
@@ -233,24 +234,26 @@ bit0.sum(r) + r*bit1.sum(r) - bit0.sum(l) - l*bit1.sum(l);
 
 ### RangeMinimumQuery
 
+* 節点の数はn-1個
+* 初期値をどうするか検討しよう(範囲外の対処をするのが嫌なので)
+
 ```
-// 節点の数はn-1個！
 const int INF = (int)1e9;
 struct RMQ {
     vector<int> data;
-    int n;
+    int N;
     RMQ(int size) {
-        n = 1;
-        while(n < size) n *= 2;
-        data = vector<int>(2*n-1, INF);
+        N = 1;
+        while(N < size) N *= 2;
+        data = vector<int>(2*N - 1, INF);
     }
     // 0オリジンでk番目の要素をaに変更する
     void update(int k, int a) {
-        k += n-1;
+        k += N-1; // 葉に移動
         data[k] = a;
         while(k > 0) {
-            k = (k-1)/2;
-            data[k] = min(data[2*k+1], data[2*k+2]);
+            k = (k - 1)/2;
+            data[k] = min(data[2*k + 1], data[2*k + 2]);
         }
     }
     // minimum [a, b)
