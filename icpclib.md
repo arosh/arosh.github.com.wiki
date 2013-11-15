@@ -245,7 +245,7 @@ struct RMQ {
     RMQ(int size) {
         N = 1;
         while(N < size) N *= 2;
-        data = vector<int>(2*N - 1, INF);
+        data.assign(2*N - 1, INF);
     }
     // 0オリジンでk番目の要素をaに変更する
     void update(int k, int a) {
