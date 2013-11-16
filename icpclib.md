@@ -522,56 +522,43 @@ struct P {
     P(D xs, D ys) : x(xs), y(ys) { }
     P() { }
 };
-
 P operator +(P a, P b) { return P(a.x + b.x, a.y + b.y); }
 P operator -(P a, P b) { return P(a.x - b.x, a.y - b.y); }
 P operator *(P p, D s) { return P(p.x * s, p.y * s); }
 
 D inp(P a, P b) { return a.x*b.x + a.y*b.y; }
 D outp(P a, P b) { return a.x*b.y - a.y*b.x; }
-
 D norm(P p) { return inp(p, p); }
 D abs(P p) { return sqrt(norm(p)); }
-
 bool eq(P a, P b) { return abs(a - b) < EPS; }
-
 D arg(P p) { return atan2(p.y, p.x); }
-
 P rot90(P p) {
     return P(-p.y, p.x);
 }
-
 P rot(P p, D radian) {
     P q;
     q.x = cos(radian)*p.x - sin(radian)*p.y;
     q.y = sin(radian)*p.x + cos(radian)*p.y;
     return q;
 }
-
 struct L : vector<P> {
     L(P a, P b) { push_back(a); push_back(b); }
     L() { this->resize(2); }
 };
-
 struct C {
     P p; D r;
     C(P ps, D rs) : p(ps), r(rs) { }
     C() { }
 };
-
-// 直線lに対する点pの写像
-P projection(L l, P p) {
+P projection(L l, P p) { // 直線lに対する点pの写像
     P a = l[1] - l[0];
     P b = p - l[0];
     D t = inp(b, a) / norm(a);
     return l[0] + a * t;
 }
-
-// 直線lに対する点pの反射
-P reflection(L l, P p) {
+P reflection(L l, P p) { // 直線lに対する点pの反射
     return p + (projection(l, p) - p) * 2;
 }
-
 int ccw(P a, P b, P c) {
     b = b - a; c = c - a;
 
@@ -584,28 +571,23 @@ int ccw(P a, P b, P c) {
     if(norm(b) < norm(c)) return -2; // a - b - c
     return 0;                        // a - c - b
 }
-
-bool iSS(L s, L t) {
+bool iSS(L s, L t) { // 端を含む
     return ccw(s[0], s[1], t[0]) * ccw(s[0], s[1], t[1]) <= 0 &&
         ccw(t[0], t[1], s[0]) * ccw(t[0], t[1], s[1]) <= 0;
 }
-
 bool iSP(L s, P p) {
     return ccw(s[0], s[1], p) == 0;
 }
-
 D dSP(L s, P p) {
     P r = projection(s, p);
     if(iSP(s, r)) return abs(r - p);
     return min(abs(s[0] - p), abs(s[1] - p));
 }
-
 D dSS(L s, L t) {
     if(iSS(s, t)) return 0;
     return min(min(dSP(s, t[0]), dSP(s, t[1])),
             min(dSP(t, s[0]), dSP(t, s[1])));
 }
-
 /* 線分に使うときはiSS(s,t)を確認すること */
 P cLL(L l, L m) {
     D d = outp(m[1] - m[0], l[1] - l[0]);
