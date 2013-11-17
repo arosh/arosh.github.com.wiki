@@ -20,8 +20,10 @@ set backspace=indent,eol,start
 
 ### Makefile
 
+* 念のため、最適化は入れない
+* -ftrapvはunsignedでは無効
+
 ```make
-# 念のため最適化は入れない
 CXXFLAGS = -g -std=c++11 -D_GLIBCXX_DEBUG -Wall -Wextra -Wfloat-equal -Wshadow -ftrapv
 LDLIBS = -lm
 ```
