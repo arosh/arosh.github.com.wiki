@@ -21,7 +21,8 @@ set backspace=indent,eol,start
 ### Makefile
 
 ```make
-CXXFLAGS = -O2 -g -std=c++11 -D_GLIBCXX_DEBUG -Wall -Wextra -Wfloat-equal -Wshadow -ftrapv
+# 念のため最適化は入れない
+CXXFLAGS = -g -std=c++11 -D_GLIBCXX_DEBUG -Wall -Wextra -Wfloat-equal -Wshadow -ftrapv
 LDLIBS = -lm
 ```
 
