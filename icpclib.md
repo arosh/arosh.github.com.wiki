@@ -20,8 +20,8 @@ set backspace=indent,eol,start
 
 ### Makefile
 
-* 念のため、最適化は入れない
-* -ftrapvの挙動が怪しいので、今回は保留
+* 念のため最適化は入れない
+* -ftrapvの挙動が怪しいので今回は保留
 
 ```make
 CXXFLAGS = -std=c++11 -g -D_GLIBCXX_DEBUG -Wall -Wextra -Wshadow -Wfloat-equal
