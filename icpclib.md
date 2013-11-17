@@ -24,7 +24,7 @@ set backspace=indent,eol,start
 * -ftrapvの挙動が怪しいので、今回は保留
 
 ```make
-CXXFLAGS = -std=c++11　-g -D_GLIBCXX_DEBUG -Wall -Wextra -Wshadow -Wfloat-equal
+CXXFLAGS = -std=c++11 -g -D_GLIBCXX_DEBUG -Wall -Wextra -Wshadow -Wfloat-equal
 LDLIBS = -lm
 ```
 
