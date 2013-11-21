@@ -521,6 +521,11 @@ typedef double D;
 const D EPS = 1e-8;
 const D INF = 1e10;
 const D PI = M_PI;
+int sign(D a, D b = 0.0) {
+    if(a < b - EPS) return -1;
+    if(a > b + EPS) return +1;
+    return 0;
+}
 
 struct P {
     D x, y;
@@ -530,6 +535,7 @@ struct P {
 P operator +(P a, P b) { return P(a.x + b.x, a.y + b.y); }
 P operator -(P a, P b) { return P(a.x - b.x, a.y - b.y); }
 P operator *(P p, D s) { return P(p.x * s, p.y * s); }
+P vec(P from, P to) { return to - from; }
 
 D inp(P a, P b) { return a.x*b.x + a.y*b.y; }
 D outp(P a, P b) { return a.x*b.y - a.y*b.x; }
@@ -546,59 +552,80 @@ P rot(P p, D radian) {
     q.y = sin(radian)*p.x + cos(radian)*p.y;
     return q;
 }
-struct L : vector<P> {
-    L(P a, P b) { push_back(a); push_back(b); }
-    L() { this->resize(2); }
+struct L {
+    P a, b;
+    L(P as, P bs) : a(as), b(bs) { }
 };
+P projection(L l, P p) { // 直線lに対する点pの写像
+    P a = vec(l.a, l.b);
+    P b = vec(l.a, p);
+    D t = inp(b, a) / norm(a);
+    return l.a + a * t;
+}
+P reflection(L l, P p) { // 直線lに対する点pの反射
+    return p + vec(p, projection(l, p)) * 2;
+}
+int ccw(P a, P b, P c) {
+    b = vec(a, b); c = vec(a, c);
+
+    // a - b - c が折れ曲がるとき
+    if(sign(outp(b, c)) > 0) return +1; // 反時計回り
+    if(sign(outp(b, c)) < 0) return -1; // 時計回り
+
+    // a - b - c が直線上に並ぶとき
+    if(sign(inp(b, c)) < 0) return +2; // c - a - b
+    if(norm(b) < norm(c))   return -2; // a - b - c
+    return 0;                          // a - c - b
+}
+bool iSS(L s, L t) { // 端を含む
+    return ccw(s.a, s.b, t.a) * ccw(s.a, s.b, t.b) <= 0 &&
+           ccw(t.a, t.b, s.a) * ccw(t.a, t.b, s.b) <= 0;
+}
+bool iSP(L s, P p) {
+    return ccw(s.a, s.b, p) == 0;
+}
+D dSP(L s, P p) {
+    P r = projection(s, p);
+    if(iSP(s, r)) return abs(vec(p, r));
+    return min(abs(vec(p, s.a)), abs(vec(p, s.b)));
+}
+D dSS(L s, L t) {
+    if(iSS(s, t)) return 0;
+    return min(min(dSP(s, t.a), dSP(s, t.b)),
+               min(dSP(t, s.a), dSP(t, s.b)));
+}
+/* 線分に使うときはiSS(s,t)を確認すること */
+P cLL(L l, L m) {
+    D d = outp(vec(m.a, m.b), vec(l.a, l.b));
+    return l.a + vec(l.a, l.b) * outp(vec(m.a, m.b), vec(l.a, m.b)) * (1.0 / d);
+}
+
+typedef vector<P> G;
+P at(G g, int i) { return g[i % g.size()]; }
+D areaG(G g) {
+    D res = 0.0;
+    for(int i = 0; i < (int)g.size(); i++) {
+        res += outp(at(g, i), at(g, i + 1));
+    }
+    return res / 2.0;
+}
+// ON = 0, IN = 1, OUT = -1
+int containsGP(G g, P p) {
+    int side = -1;
+    for(int i = 0; i < (int)g.size(); i++) {
+        if(ccw(at(g, i), at(g, i + 1), p) == 0) return 0;
+        P a = vec(p, at(g, i));
+        P b = vec(p, at(g, i + 1));
+        if(a.y > b.y) swap(a, b);
+        if(sign(a.y) <= 0 && sign(b.y) > 0 && sign(outp(a, b)) > 0) side *= -1;
+    }
+    return side;
+}
 struct C {
     P p; D r;
     C(P ps, D rs) : p(ps), r(rs) { }
     C() { }
 };
-P projection(L l, P p) { // 直線lに対する点pの写像
-    P a = l[1] - l[0];
-    P b = p - l[0];
-    D t = inp(b, a) / norm(a);
-    return l[0] + a * t;
-}
-P reflection(L l, P p) { // 直線lに対する点pの反射
-    return p + (projection(l, p) - p) * 2;
-}
-int ccw(P a, P b, P c) {
-    b = b - a; c = c - a;
-
-    // a - b - c が折れ曲がるとき
-    if(outp(b, c) > EPS)  return +1; // 反時計回り
-    if(outp(b, c) < -EPS) return -1; // 時計回り
-
-    // a - b - c 直線上に並ぶとき
-    if(inp(b, c) < 0)     return +2; // c - a - b
-    if(norm(b) < norm(c)) return -2; // a - b - c
-    return 0;                        // a - c - b
-}
-bool iSS(L s, L t) { // 端を含む
-    return ccw(s[0], s[1], t[0]) * ccw(s[0], s[1], t[1]) <= 0 &&
-        ccw(t[0], t[1], s[0]) * ccw(t[0], t[1], s[1]) <= 0;
-}
-bool iSP(L s, P p) {
-    return ccw(s[0], s[1], p) == 0;
-}
-D dSP(L s, P p) {
-    P r = projection(s, p);
-    if(iSP(s, r)) return abs(r - p);
-    return min(abs(s[0] - p), abs(s[1] - p));
-}
-D dSS(L s, L t) {
-    if(iSS(s, t)) return 0;
-    return min(min(dSP(s, t[0]), dSP(s, t[1])),
-            min(dSP(t, s[0]), dSP(t, s[1])));
-}
-/* 線分に使うときはiSS(s,t)を確認すること */
-P cLL(L l, L m) {
-    D d = outp(m[1] - m[0], l[1] - l[0]);
-    if(abs(d) < EPS) throw "s // t !";
-    return l[0] + (l[1] - l[0]) * outp(m[1] - m[0], m[1] - l[0]) * (1.0 / d);
-}
 ```
 
 ## 構文解析
