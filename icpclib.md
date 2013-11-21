@@ -514,8 +514,6 @@ struct TopologicalSort {
 * 線分は端を含むか？
 * 並行, 同一の直線
 
-TODO: 宇宙船演算子を作る
-
 ```cpp
 typedef double D;
 const D EPS = 1e-8;
@@ -827,12 +825,11 @@ double simpson(double L, double R, int div = 1) {
 * 整数a,bが互いに素であれば ax+by=1 を満たす整数x,yが存在する。ax+by=gcd(a,b) を満たすa,bはextgcdで求められる
 * aとb1が互いに素 && aとb2が互いに素 => aとb1*b2は互いに素
 * aとbが互いに素 <=> 2a-1と2b-1が互いに素
-* 異なる2つの素数は互いに素
 * 連続する2つの整数は互いに素 ∵gcd(n,n+1)=gcd(n,(n+1)%n)=gcd(n,1)=1
 
 ### 逆元
 
-ax≡1 (mod m) を満たすxをaの逆元という。ax=1 (mod m) を満たすxが存在することと ax=1+km を満たすkが存在することは同値であり、ax-km=1 となるx,kを探せば良い。
+ax≡1 (mod m) を満たすxをaの逆元という。ax=1 (mod m) のとき ax=1+km を満たすkが存在するので、ax-km=1 となるx,kを探せば良い。
 
 ```cpp
 int extgcd(int a, int b, int &x, int &y) {
@@ -852,6 +849,10 @@ int mod_inv(int a, int m) {
   return (m + x % m) % m;
 }
 ```
+
+### フェルマーの小定理
+
+pが素数、pとnが互いに素であるとき、n^(p-1)=1 (mod p)
 
 ### オイラーのφ関数
 
