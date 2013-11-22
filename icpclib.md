@@ -524,7 +524,6 @@ int sign(D a, D b = 0.0) {
     if(a > b + EPS) return +1;
     return 0;
 }
-
 struct P {
     D x, y;
     P(D xs, D ys) : x(xs), y(ys) { }
@@ -534,7 +533,6 @@ P operator +(P a, P b) { return P(a.x + b.x, a.y + b.y); }
 P operator -(P a, P b) { return P(a.x - b.x, a.y - b.y); }
 P operator *(P p, D s) { return P(p.x * s, p.y * s); }
 P vec(P from, P to) { return to - from; }
-
 D inp(P a, P b) { return a.x*b.x + a.y*b.y; }
 D outp(P a, P b) { return a.x*b.y - a.y*b.x; }
 D norm(P p) { return inp(p, p); }
@@ -550,6 +548,18 @@ P rot(P p, D radian) {
     q.y = sin(radian)*p.x + cos(radian)*p.y;
     return q;
 }
+int ccw(P a, P b, P c) {
+    b = vec(a, b); c = vec(a, c);
+
+    // a - b - c が折れ曲がるとき
+    if(sign(outp(b, c)) > 0) return +1; // 反時計回り
+    if(sign(outp(b, c)) < 0) return -1; // 時計回り
+
+    // a - b - c が直線上に並ぶとき
+    if(sign(inp(b, c)) < 0) return +2; // c - a - b
+    if(norm(b) < norm(c))   return -2; // a - b - c
+    return 0;                          // a - c - b
+}
 struct L {
     P a, b;
     L(P as, P bs) : a(as), b(bs) { }
@@ -563,39 +573,53 @@ P projection(L l, P p) { // 直線lに対する点pの写像
 P reflection(L l, P p) { // 直線lに対する点pの反射
     return p + vec(p, projection(l, p)) * 2;
 }
-int ccw(P a, P b, P c) {
-    b = vec(a, b); c = vec(a, c);
-
-    // a - b - c が折れ曲がるとき
-    if(sign(outp(b, c)) > 0) return +1; // 反時計回り
-    if(sign(outp(b, c)) < 0) return -1; // 時計回り
-
-    // a - b - c が直線上に並ぶとき
-    if(sign(inp(b, c)) < 0) return +2; // c - a - b
-    if(norm(b) < norm(c))   return -2; // a - b - c
-    return 0;                          // a - c - b
-}
-bool iSS(L s, L t) { // 端を含む
-    return ccw(s.a, s.b, t.a) * ccw(s.a, s.b, t.b) <= 0 &&
-           ccw(t.a, t.b, s.a) * ccw(t.a, t.b, s.b) <= 0;
-}
+// 線分と点
 bool iSP(L s, P p) {
     return ccw(s.a, s.b, p) == 0;
 }
 D dSP(L s, P p) {
     P r = projection(s, p);
-    if(iSP(s, r)) return abs(vec(p, r));
-    return min(abs(vec(p, s.a)), abs(vec(p, s.b)));
+    if(iSP(s, r)) return abs(vec(p, r)); // 写像がs上にある
+    return min(abs(vec(p, s.a)), abs(vec(p, s.b))); // 写像がs上にない
+}
+// 直線と点
+bool iLP(L l, P p) {
+    return abs(ccw(l.a, l.b, p)) != 1;
+}
+D dLP(L l, P p) {
+    return abs(vec(p, projection(l, p)));
+}
+// 線分と線分
+bool iSS(L s, L t) { // 端を含む
+    return ccw(s.a, s.b, t.a) * ccw(s.a, s.b, t.b) <= 0 &&
+           ccw(t.a, t.b, s.a) * ccw(t.a, t.b, s.b) <= 0;
 }
 D dSS(L s, L t) {
     if(iSS(s, t)) return 0;
     return min(min(dSP(s, t.a), dSP(s, t.b)),
                min(dSP(t, s.a), dSP(t, s.b)));
 }
+// 直線と直線
+bool iLL(L l, L m) {
+    return sign(outp(vec(l.a, l.b), vec(m.a, m.b))) != 0 || // 平行でない
+           sign(outp(vec(l.a, l.b), vec(l.a, m.a))) == 0 || // 同じ直線
+}
+D dLL(L l, L m) {
+    return iLL(l, m) ? 0.0 : dLP(l, m.a);
+}
 /* 線分に使うときはiSS(s,t)を確認すること */
 P cLL(L l, L m) {
     D d = outp(vec(m.a, m.b), vec(l.a, l.b));
     return l.a + vec(l.a, l.b) * outp(vec(m.a, m.b), vec(l.a, m.b)) * (1.0 / d);
+}
+// 直線と線分
+bool iLS(L l, L s) {
+    return sign(outp(vec(l.a, l.b), vec(l.a, s.a))) *
+           sign(outp(vec(l.a, l.b), vec(l.a, s.b))) <= 0;
+}
+D dLS(L l, L s) {
+    if(iSS(l, s)) return 0.0;
+    return min(dLP(l, s.a), dLP(l, s.b));
 }
 
 typedef vector<P> G;
