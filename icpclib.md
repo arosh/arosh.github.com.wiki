@@ -532,6 +532,10 @@ struct P {
 P operator +(P a, P b) { return P(a.x + b.x, a.y + b.y); }
 P operator -(P a, P b) { return P(a.x - b.x, a.y - b.y); }
 P operator *(P p, D s) { return P(p.x * s, p.y * s); }
+bool operator <(P a, P b) {
+    if(a.x != b.x) return a.x < b.x;
+    return a.y < b.y;
+}
 P vec(P from, P to) { return to - from; }
 D inp(P a, P b) { return a.x*b.x + a.y*b.y; }
 D outp(P a, P b) { return a.x*b.y - a.y*b.x; }
@@ -602,7 +606,7 @@ D dSS(L s, L t) {
 // 直線と直線
 bool iLL(L l, L m) {
     return sign(outp(vec(l.a, l.b), vec(m.a, m.b))) != 0 || // 平行でない
-           sign(outp(vec(l.a, l.b), vec(l.a, m.a))) == 0 || // 同じ直線
+           sign(outp(vec(l.a, l.b), vec(l.a, m.a))) == 0;   // 同じ直線
 }
 D dLL(L l, L m) {
     return iLL(l, m) ? 0.0 : dLP(l, m.a);
@@ -642,6 +646,26 @@ int containsGP(G g, P p) {
         if(sign(a.y) <= 0 && sign(b.y) > 0 && sign(outp(a, b)) > 0) side *= -1;
     }
     return side;
+}
+G convex_hull(vector<P> ps) {
+    int N = ps.size();
+    int k = 0; // 凸包を構成する点の数
+    sort(ps.begin(), ps.end());
+    G res(N * 2);
+    for(int i = 0; i < N; i++) {
+        // 時計回りの折れ曲がりがあったら、折れ点を削除
+        while(k >= 2 && ccw(res[k - 2], res[k - 1], ps[i]) <= 0) k--;
+        res[k++] = ps[i];
+    }
+    int t = k + 1;
+    // 右端は取らない (重複するから)
+    // 左端は取る (重複するけど、あとから取り除いたほうが楽)
+    for(int i = N - 2; i >= 0; i--) {
+        while(k >= t && ccw(res[k - 2], res[k - 1], ps[i]) <= 0) k--;
+        res[k++] = ps[i];
+    }
+    res.resize(k - 1);
+    return res;
 }
 struct C {
     P p; D r;
