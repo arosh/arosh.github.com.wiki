@@ -533,7 +533,7 @@ P operator +(P a, P b) { return P(a.x + b.x, a.y + b.y); }
 P operator -(P a, P b) { return P(a.x - b.x, a.y - b.y); }
 P operator *(P p, D s) { return P(p.x * s, p.y * s); }
 bool operator <(P a, P b) {
-    if(a.x != b.x) return a.x < b.x;
+    if(sign(a.x, b.x) != 0) return a.x < b.x;
     return a.y < b.y;
 }
 P vec(P from, P to) { return to - from; }
