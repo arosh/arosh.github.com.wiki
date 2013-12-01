@@ -647,6 +647,7 @@ int containsGP(G g, P p) {
     }
     return side;
 }
+// 辺上の点も含めるときは ccw(..) == -1 とすること
 G convex_hull(vector<P> ps) {
     int N = ps.size();
     int k = 0; // 凸包を構成する点の数
