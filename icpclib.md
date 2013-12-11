@@ -166,7 +166,7 @@ struct UnionFind {
     vector<int> data;
     UnionFind(int v) : data(v, -1) { }
     int root(int x) {
-        return data[x] < 0 ? x : data[x] = root(data[x]);
+        return (data[x] < 0) ? x : (data[x] = root(data[x]));
     }
     bool same(int x, int y) {
         return root(x) == root(y);
