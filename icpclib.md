@@ -40,6 +40,9 @@ T lexical_cast(const U& from) {
 }
 
 printf("%0*d", 4, 123); // => 0123
+cout << setw(4) << setfill('0') << 123 << endl; // => 0123
+
+cout.setf(ios::fixed); cout.precision(10);
 ```
 
 ### STL
