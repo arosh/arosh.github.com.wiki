@@ -121,44 +121,48 @@ S = -S & (S + 1); // 最も右の0ビット
 
 ### 二分探索
 
-* ansはminから始めるのかmaxから始めるのかよく考えよう
-* Xがminより小さかったりmaxより大きかったりする場合の処理は？最初と最後に番兵を仕込むと良いかも？
+* 答えが配列のminより小さかったりmaxより大きかったりする場合の処理は、最初と最後に番兵を仕込むと良いかも？ (INT_MINとINT_MAX)
 
+* min(k; check(k)==True)を求めたい → check(k)==Trueのときub=midとする(最小値→数直線のなるべく左側を知りたいから)。このときmidは答えになり得るので(lb, ub]の区間で初期化する。
+
+* max(k; check(k)==True)を求めたい → check(k)==Trueのときlb=midとする(最大値→数直線のなるべく右側を知りたいから)。このときmidは答えになり得るので[lb, ub)の区間で初期化する。
 
 ```cpp
-int X = ...;
-int a[10] = { ... };
+int seq[5] = { 1, 2, 3, 3, 4 };
 
-bool check_lb(int k) {
-    if(k < 0 || 10 <= k) return false;
-    return a[k] <= X;
-}
-
-bool check_ub(int k) {
-    if(k < 0 || 10 <= k) return false;
-    return X < a[k];
-}
-
-int lower_bound() {
-    int ans = 0;
-    int b   = 10 - 1;
-    while(b > 0) {
-        if(check_lb(ans + b)) ans += b;
-        else b /= 2;
+// min(k; x <= seq[k])
+int lower_bound(int x) {
+  // (lb, ub]
+  int lb = -1, ub = 5 - 1;
+  while(ub - lb > 1) {
+    int mid = (lb + ub) / 2;
+    if(x <= seq[mid]) {
+      ub = mid;
     }
-    return ans;
+    else {
+      lb = mid;
+    }
+  }
+  return ub;
 }
 
-int upper_bound() {
-    int ans = 10 - 1;
-    int b   = 10 - 1;
-    while(b > 0) {
-        if(check_ub(ans - b)) ans -= b;
-        else b /= 2;
+// min(k; x < seq[k])
+int upper_bound(int x) {
+  // (lb, ub]
+  int lb = -1, ub = 5 - 1;
+  while(ub - lb > 1) {
+    int mid = (lb + ub) / 2;
+    if(x < seq[mid]) {
+      ub = mid;
     }
-    return ans;
+    else {
+      lb = mid;
+    }
+  }
+  return ub;
 }
 ```
+
 
 ## データ構造
 
