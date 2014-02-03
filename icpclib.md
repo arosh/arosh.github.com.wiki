@@ -981,7 +981,7 @@ void stern_brocot(int ax = 0, int ay = 1, int bx = 1, int by = 0) {
 ### 期待値
 
 * E[X] = sum(x_i*p_i)
-* E[X+Y] = E[X] + E[Y]
+* 期待値の和は和の期待値 E[X+Y] = E[X] + E[Y]
 * XとYが独立な事象の確率変数なら E[X*Y] = E[X]*E[Y]
 
 ### Nim
