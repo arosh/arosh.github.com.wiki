@@ -283,6 +283,8 @@ struct RMQ {
 
 ### StarrySkyTree
 
+* もう平方分割で考えれば？ (N=4000ならせいぜい10倍程度しか遅くならない)
+
 ```cpp
 struct SegTree {
     int N;
