@@ -4,10 +4,10 @@
 
 ## 標的
 
-* [torvalds/linux:https://github.com/torvalds/linux]
-* [arduino/Arduino:https://github.com/arduino/Arduino]
-* [mruby/mruby:https://github.com/mruby/mruby]
-* [numpy/numpy:https://github.com/numpy/numpy]
-* [redis/redis:https://github.com/antirez/redis]
-* [git/git:https://github.com/git/git]
-* [php/php-src:https://github.com/php/php-src]
+* [torvalds/linux](https://github.com/torvalds/linux)
+* [arduino/Arduino](https://github.com/arduino/Arduino)
+* [mruby/mruby](https://github.com/mruby/mruby)
+* [numpy/numpy](https://github.com/numpy/numpy)
+* [redis/redis](https://github.com/antirez/redis)
+* [git/git](https://github.com/git/git)
+* [php/php-src](https://github.com/php/php-src)
