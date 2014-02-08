@@ -437,7 +437,7 @@ struct Scc {
     vector<int> order; // scc()を呼ぶと、トポロジカル順序が入る
 
     vector<int> vs; // 帰りがけ順序
-    vector<char> used; // bfs用(vector<bool>回避のためにcharにした)
+    vector<bool> used; // STL注意
 
     // @param v 頂点数
     Scc(int v) : V(v), G(v), revG(v), order(v), used(v) { }
@@ -466,14 +466,14 @@ struct Scc {
     // @return 強連結成分を潰してDAGを作ったときの頂点数
     int compute() {
         vs.clear();
-        fill(used.begin(), used.end(), false);
+        used.assign(V, false);
         for(int i = 0; i < V; i++) {
             if(used[i] == false) dfs(i);
         }
 
         int k = 0;
         reverse(vs.begin(), vs.end());
-        fill(used.begin(), used.end(), false);
+        used.assign(V, false);
 
         for(int v : vs) {
             if(used[v] == false) rdfs(v, k++);
