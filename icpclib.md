@@ -183,6 +183,7 @@ struct UnionFind {
     void merge(int x, int y) {
         x = root(x), y = root(y);
         if(x != y) {
+            if(size(y) > size(x)) swap(x, y); // 例のテク
             data[x] += data[y]; data[y] = x;
         }
     }
