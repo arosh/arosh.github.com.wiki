@@ -52,6 +52,7 @@ cout.setf(ios::fixed); cout.precision(10);
 vector<int> v;
 v.erase(remove(v.begin(), v.end()), v.end());
 v.erase(unique(v.begin(), v.end()), v.end());
+v.erase(v.begin() + 2);
 rotate(v.begin(), v.begin() + 2, v.end());
 
 // mapやsetの比較関数
