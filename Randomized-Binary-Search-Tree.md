@@ -1,4 +1,4 @@
-Copy and Pasteでベンチマークしたところ、木の高さはだいたい3*lg(n)くらいに収まっていた
+Copy and Pasteでベンチマークしたところ、木の高さはだいたい3*lg(n)くらいに収まりました
 
 だれかinsert(immutable)とremove(mutable,immutable)のベリファイよろ
 
