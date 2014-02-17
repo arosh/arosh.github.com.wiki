@@ -1,4 +1,4 @@
-だれかベリファイよろ
+だれかinsert(immutable)とremove(mutable,immutable)のベリファイよろ
 
 ```cpp
 struct T {
