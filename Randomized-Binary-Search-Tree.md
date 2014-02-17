@@ -1,3 +1,5 @@
+Copy and Pasteでベンチマークしたところ、木の高さはだいたい3*lg(n)くらいに収まっていた
+
 だれかinsert(immutable)とremove(mutable,immutable)のベリファイよろ
 
 ```cpp
