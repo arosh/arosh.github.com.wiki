@@ -1044,6 +1044,8 @@ void stern_brocot(int ax = 0, int ay = 1, int bx = 1, int by = 0) {
 * A[1] ^ A[2] ^ ... A[N] != 0 → 先手 (Alice) の勝ち
 * A[1] ^ A[2] ^ ... A[N] == 0 → 後手 (Bob) の勝ち
 
+[逆型](http://www.nakajim.net/index.php?nim#x363c88b)
+
 ## 典型DP集
 
 ### 分割数
