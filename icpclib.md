@@ -352,33 +352,33 @@ struct SegTree {
 
 ```cpp
 struct Edge {
-    int from, to, cost;
-    Edge(int f, int t, int c) : from(f), to(t), cost(c) { }
-    bool operator <(const Edge& e) const {
-        return cost < e.cost;
-    }
+  int src, dst, cost;
+  Edge(int s, int d, int c) : src(s), dst(d), cost(c) { }
 };
-
-const int INF = (int)1e9;
-typedef pair<int, int> P;
-
-vector<int> dijkstra(const vector<vector<Edge> >& g, int s) {
-    vector<int> res(g.size(), INF);
-    priority_queue<P, vector<P>, greater<P> > Q;
-    Q.push(P(0, s));
-    res[s] = 0;
-    while(!Q.empty()) {
-        P p = Q.top(); Q.pop();
-        if(p.first > res[p.second]) continue;
-        for(int i = 0; i < (int)g[p.second].size(); i++) {
-            Edge e = g[p.second][i];
-            if(res[e.to] > p.first + e.cost) {
-                res[e.to] = p.first + e.cost;
-                Q.push(P(res[e.to], e.to));
-            }
-        }
+struct State {
+  int pos, cost;
+  State(int p, int c) : pos(p), cost(c) { }
+  bool operator >(const State &rhs) const {
+    return cost > rhs.cost;
+  }
+};
+typedef vector<vector<Edge>> Graph;
+vector<int> shortest_path(const Graph &G, int r) {
+  vector<int> d(G.size(), INF);
+  d[r] = 0;
+  priority_queue<State, vector<State>, greater<State> > Q;
+  Q.push(State(r, 0));
+  while(!Q.empty()) {
+    State s = Q.top(); Q.pop();
+    if(s.cost > d[s.pos]) continue;
+    for(const Edge &e : G[s.pos]) {
+      if(d[e.dst] > d[e.src] + e.cost) {
+        d[e.dst] = d[e.src] + e.cost;
+        Q.push(State(e.dst, d[e.dst]));
+      }
     }
-    return res;
+  }
+  return d;
 }
 ```
 
