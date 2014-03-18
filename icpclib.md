@@ -1,16 +1,10 @@
-### 最初に確認すること
-
-* vimrcは機能するか?
-* C++11は使えるか？
-* 1000^3や2000^3は間に合うか？
-
 ### .vimrc
 
 ```vim
 set nu              	" number
 syntax on
 filetype plugin indent on
-set ts=4 sw=4 sts=4 et  " tabstop shiftwidth softtabstop expandtab
+set ts=2 sw=2 sts=0 et  " tabstop shiftwidth softtabstop expandtab
 set is hls ic       	" incsearch hlsearch ignorecase
 set sm mat=0        	" showmatch matchtime=0
 
@@ -20,12 +14,9 @@ set backspace=indent,eol,start
 
 ### Makefile
 
-* 念のため最適化は入れない
-* -ftrapvの挙動が怪しいので今回は保留
-
 ```make
-CXXFLAGS = -std=c++11 -g -D_GLIBCXX_DEBUG -Wall -Wextra -Wshadow -Wfloat-equal
-LDLIBS = -lm
+# 速度が遅いときは-D_GLIBCXX_DEBUGと-gを外して-O2を付ける
+CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -g
 ```
 
 ### 基本
