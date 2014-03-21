@@ -631,6 +631,8 @@ struct FordFulkerson {
 
 ## 幾何
 
+TODO: 三角形の五心、tangentCP、signはよく使うのでsigにする、signの第二引数はいらないかも
+
 ```cpp
 typedef double D;
 const D EPS = 1e-8;
