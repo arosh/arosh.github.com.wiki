@@ -932,6 +932,9 @@ struct Dice {
 
 TODO: いい加減にrankを実装, ランダムウォークについて追記
 
+* 関心の無い部分の解については解が一様に定まるように適当に係数を入れる
+* 単なるDPで解けないか？ 反復法による嘘解法を投げてみる
+
 ```cpp
 bool EQ(double a, double b) { return abs(a - b) < 1e-8; }
 typedef vector<double> Vec;
