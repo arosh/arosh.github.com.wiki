@@ -930,6 +930,8 @@ struct Dice {
 
 ### 掃き出し法
 
+TODO: いい加減にrankを実装, ランダムウォークについて追記
+
 ```cpp
 bool EQ(double a, double b) { return abs(a - b) < 1e-8; }
 typedef vector<double> Vec;
