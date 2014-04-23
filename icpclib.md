@@ -1029,6 +1029,8 @@ pが素数、pとnが互いに素であるとき、n^(p-1)=1 (mod p)
 
 φ(n) := i <- 1..n について gcd(n,i)==1 の個数
 
+どちらかというとO(√n)の実装のほうがほしい…
+
 ```cpp
 vector<int> euler(int n) {
     vector<int> res(++n);
