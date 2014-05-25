@@ -1,3 +1,9 @@
+### インストールするもの
+
+```
+sudo apt-get install build-essentials vim-nox gedit g++ clang valgrind gdb ddd
+```
+
 ### .vimrc
 
 ```vim
