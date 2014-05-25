@@ -28,13 +28,12 @@ CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -g
 ### Segmentation Faultが起こったとき
 ```
 $ g++ -g ... # デバッグシンボルを付けてコンパイル
-$ ulimit -c unlimited # coredumpの出力制限を解除
-$ ./main # 実行してcoredumpを作る
-$ gdb ./main core.12345
-(gdb) bt # backtraceを調べる
+$ gdb ./main
+(gdb) r           # 実行
+(gdb) bt          # backtraceを調べる
 (gdb) f 3とか4とか # 関数フレームの移動
-(gdb) l # 周辺のソースコードの表示
-(gdb) p x # 変数の表示
+(gdb) l           # 周辺のソースコードの表示
+(gdb) p x         # 変数の表示
 ```
 
 ### 基本
