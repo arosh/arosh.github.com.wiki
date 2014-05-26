@@ -25,6 +25,14 @@ set backspace=indent,eol,start
 CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -g
 ```
 
+Vimの操作
+
+```
+:make ビルドする
+:cn 次のエラー箇所に移動
+:cc エラーを再確認
+```
+
 ### Segmentation Faultが起こったとき
 ```
 $ g++ -g ... # デバッグシンボルを付けてコンパイル
