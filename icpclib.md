@@ -658,28 +658,28 @@ struct FordFulkerson {
 
 ## 幾何
 
-TODO: 三角形の五心、tangentCP、signはよく使うのでsigにする、signの第二引数はいらないかも
+TODO: 三角形の五心、tangentCP
 
 ```cpp
 typedef double D;
 const D EPS = 1e-8;
 const D INF = 1e10;
 const D PI = M_PI;
-int sign(D a, D b = 0.0) {
+int sig(D a, D b) {
     if(a < b - EPS) return -1;
     if(a > b + EPS) return +1;
     return 0;
 }
 struct P {
     D x, y;
-    P(D xs, D ys) : x(xs), y(ys) { }
     P() { }
+    P(D x_, D y_) : x(x_), y(y_) { }
 };
 P operator +(P a, P b) { return P(a.x + b.x, a.y + b.y); }
 P operator -(P a, P b) { return P(a.x - b.x, a.y - b.y); }
 P operator *(P p, D s) { return P(p.x * s, p.y * s); }
 bool operator <(P a, P b) {
-    if(sign(a.x, b.x) != 0) return a.x < b.x;
+    if(sig(a.x, b.x) != 0) return a.x < b.x;
     return a.y < b.y;
 }
 P vec(P from, P to) { return to - from; }
@@ -702,11 +702,11 @@ int ccw(P a, P b, P c) {
     b = vec(a, b); c = vec(a, c);
 
     // a - b - c が折れ曲がるとき
-    if(sign(outp(b, c)) > 0) return +1; // 反時計回り
-    if(sign(outp(b, c)) < 0) return -1; // 時計回り
+    if(sig(outp(b, c), 0.0) > 0) return +1; // 反時計回り
+    if(sig(outp(b, c), 0.0) < 0) return -1; // 時計回り
 
     // a - b - c が直線上に並ぶとき
-    if(sign(inp(b, c)) < 0) return +2; // c - a - b
+    if(sig(inp(b, c), 0.0) < 0) return +2; // c - a - b
     if(norm(b) < norm(c))   return -2; // a - b - c
     return 0;                          // a - c - b
 }
@@ -751,8 +751,8 @@ D dSS(L s, L t) {
 }
 // 直線と直線
 bool iLL(L l, L m) {
-    return sign(outp(vec(l.a, l.b), vec(m.a, m.b))) != 0 || // 平行でない
-           sign(outp(vec(l.a, l.b), vec(l.a, m.a))) == 0;   // 同じ直線
+    return sig(outp(vec(l.a, l.b), vec(m.a, m.b)), 0.0) != 0 || // 平行でない
+           sig(outp(vec(l.a, l.b), vec(l.a, m.a)), 0.0) == 0;   // 同じ直線
 }
 D dLL(L l, L m) {
     return iLL(l, m) ? 0.0 : dLP(l, m.a);
@@ -764,8 +764,8 @@ P cLL(L l, L m) {
 }
 // 直線と線分
 bool iLS(L l, L s) {
-    return sign(outp(vec(l.a, l.b), vec(l.a, s.a))) *
-           sign(outp(vec(l.a, l.b), vec(l.a, s.b))) <= 0;
+    return sig(outp(vec(l.a, l.b), vec(l.a, s.a)), 0.0) *
+           sig(outp(vec(l.a, l.b), vec(l.a, s.b)), 0.0) <= 0;
 }
 D dLS(L l, L s) {
     if(iSS(l, s)) return 0.0;
@@ -789,7 +789,7 @@ int containsGP(G g, P p) {
         P a = vec(p, at(g, i));
         P b = vec(p, at(g, i + 1));
         if(a.y > b.y) swap(a, b);
-        if(sign(a.y) <= 0 && sign(b.y) > 0 && sign(outp(a, b)) > 0) side *= -1;
+        if(sig(a.y, 0.0) <= 0 && sig(b.y, 0.0) > 0 && sig(outp(a, b), 0.0) > 0) side *= -1;
     }
     return side;
 }
@@ -816,9 +816,21 @@ G convex_hull(vector<P> ps) {
 }
 struct C {
     P p; D r;
-    C(P ps, D rs) : p(ps), r(rs) { }
+    C(P p_, D r_) : p(p_), r(r_) { }
     C() { }
 };
+
+// 2点で接していることを確認すること
+vector<P> cCC(C a, C b) {
+  D d = abs(b.p - a.p);
+  D x = (d*d + a.r*a.r - b.r*b.r) / (2*d);
+  D y = sqrt(a.r*a.r - x*x);
+  P v = (b.p - a.p) / d;
+  vector<P> res;
+  res.emplace_back(a.p + v*x + rot90(v)*y);
+  res.emplace_back(a.p + v*x - rot90(v)*y);
+  return res;
+}
 ```
 
 ## 構文解析
