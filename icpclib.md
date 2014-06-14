@@ -658,7 +658,7 @@ struct FordFulkerson {
 
 ## 幾何
 
-[多くなってきたので移転:https://github.com/arosh/arosh.github.com/wiki/icpcgeolib]
+[多くなってきたので移転](https://github.com/arosh/arosh.github.com/wiki/icpcgeolib)
 
 ## 構文解析
 
