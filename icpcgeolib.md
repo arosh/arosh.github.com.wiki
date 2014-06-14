@@ -1,6 +1,11 @@
 TODO: 三角形の5心
 
 ```cpp
+#include <iostream>
+#include <algorithm>
+#include <vector>
+#include <cmath>
+using namespace std;
 typedef double D;
 const D EPS = 1e-8;
 struct P {
@@ -32,6 +37,7 @@ int sig(D a, D b) {
   if(a > b + EPS) return +1;
   return 0;
 }
+// !!! とりあえずここまで写してください !!!
 D arg(P p) { return atan2(p.y, p.x); }
 P rot90(P p) { return P(-p.y, p.x); }
 P rot(P p, D radian) {
