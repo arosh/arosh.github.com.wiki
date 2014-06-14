@@ -1,10 +1,4 @@
 ```cpp
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <string>
-#include <cmath>
-using namespace std;
 typedef double D;
 const D EPS = 1e-8;
 struct P {
