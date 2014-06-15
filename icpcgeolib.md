@@ -1,4 +1,4 @@
-TODO: 三角形の5心
+TODO: 三角形の5心, ビジュアライザ
 
 ```cpp
 #include <iostream>
