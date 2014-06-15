@@ -142,15 +142,15 @@ vector<P> cCL(C c, L l) {
 }
 
 // 円と点
-// pがcの外側にあることを仮定している
 vector<P> tCP(C c, P p) {
-  D a = abs(c.p - p);
-  D rc = c.r*c.r/a;
-  D rs = sqrt(c.r*c.r - rc*rc);
-  P v = (p - c.p) / abs(p - c.p);
   vector<P> res;
-  res.push_back(c.p + v*rc + rot90(v)*rs);
-  res.push_back(c.p + v*rc - rot90(v)*rs);
+  D d = abs(c.p - p);
+  if(sig(d,c.r) < 0) return res;
+  D rc = c.r*c.r/d;
+  D rs = sqrt(max(0.0, c.r*c.r - rc*rc));
+  P v = (p - c.p) / abs(p - c.p);
+  res.emplace_back(c.p + v*rc + rot90(v)*rs);
+  res.emplace_back(c.p + v*rc - rot90(v)*rs);
   return res;
 }
 
@@ -164,7 +164,6 @@ int iCS(C c, L s) {
     return +2; // 線分と円周が2点で交わる
   if(sig(dLP(s, c.p), c.r) == 0)
     return +1; // 線分と円周が1点で交わる
-
   return 0;
 }
 // vector<P> cCS(C c, L s) はiCSの状態によって定義が難しいが、
@@ -183,8 +182,12 @@ vector<P> cCC(C a, C b) {
   res.emplace_back(a.p + v*x - rot90(v)*y);
   return res;
 }
+// tCCinに同じ円を食わせたり、
+// tCCoutにどちらかが他方に囲まれている円を食わせたりすると破綻することは分かっているが、
+// そのあたりが厳密にverifyできていない (AOJ 2201でACすることは確認した)
 vector<L> tCCout(C a, C b) {
   vector<L> res;
+  if(sig(abs(a.r - b.r), abs(a.p - b.p)) >= 0) return res;
   if(sig(a.r, b.r) == 0) {
     P v = (b.p - a.p) / abs(b.p - a.p);
     v = rot90(v);
@@ -195,22 +198,26 @@ vector<L> tCCout(C a, C b) {
   P p = (a.p*b.r - b.p*a.r) / (b.r - a.r);
   vector<P> at = tCP(a, p);
   vector<P> bt = tCP(b, p);
-  res.emplace_back(at[0], bt[0]);
-  res.emplace_back(at[1], bt[1]);
+  for(int i = 0; i < (int)min(at.size(), bt.size()); ++i) {
+    res.emplace_back(at[i], bt[i]);
+  }
   return res;
 }
 vector<L> tCCin(C a, C b) {
   vector<L> res;
-  if(sig(a.r + b.r, abs(a.p - b.p)) == 0) {
-    P v = (b.p - a.p) / abs(b.p - a.p);
-    res.emplace_back(a.p + v*a.r + rot90(v), a.p + v*a.r - rot90(v));
-    return res;
-  }
+  if(sig(abs(a.r + b.r), abs(a.p - b.p)) >= 0) return res;
   P p = (a.p*b.r + b.p*a.r) / (a.r + b.r);
   vector<P> at = tCP(a, p);
   vector<P> bt = tCP(b, p);
-  res.emplace_back(at[0], bt[0]);
-  res.emplace_back(at[1], bt[1]);
+  for(int i = 0; i < (int)min(at.size(), bt.size()); ++i) {
+    res.emplace_back(at[i], bt[i]);
+  }
+  return res;
+}
+vector<L> tCC(C a, C b) {
+  vector<L> res;
+  for(L l : tCCout(a, b)) res.push_back(l);
+  for(L l : tCCin(a, b)) res.push_back(l);
   return res;
 }
 
