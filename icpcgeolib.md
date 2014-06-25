@@ -224,6 +224,7 @@ vector<L> tCC(C a, C b) {
 // 多角形
 typedef vector<P> G;
 P at(G g, int i) { return g[i % g.size()]; }
+// 半時計回りを仮定している (時計回りならabsを取る)
 D areaG(G g) {
   D res = 0.0;
   for(int i = 0; i < (int)g.size(); i++) {
@@ -247,6 +248,7 @@ bool operator <(P a, P b) {
   if(sig(a.x, b.x) != 0) return a.x < b.x;
   return a.y < b.y;
 }
+// 凸包を構成する点を得る。半時計回り
 // 辺上の点も含めるときは ccw(..) == -1 とすること
 G convex_hull(vector<P> ps) {
   int N = ps.size();
