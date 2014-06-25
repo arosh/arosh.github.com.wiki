@@ -270,4 +270,18 @@ G convex_hull(vector<P> ps) {
   res.resize(k - 1);
   return res;
 }
+// l.a -> l.b の厳密に右側の領域を切り落とす
+G convex_cut(G g, L l) {
+  G res;
+  for(int i = 0; i < (int)g.size(); ++i) {
+    P a = g[i%g.size()];
+    P b = g[(i+1)%g.size()];
+    if(ccw(l.a, l.b, a) != -1) res.push_back(a);
+    // 端の点を含まないiLS
+    if(ccw(l.a, l.b, a)*ccw(l.a, l.b, b) < 0) {
+      res.push_back(cLL(L(a, b), l));
+    }
+  }
+  return res;
+}
 ```
