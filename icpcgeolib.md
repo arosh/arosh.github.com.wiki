@@ -10,8 +10,10 @@ TODO: 三角形の5心, 線分アレンジメント, 点対, ビジュアライ�
 #include <vector>
 #include <cmath>
 using namespace std;
+#define DEBUG(x) cerr << #x << " = " << x << endl
 typedef double D;
 const D EPS = 1e-8;
+const D PI = M_PI;
 struct P {
   D x, y;
   P() { }
@@ -227,12 +229,11 @@ vector<L> tCC(C a, C b) {
 
 // 多角形
 typedef vector<P> G;
-P at(G g, int i) { return g[i % g.size()]; }
 // 半時計回りを仮定している (時計回りならabsを取る)
-D areaG(G g) {
+D area(G g) {
   D res = 0.0;
   for(int i = 0; i < (int)g.size(); i++) {
-    res += outp(at(g, i), at(g, i + 1));
+    res += outp(g[i], g[(i+1)%g.size()]);
   }
   return res / 2.0;
 }
@@ -240,9 +241,9 @@ D areaG(G g) {
 int containsGP(G g, P p) {
   int side = -1;
   for(int i = 0; i < (int)g.size(); i++) {
-    if(ccw(at(g, i), at(g, i + 1), p) == 0) return 0;
-    P a = vec(p, at(g, i));
-    P b = vec(p, at(g, i + 1));
+    if(ccw(g[i], g[(i+1)%g.size()], p) == 0) return 0;
+    P a = vec(p, g[i]);
+    P b = vec(p, g[(i+1)%g.size()]);
     if(a.y > b.y) swap(a, b);
     if(sig(a.y, 0.0) <= 0 && sig(b.y, 0.0) > 0 && sig(outp(a, b), 0.0) > 0) side *= -1;
   }
@@ -278,7 +279,7 @@ G convex_hull(vector<P> ps) {
 G convex_cut(G g, L l) {
   G res;
   for(int i = 0; i < (int)g.size(); ++i) {
-    P a = g[i%g.size()];
+    P a = g[i];
     P b = g[(i+1)%g.size()];
     if(ccw(l.a, l.b, a) != -1) res.push_back(a);
     // 端の点を含まないiLS
