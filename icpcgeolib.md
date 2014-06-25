@@ -1,8 +1,8 @@
 TODO: 三角形の5心, 線分アレンジメント, 点対, ビジュアライザ
 
-http://www.prefield.com/algorithm/geometry/contains.html
-http://old.imoz.jp/2010/07/visualizer-for-icpc/
-http://d.hatena.ne.jp/sune2/20110819
+* http://www.prefield.com/algorithm/geometry/contains.html
+* http://old.imoz.jp/2010/07/visualizer-for-icpc/
+* http://d.hatena.ne.jp/sune2/20110819
 
 ```cpp
 #include <iostream>
@@ -287,5 +287,18 @@ G convex_cut(G g, L l) {
     }
   }
   return res;
+}
+// aとbの垂直二等分線をaが左側に来るように計算する
+L bisector(P a, P b) {
+  P p = (a + b) / 2;
+  return L(p, p + rot90(vec(a,b)));
+}
+// 外枠をgとして点集合vのk番目の点のボロノイ領域を返す
+G voronoi_cell(G g, vector<P> v, int k) {
+  for(int i = 0; i < (int)v.size(); ++i) {
+    if(i == k) continue;
+    g = convex_cut(g, bisector(v[k], v[i]));
+  }
+  return g;
 }
 ```
