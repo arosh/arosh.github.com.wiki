@@ -1,5 +1,9 @@
 TODO: 三角形の5心, 線分アレンジメント, 点対, ビジュアライザ
 
+http://www.prefield.com/algorithm/geometry/contains.html
+http://old.imoz.jp/2010/07/visualizer-for-icpc/
+http://d.hatena.ne.jp/sune2/20110819
+
 ```cpp
 #include <iostream>
 #include <algorithm>
