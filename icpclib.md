@@ -71,7 +71,7 @@ cout.setf(ios::fixed); cout.precision(10);
 vector<int> v = { 1, 1, 2, 3, 5 };
 v.erase(remove(v.begin(), v.end(), 3), v.end());
 v.erase(unique(v.begin(), v.end()), v.end());
-v.erase(v.begin() + 2); // v[0]だけ消す (v.end()不要)
+v.erase(v.begin() + 2); // v[2]だけ消す (v.end()不要)
 rotate(v.begin(), v.begin() + 2, v.end()); // v[2]が最初に来る
 
 // mapやsetの比較関数
