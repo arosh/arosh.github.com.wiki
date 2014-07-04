@@ -307,30 +307,6 @@ G voronoi_cell(G g, vector<P> v, int k) {
 使い方 `./main 2> data.js && firefox vis.html`
 
 ```cpp
-#include <iostream>
-#include <algorithm>
-using namespace std;
-
-typedef double D;
-
-struct P {
-  D x, y;
-  P() { }
-  P(D x_, D y_) : x(x_), y(y_) { }
-};
-
-struct L {
-  P a, b;
-  L() { }
-  L(P a_, P b_) : a(a_), b(b_) { }
-};
-
-struct C {
-  P p; D r;
-  C() { }
-  C(P p_, D r_) : p(p_), r(r_) { }
-};
-
 const int ZOOM = 10;
 const int CENTER = 400;
 
@@ -340,18 +316,15 @@ void vis_red() {
 void vis_black() {
   cerr << "c.storkeStyle = 'rgb(0,0,0)';" << endl;
 }
-
 void vis_line(L l) {
   cerr << "line("
     << CENTER+ZOOM*l.a.x << "," << CENTER-ZOOM*l.a.y << ","
     << CENTER+ZOOM*l.b.x << "," << CENTER-ZOOM*l.b.y << ");" << endl;
 }
-
 void vis_point(P p) {
   cerr << "circle("
     << CENTER+ZOOM*p.x << "," << CENTER-ZOOM*p.y << ",2);" << endl;
 }
-
 void vis_circle(C c) {
   cerr << "circle("
     << CENTER+ZOOM*c.p.x << "," << CENTER-ZOOM*c.p.y << "," << ZOOM*c.r << ");" << endl;
