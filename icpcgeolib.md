@@ -1,8 +1,6 @@
-TODO: 三角形の5心, 線分アレンジメント, 点対, ビジュアライザ
+TODO: 三角形の5心, 線分アレンジメント, 点対
 
 * http://www.prefield.com/algorithm/geometry/contains.html
-* http://old.imoz.jp/2010/07/visualizer-for-icpc/
-* http://d.hatena.ne.jp/sune2/20110819
 
 ```cpp
 #include <iostream>
@@ -303,3 +301,90 @@ G voronoi_cell(G g, vector<P> v, int k) {
   return g;
 }
 ```
+
+## ビジュアライザ
+
+使い方 `./main 2> data.js && firefox vis.html`
+
+```cpp
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+typedef double D;
+
+struct P {
+  D x, y;
+  P() { }
+  P(D x_, D y_) : x(x_), y(y_) { }
+};
+
+struct L {
+  P a, b;
+  L() { }
+  L(P a_, P b_) : a(a_), b(b_) { }
+};
+
+struct C {
+  P p; D r;
+  C() { }
+  C(P p_, D r_) : p(p_), r(r_) { }
+};
+
+const int ZOOM = 10;
+const int CENTER = 400;
+
+void vis_red() {
+  cerr << "c.storkeStyle = 'rgb(255,0,0)';" << endl;
+}
+void vis_black() {
+  cerr << "c.storkeStyle = 'rgb(0,0,0)';" << endl;
+}
+
+void vis_line(L l) {
+  cerr << "line("
+    << CENTER+ZOOM*l.a.x << "," << CENTER-ZOOM*l.a.y << ","
+    << CENTER+ZOOM*l.b.x << "," << CENTER-ZOOM*l.b.y << ");" << endl;
+}
+
+void vis_point(P p) {
+  cerr << "circle("
+    << CENTER+ZOOM*p.x << "," << CENTER-ZOOM*p.y << ",2);" << endl;
+}
+
+void vis_circle(C c) {
+  cerr << "circle("
+    << CENTER+ZOOM*c.p.x << "," << CENTER-ZOOM*c.p.y << "," << ZOOM*c.r << ");" << endl;
+}
+```
+
+vis.html
+```html
+<script>
+function line(x,y,a,b) {
+  c.beginPath();
+  c.moveTo(x,y);
+  c.lineTo(a,b);
+  c.stroke();
+}
+function circle(x,y,r) {
+  c.beginPath();
+  c.arc(x,y,r,0,7,0);
+  c.stroke();
+}
+window.onload = function() {
+  c = document.getElementById('c').getContext('2d');
+  c.strokeStyle = 'rgb(0,0,255)';
+  line(400,0,400,800);
+  line(0,400,800,400);
+  c.strokeStyle = 'rgb(0,0,0)';
+  document.getElementById('s').src = 'data.js';
+}
+</script>
+<body>
+<canvas id="c" width="800" height="800"
+  style="border:1px solid #000;"></canvas>
+<script id="s"></script>
+</body> 
+```
+
