@@ -300,6 +300,31 @@ G voronoi_cell(G g, vector<P> v, int k) {
   }
   return g;
 }
+Graph segmentArrangement(const vector<L> &ss, vector<P> &ps) {
+  for (int i = 0; i < ss.size(); ++i) { // O(n^2)
+    ps.push_back( ss[i][0] );
+    ps.push_back( ss[i][1] );
+    for (int j = i+1; j < ss.size(); ++j)
+      if (intersectSS(ss[i], ss[j]))
+        ps.push_back( crosspoint(ss[i], ss[j]) );
+  }
+  sort(ALL(ps)); ps.erase(unique(ALL(ps)), ps.end());
+
+  Graph g(ps.size());
+  for (int i = 0; i < ss.size(); ++i) {
+    vector< pair<double, int> > list;
+    for (int j = 0; j < ps.size(); ++j)
+      if (intersectSP(ss[i], ps[j]))
+        list.push_back(make_pair(norm(ss[i][0]-ps[j]), j));
+    sort(ALL(list));
+    for (int j = 0; j+1 < list.size(); ++j) {
+      int a = list[j].second, b = list[j+1].second;
+      g[a].push_back( Edge(a, b, abs(ps[a]-ps[b])) );
+      g[b].push_back( Edge(b, a, abs(ps[a]-ps[b])) );
+    }
+  }
+  return g;
+}
 ```
 
 ## ビジュアライザ
@@ -360,4 +385,3 @@ window.onload = function() {
 <script id="s"></script>
 </body> 
 ```
-
