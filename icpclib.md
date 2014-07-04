@@ -429,7 +429,7 @@ v = 0 からはじまり、v = 0で終わるとき
 
 ```cpp
 const int MAX_N = 16;
-const int inf = (int)1e9;
+const int INF = (int)1e9;
 
 int d[MAX_N][MAX_N];
 int dp[MAX_N][1 << MAX_N];
@@ -439,7 +439,7 @@ int tsp(int v, int b) {
     // 全ての頂点を経由し、戻ってきた
     if(b == (1 << N) - 1 && v == 0) return 0;
 
-    int res = inf;
+    int res = INF;
     for(int i = 0; i < N; i++) {
         if(b & (1 << i)) continue;
         res = min(res, tsp(i, b | (1 << i)) + d[v][i]);
@@ -460,18 +460,15 @@ struct Scc {
     const int V; // 頂点数
     vector<vector<int> > G, revG; // グラフの隣接リスト表現と、その逆グラフ
     vector<int> order; // scc()を呼ぶと、トポロジカル順序が入る
-
     vector<int> vs; // 帰りがけ順序
     vector<bool> used; // STL注意
 
-    // @param v 頂点数
     Scc(int v) : V(v), G(v), revG(v), order(v), used(v) { }
 
     void add_edge(int from, int to) {
         G[from].push_back(to);
         revG[to].push_back(from);
     }
-
     void dfs(int v) {
         used[v] = true;
         for(int to : G[v]) {
@@ -479,7 +476,6 @@ struct Scc {
         }
         vs.push_back(v);
     }
-
     void rdfs(int v, int k) {
         used[v] = true;
         order[v] = k;
@@ -487,7 +483,6 @@ struct Scc {
             if(used[to] == false) rdfs(to, k);
         }
     }
-
     // @return 強連結成分を潰してDAGを作ったときの頂点数
     int compute() {
         vs.clear();
@@ -495,15 +490,12 @@ struct Scc {
         for(int i = 0; i < V; i++) {
             if(used[i] == false) dfs(i);
         }
-
         int k = 0;
         reverse(vs.begin(), vs.end());
         used.assign(V, false);
-
         for(int v : vs) {
             if(used[v] == false) rdfs(v, k++);
         }
-
         return k;
     }
 };
@@ -517,12 +509,12 @@ struct TopologicalSort {
     vector<vector<int> > G;
     vector<char> used;
     vector<int> ord;
+
     TopologicalSort(int n) : N(n), G(n) { }
 
     void add_edge(int from, int to) {
         G[from].push_back(to);
     }
-
     void dfs(int v) {
         used[v] = true;
         for(int i : G[v]) {
@@ -530,7 +522,6 @@ struct TopologicalSort {
         }
         ord.push_back(v);
     }
-
     // ordに結果が入る
     void sort() {
         used.assign(N, false);
@@ -558,13 +549,11 @@ struct LCA {
     for(int x = 1; x < N; x *= 2) logN++;
     parent.assign(max(logN, 1), vector<int>(N));
   }
-
   // どちらが根であってもOK
   void add_edge(int u, int v) {
     G[u].push_back(v);
     G[v].push_back(u);
   }
-
   void dfs(int v, int par, int dep) {
     depth[v] = dep;
     parent[0][v] = par;
@@ -572,7 +561,6 @@ struct LCA {
       if(next != par) dfs(next, v, dep + 1);
     }
   }
-
   void init(int root) {
     dfs(root, -1, 0);
     for(int k = 1; k < logN; k++) {
@@ -582,7 +570,6 @@ struct LCA {
       }
     }
   }
-
   int lca(int u, int v) {
     if(depth[u] > depth[v]) swap(u, v); // vのほうが深くなる
     // uとvの深さが同じになるまでvを根の方向に移動する
@@ -894,7 +881,7 @@ pが素数、pとnが互いに素であるとき、n^(p-1)=1 (mod p)
 
 φ(n) := i <- 1..n について gcd(n,i)==1 の個数
 
-TODO: どちらかというとO(√n)の実装のほうがほしい…
+TODO: どちらかというとO(√n)の実装のほうがほしい… (いつかのSRM Div2 Hard. 620?)
 
 ```cpp
 vector<int> euler(int n) {
@@ -915,8 +902,8 @@ vector<int> euler(int n) {
 x^k % m を計算する。m^2 < INT_MAX ならば桁あふれしない
 
 ```cpp
-lint powMod(lint x, lint y, lint mod) {
-    lint res = 1;
+ll pow_mod(ll x, ll y, ll mod) {
+    ll res = 1;
     for(; y > 0; y >>= 1, (x *= x) %= mod) {
         if(y & 1) (res *= x) %= mod;
     }
