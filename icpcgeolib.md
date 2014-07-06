@@ -54,13 +54,14 @@ int ccw(P a, P b, P c) { // 重なっている点があるとうまく動かな�
   b = vec(a, b); c = vec(a, c);
 
   // a - b - c が折れ曲がるとき
-  if(sig(outp(b, c), 0.0) > 0) return +1; // 反時計回り
-  if(sig(outp(b, c), 0.0) < 0) return -1; // 時計回り
+  if(sig(outp(b, c),0.0) > 0) return +1; // 反時計回り
+  if(sig(outp(b, c),0.0) < 0) return -1; // 時計回り
 
   // a - b - c が直線上に並ぶとき
-  if(sig(inp(b, c), 0.0) < 0) return +2; // c - a - b
-  if(norm(b) < norm(c))       return -2; // a - b - c
-  return 0;                              // a - c - b
+  // sigを使わない実装が主流っぽい？
+  if(sig(inp(b, c),0.0) < 0)   return +2; // c - a - b
+  if(sig(norm(b),norm(c)) < 0) return -2; // a - b - c
+  return 0;                               // a - c - b
 }
 P projection(L l, P p) { // 直線lに対する点pの写像
   P a = vec(l.a, l.b);
@@ -300,30 +301,48 @@ G voronoi_cell(G g, vector<P> v, int k) {
   }
   return g;
 }
-Graph segmentArrangement(const vector<L> &ss, vector<P> &ps) {
-  for (int i = 0; i < ss.size(); ++i) { // O(n^2)
-    ps.push_back( ss[i][0] );
-    ps.push_back( ss[i][1] );
-    for (int j = i+1; j < ss.size(); ++j)
-      if (intersectSS(ss[i], ss[j]))
-        ps.push_back( crosspoint(ss[i], ss[j]) );
-  }
-  sort(ALL(ps)); ps.erase(unique(ALL(ps)), ps.end());
-
-  Graph g(ps.size());
-  for (int i = 0; i < ss.size(); ++i) {
-    vector< pair<double, int> > list;
-    for (int j = 0; j < ps.size(); ++j)
-      if (intersectSP(ss[i], ps[j]))
-        list.push_back(make_pair(norm(ss[i][0]-ps[j]), j));
-    sort(ALL(list));
-    for (int j = 0; j+1 < list.size(); ++j) {
-      int a = list[j].second, b = list[j+1].second;
-      g[a].push_back( Edge(a, b, abs(ps[a]-ps[b])) );
-      g[b].push_back( Edge(b, a, abs(ps[a]-ps[b])) );
+struct Edge {
+  int from, to;
+  double cost;
+  Edge(int from_, int to_, double cost_) : from(from_), to(to_), cost(cost_) { }
+};
+// uniqueするのに必要 (悪用厳禁)
+// もしかしたらEPSを考慮したほうが良いかもしれない
+bool operator ==(P a, P b) {
+  return a.x == b.x && a.y == b.y;
+}
+vector<vector<Edge>> segment_arrangement(vector<L> ss, vector<P> &ps) {
+  for(int i = 0; i < (int)ss.size(); ++i) {
+    ps.push_back(ss[i].a);
+    ps.push_back(ss[i].b);
+    for(int j = i + 1; j < (int)ss.size(); ++j) {
+      // iSSは端を含むが、後でuniqueするので気にしない
+      if(iSS(ss[i], ss[j])) {
+        ps.push_back(cLL(ss[i], ss[j]));
+      }
     }
   }
-  return g;
+  sort(ps.begin(), ps.end());
+  ps.erase(unique(ps.begin(), ps.end()), ps.end());
+
+  // もしかしたら隣接行列にしたほうが良いかもしれない
+  vector<vector<Edge>> G(ps.size());
+  for(int i = 0; i < (int)ss.size(); ++i) {
+    vector<pair<double,int>> li;
+    for(int j = 0; j  < (int)ps.size(); ++j) {
+      if(iSP(ss[i], ps[j])) {
+        li.emplace_back(norm(ss[i].a - ps[j]), j);
+      }
+    }
+    sort(li.begin(), li.end());
+    for(int j = 0; j < (int)li.size() - 1; ++j) {
+      int a = li[j].second;
+      int b = li[j+1].second;
+      G[a].emplace_back(a, b, abs(ps[a] - ps[b]));
+      G[b].emplace_back(b, a, abs(ps[a] - ps[b]));
+    }
+  }
+  return G;
 }
 ```
 
