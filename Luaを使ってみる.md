@@ -46,6 +46,14 @@ LDLIBS=-llua5.2
 * `LUA_USE_APICHECK`を付けると[スタックのインデックスのチェックをしてくれる](
 http://lua-users.org/wiki/BindingCodeToLua)
 
+### おまじない
+
+Luaは存在していない変数へのアクセスがあったとき、その変数をグローバル変数として扱うので、そのまま使うと闇不可避。
+
+`require("strict")`を先頭で宣言しておくのが良いだろう。
+
+参考: [「SDL + OpenGL でゲームプログラム」講座 Luaスクリプトの実行](http://hyakuren-soft.sakura.ne.jp/games_html/lua_basic_page.html)
+
 ### LuaのBinding
 
 LuaのBindingは[Wikiで無数に列挙されている](http://lua-users.org/wiki/BindingCodeToLua)が、Ubuntuのリポジトリで管理されているのは以下のものくらいしか無かった。
