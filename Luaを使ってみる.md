@@ -1,12 +1,12 @@
 環境: Ubuntu 14.04 amd64
 
-## 準備
+### 準備
 
 ```
 sudo apt-get install liblua5.2-dev
 ```
 
-## まずはHelloWorld
+### まずはHelloWorld
 
 ```cpp
 // hello.cpp
