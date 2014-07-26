@@ -9,6 +9,8 @@ sudo apt-get install liblua5.2-dev
 ### 重要な情報源
 
 * [ReferenceのIndex](http://www.lua.org/manual/5.2/index.html#index)
+* [良いもの。悪いもの。 Lua基礎文法最速マスター](http://handasse.blogspot.com/2010/02/lua.html) - いつものアレ
+* [ドットインストール Lua入門](http://dotinstall.com/lessons/basic_lua) - 参考リンク一覧も便利
 
 ### まずはHelloWorld
 
