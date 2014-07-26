@@ -46,6 +46,44 @@ LDLIBS=-llua5.2
 * `LUA_USE_APICHECK`を付けると[スタックのインデックスのチェックをしてくれる](
 http://lua-users.org/wiki/BindingCodeToLua)
 
+### スタックの表示
+
+車輪の再発明感が半端無いが、一応実装してみた。
+
+```cpp
+void dumpstack(lua_State *L) {
+  using std::cerr;
+  using std::endl;
+
+  cerr << "[Lua]" << endl;;
+  int size = lua_gettop(L);
+  for(int i = size; i >= 1; --i) {
+    cerr << "[" << i << "] ";
+
+    int type = lua_type(L, i);
+    switch(type) {
+      case LUA_TBOOLEAN:
+        cerr << (lua_toboolean(L, i) ? "true" : "false");
+        break;
+
+      case LUA_TNUMBER:
+        cerr << lua_tonumber(L, i);
+        break;
+
+      case LUA_TSTRING:
+        cerr << "\"" << lua_tostring(L, i) << "\"";
+        break;
+
+      case LUA_TNIL:
+        cerr << "nil";
+        break;
+    }
+
+    cerr << endl;
+  }
+}
+```
+
 ### おまじない
 
 Luaは存在していない変数へのアクセスがあったとき、その変数をグローバル変数として扱うので、そのまま使うと闇不可避。
