@@ -33,3 +33,11 @@ LDLIBS=-llua5.2
 * `lua_close(L);`は[無くてもだいたいOK](http://www.lua.org/manual/5.2/manual.html#lua_close)
 * `LUA_USE_APICHECK`を付けると[スタックのインデックスのチェックをしてくれる](
 http://lua-users.org/wiki/BindingCodeToLua)
+
+### LuaのBinding
+
+LuaのBindingは[Wikiに無数のライブラリが列挙されている](http://lua-users.org/wiki/BindingCodeToLua)が、Ubuntuのリポジトリで管理されているのは以下のものくらいしか無かった。
+
+* luabind
+* tolua
+* tolua++
