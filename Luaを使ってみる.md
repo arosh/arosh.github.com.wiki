@@ -51,7 +51,7 @@ http://lua-users.org/wiki/BindingCodeToLua)
 車輪の再発明感が半端無いが、一応実装してみた。
 
 ```cpp
-void dumpstack(lua_State *L) {
+void dump_stack(lua_State *L) {
   using std::cerr;
   using std::endl;
 
