@@ -1,0 +1,21 @@
+## 準備
+
+```
+sudo apt-get install liblua5.2-dev
+```
+
+## まずはHelloWorld
+
+hello.cpp
+
+```cpp
+#include <lua5.2/lua.hpp>
+
+int main(int argc, const char *argv[]) {
+  lua_State *L = luaL_newstate();
+  luaL_openlibs(L);
+  luaL_dofile(L, "hello.lua");
+}
+```
+
+`lua_close(L);`は[無くてもだいたいOK])http://www.lua.org/manual/5.2/manual.html#lua_close)
