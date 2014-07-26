@@ -36,7 +36,7 @@ http://lua-users.org/wiki/BindingCodeToLua)
 
 ### LuaのBinding
 
-LuaのBindingは[Wikiに無数のライブラリが列挙されている](http://lua-users.org/wiki/BindingCodeToLua)が、Ubuntuのリポジトリで管理されているのは以下のものくらいしか無かった。
+LuaのBindingは[Wikiで無数に列挙されている](http://lua-users.org/wiki/BindingCodeToLua)が、Ubuntuのリポジトリで管理されているのは以下のものくらいしか無かった。
 
 * luabind
 * tolua
