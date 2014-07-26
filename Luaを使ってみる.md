@@ -6,9 +6,8 @@ sudo apt-get install liblua5.2-dev
 
 ## まずはHelloWorld
 
-hello.cpp
-
 ```cpp
+// hello.cpp
 #include <lua5.2/lua.hpp>
 
 int main(int argc, const char *argv[]) {
