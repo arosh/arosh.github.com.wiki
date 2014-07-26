@@ -34,6 +34,7 @@ print("Hello, world!")
 ```
 
 ```make
+# Makefile
 CXXFLAGS=-DLUA_USE_APICHECK -std=c++11 -Wall -Wextra -g
 LDLIBS=-llua5.2
 ```
