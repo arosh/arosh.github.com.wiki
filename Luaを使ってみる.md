@@ -19,4 +19,5 @@ int main(int argc, const char *argv[]) {
 }
 ```
 
-`lua_close(L);`は[無くてもだいたいOK](http://www.lua.org/manual/5.2/manual.html#lua_close)
+* `lua.hpp`の実態は`lua.h`、`lualib.h`、`lauxlib.h`をincludeしているだけ。
+* `lua_close(L);`は[無くてもだいたいOK](http://www.lua.org/manual/5.2/manual.html#lua_close)
