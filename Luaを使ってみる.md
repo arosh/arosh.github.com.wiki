@@ -19,4 +19,4 @@ int main(int argc, const char *argv[]) {
 }
 ```
 
-`lua_close(L);`は[無くてもだいたいOK])http://www.lua.org/manual/5.2/manual.html#lua_close)
+`lua_close(L);`は[無くてもだいたいOK](http://www.lua.org/manual/5.2/manual.html#lua_close)
