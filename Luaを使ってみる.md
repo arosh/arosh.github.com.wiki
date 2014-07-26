@@ -10,12 +10,17 @@ sudo apt-get install liblua5.2-dev
 
 ```cpp
 // hello.cpp
+#include <iostream>
 #include <lua5.2/lua.hpp>
 
 int main(int argc, const char *argv[]) {
   lua_State *L = luaL_newstate();
   luaL_openlibs(L);
-  luaL_dofile(L, "hello.lua");
+  int err = luaL_dofile(L, "hello.lua");
+  if(err) {
+    const char *lua_message = lua_tostring(L, -1);
+    std::cerr << "[Lua] " << lua_message << std::endl;
+  }
 }
 ```
 
