@@ -8,7 +8,7 @@ sudo apt-get install liblua5.2-dev
 
 ### 重要な情報源
 
-* [ReferenceのIndex](http://www.lua.org/manual/5.1/index.html#index)
+* [ReferenceのIndex](http://www.lua.org/manual/5.2/index.html#index)
 
 ### まずはHelloWorld
 
