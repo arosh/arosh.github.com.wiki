@@ -1,4 +1,4 @@
-環境: Ubuntu 14.04 amd64
+環境: Ubuntu14.04(amd64), Lua5.2
 
 ### 準備
 
@@ -41,10 +41,13 @@ CXXFLAGS=-DLUA_USE_APICHECK -std=c++11 -Wall -Wextra -g
 LDLIBS=-llua5.2
 ```
 
-* `lua.hpp`の実態は`lua.h`、`lualib.h`、`lauxlib.h`をincludeしているだけ
-* `lua_close(L);`は[無くてもだいたいOK](http://www.lua.org/manual/5.2/manual.html#lua_close)
+* `lua.hpp`の実態は`lua.h`、`lualib.h`、`lauxlib.h`をincludeしているだけ。
+* `lua_close(L);`は[無くてもだいたいOK](http://www.lua.org/manual/5.2/manual.html#lua_close)。
 * `LUA_USE_APICHECK`を付けると[スタックのインデックスのチェックをしてくれる](
-http://lua-users.org/wiki/BindingCodeToLua)
+http://lua-users.org/wiki/BindingCodeToLua)。
+* `luaL_`で始まる関数は[auxiliary library](http://www.lua.org/manual/5.2/manual.html#5)と呼ばれているもので、`lauxlib.h`をincludeすると使える高レベルな関数群である。`lua_`で始まっているものよりも、こちらを優先して使うほうが良い。
+  * `lua_tostring`の代わりに`luaL_checkstring`を使ったり、`lua_tonumber`の代わりに`lua_checkint`を使ったりしたほうが良いだろう。
+  * `luaL_tolstring`を使ったら`dump_stack`の実装が簡単になりそうな気もする。
 
 ### スタックの表示
 
