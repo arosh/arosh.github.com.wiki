@@ -201,20 +201,15 @@ struct UnionFind {
     bool same(int x, int y) {
         return root(x) == root(y);
     }
+    int size(int x) {
+        return -data[root(x)];
+    }
     void merge(int x, int y) {
         x = root(x), y = root(y);
         if(x != y) {
             if(size(y) > size(x)) swap(x, y); // 例のテク
             data[x] += data[y]; data[y] = x;
         }
-    }
-    int size(int x) {
-        return -data[root(x)];
-    }
-    int count_union() {
-        int res = 0;
-        for(int i = 0; i < (int)data.size(); i++) res += (data[i] < 0);
-        return res;
     }
 };
 ```
