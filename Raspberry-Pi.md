@@ -29,3 +29,7 @@ KEYMAP=jp106
 * タイムゾーンを設定した
 
 `timedatectl set-timezone Asia/Tokyo`
+
+* ハードウェアクロックの設定？
+
+`hwclock -r --debug`すると`/dev/rtc`が無いと言われた。まぁそうだろう。
