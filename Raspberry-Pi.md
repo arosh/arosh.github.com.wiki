@@ -2,6 +2,11 @@
 
 * Raspberry Pi Model B+
 
+### 有用なリンク
+
+* [systemdの使い方](https://wiki.archlinux.org/index.php/Systemd_(%E6%97%A5%E6%9C%AC%E8%AA%9E)#systemctl_.E3.81.AE.E5.9F.BA.E6.9C.AC.E7.9A.84.E3.81.AA.E4.BD.BF.E3.81.84.E6.96.B9)
+* [ビギナーズガイド](https://wiki.archlinux.org/index.php/Beginners%27_Guide_(%E6%97%A5%E6%9C%AC%E8%AA%9E))
+
 ### いままでにやったこと
 
 * ArchLinuxをインストールした。
