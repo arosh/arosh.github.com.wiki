@@ -59,4 +59,6 @@ passwd arosh
 # pacman -S sudo
 # EDITOR=vim visudo
 %wheel ALL=(ALL) ALL
+# pacman -S bash-completion
 ```
+
