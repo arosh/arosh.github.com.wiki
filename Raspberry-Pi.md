@@ -65,3 +65,7 @@ rootのターミナルログインも禁止しようかと思ったけど、[や
 %wheel ALL=(ALL) ALL
 # pacman -S bash-completion
 ```
+
+* SSHの設定
+
+`/etc/ssh/sshd_config`で`PermitRootLogin`だけnoにしておいた。
