@@ -24,6 +24,8 @@ ja_JP.UTF-8 UTF-8
 KEYMAP=jp106
 ```
 
-#### 追記
+追記: `localectl set-keymap jp106`でも同様のことができる。
 
-`localectl set-keymap jp106`でも同様のことができる。
+* タイムゾーンを設定した
+
+`timedatectl set-timezone Asia/Tokyo`
