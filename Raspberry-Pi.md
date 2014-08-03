@@ -69,3 +69,12 @@ rootのターミナルログインも禁止しようかと思ったけど、[や
 * SSHの設定
 
 `/etc/ssh/sshd_config`で`PermitRootLogin`だけnoにしておいた。
+
+* systemd関係
+
+polkitというのを導入するとrootでなくてもrebootできたりするらしいので、導入した。
+
+```
+$ sudo pacman -S polkit
+$ systemctl reboot
+```
