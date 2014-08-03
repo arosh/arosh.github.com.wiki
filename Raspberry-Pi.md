@@ -52,7 +52,11 @@ useradd -m -G wheel arosh
 passwd arosh
 ```
 
+* sudoの設定
+
+須藤さんを使うことにした([参考](https://wiki.archlinux.org/index.php/Sudo_(%E6%97%A5%E6%9C%AC%E8%AA%9E)))
 ```
+# pacman -S sudo
 # EDITOR=vim visudo
 %wheel ALL=(ALL) ALL
 ```
