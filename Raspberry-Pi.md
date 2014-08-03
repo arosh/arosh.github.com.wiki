@@ -37,3 +37,17 @@ KEYMAP=jp106
 * ホストネームの設定
 
 `hostnamectl set-hostname rpi`
+
+* ユーザの作成
+
+`man useradd`参照
+
+```
+useradd -m -G wheel arosh
+passwd arosh
+```
+
+```
+# EDITOR=vim visudo
+%wheel ALL=(ALL) ALL
+```
