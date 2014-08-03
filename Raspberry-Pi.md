@@ -33,3 +33,7 @@ KEYMAP=jp106
 * ハードウェアクロックの設定？
 
 `hwclock -r --debug`すると`/dev/rtc`が無いと言われた。まぁそうだろう。
+
+* ホストネームの設定
+
+`hostnamectl set-hostname rpi`
