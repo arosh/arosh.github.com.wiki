@@ -54,11 +54,12 @@ passwd arosh
 
 * sudoの設定
 
-須藤さんを使うことにした([参考](https://wiki.archlinux.org/index.php/Sudo_(%E6%97%A5%E6%9C%AC%E8%AA%9E)))
+須藤さんを使うことにした([参考](https://wiki.archlinux.org/index.php/Sudo_(%E6%97%A5%E6%9C%AC%E8%AA%9E)))。
+
+rootのターミナルログインも禁止しようかと思ったけど、[やめとけって言われた](https://wiki.archlinux.org/index.php/Sudo_(%E6%97%A5%E6%9C%AC%E8%AA%9E)#root_.E3.83.AD.E3.82.B0.E3.82.A4.E3.83.B3.E3.82.92.E7.84.A1.E5.8A.B9.E5.8C.96)のでやめた。
 ```
 # pacman -S sudo
 # EDITOR=vim visudo
 %wheel ALL=(ALL) ALL
 # pacman -S bash-completion
 ```
-
