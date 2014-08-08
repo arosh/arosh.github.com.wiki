@@ -22,6 +22,8 @@ en_US.UTF-8 UTF-8
 ja_JP.UTF-8 UTF-8
 ```
 
+`locale-gen`
+
 `localectl set-locale LANG="ja_JP.UTF-8"`
 
 * 接続はほとんどSSHで行っているが、何かあった時のためにキーマップを設定した ([参考](https://wiki.archlinux.org/index.php/Beginners%27_Guide_(%E6%97%A5%E6%9C%AC%E8%AA%9E)#.E3.82.B3.E3.83.B3.E3.82.BD.E3.83.BC.E3.83.AB.E3.83.95.E3.82.A9.E3.83.B3.E3.83.88.E3.81.A8.E3.82.AD.E3.83.BC.E3.83.9E.E3.83.83.E3.83.97))
