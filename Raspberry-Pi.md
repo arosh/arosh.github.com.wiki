@@ -76,6 +76,8 @@ rootのターミナルログインも禁止しようかと思ったけど、[や
 
 [polkitというのを導入するとrootでなくてもrebootできたりするらしい](https://wiki.archlinux.org/index.php/Systemd_(%E6%97%A5%E6%9C%AC%E8%AA%9E)#.E9.9B.BB.E6.BA.90.E7.AE.A1.E7.90.86)ので、導入した。なんかtimeoutして動かないんですがそれは…
 
+追記: 再起動したら正常に使えるようになりました。
+
 ```
 $ sudo pacman -S polkit
 $ systemctl reboot
