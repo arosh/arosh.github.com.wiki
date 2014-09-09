@@ -10,8 +10,8 @@ sudo apt-get install -y cpputest
 
 ### HelloWorld
 
-hello.cpp
 ```cpp
+// hello.cpp
 #include <CppUTest/CommandLineTestRunner.h>
 
 int add(int a, int b) {
@@ -32,8 +32,10 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-Makefile
 ```make
+# Makefile
 CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -g
 LDLIBS=-lCppUTest
 ```
+
+* setup()とteardown()はTESTごとに呼び出される (CHECKごとではなく)。
