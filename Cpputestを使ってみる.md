@@ -39,3 +39,5 @@ LDLIBS=-lCppUTest
 ```
 
 * setup()とteardown()はTESTごとに呼び出される (CHECKごとではなく)。
+* Assertionはいろいろあるけど(expedted, actual)の順なので注意
+* CHECK_EQUALはマクロによって実装されているので, actualに関数を書いたりすると、その関数が複数回呼び出される。モックで呼び出し回数をチェックしている時には注意(モックのテストを書くとか意味不明だけど)。CHECK_EQUALではなくLONG_EQUALを使えばこの問題は起こらない。\[[ref](http://cpputest.github.io/manual.html#assertions)\]
