@@ -22,7 +22,7 @@ set backspace=indent,eol,start
 
 ```make
 # 速度が遅いときは-D_GLIBCXX_DEBUGと-gを外して-O2を付ける
-CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -g
+CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g
 ```
 
 Vimの操作
