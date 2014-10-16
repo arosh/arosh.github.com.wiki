@@ -1,6 +1,4 @@
-TODO: 三角形の5心, 線分併合, 点対
-
-* http://www.prefield.com/algorithm/geometry/contains.html
+TODO: 点対
 
 ```cpp
 #include <iostream>
