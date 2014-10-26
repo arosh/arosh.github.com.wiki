@@ -1,3 +1,8 @@
+* sigよりsgnのほうが良いかもしれない
+* operator /を排除する
+* normを消してabsに統一したほうが分かりやすいかも
+* operator <をラムダ式にする
+
 ```cpp
 #include <iostream>
 #include <algorithm>
