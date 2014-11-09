@@ -375,29 +375,32 @@ struct SegTree {
 
 ```cpp
 struct Edge {
-  int src, dst, cost;
-  Edge(int s, int d, int c) : src(s), dst(d), cost(c) { }
+  int to, cost;
+  Edge(int to_, int cost_) : to(to_), cost(cost_) { }
 };
+
 struct State {
   int pos, cost;
-  State(int p, int c) : pos(p), cost(c) { }
-  bool operator >(const State &rhs) const {
-    return cost > rhs.cost;
+  State(int pos_, int cost_) : pos(pos_), cost(cost_) { }
+  bool operator <(const State &s) const {
+    return cost > s.cost;
   }
 };
-typedef vector<vector<Edge>> Graph;
-vector<int> shortest_path(const Graph &G, int r) {
-  vector<int> d(G.size(), INF);
-  d[r] = 0;
-  priority_queue<State, vector<State>, greater<State> > Q;
-  Q.push(State(r, 0));
+
+vector<int> shortest_path(const vector<vector<Edge>> &G, const int src) {
+  const int n = G.size();
+  vector<int> d(n);
+  fill(d.begin(), d.end(), INF);
+  priority_queue<State> Q;
+  Q.emplace(src, 0);
+  d[src] = 0;
   while(!Q.empty()) {
     State s = Q.top(); Q.pop();
     if(s.cost > d[s.pos]) continue;
-    for(const Edge &e : G[s.pos]) {
-      if(d[e.dst] > d[e.src] + e.cost) {
-        d[e.dst] = d[e.src] + e.cost;
-        Q.push(State(e.dst, d[e.dst]));
+    for(Edge e : G[s.pos]) {
+      if(d[e.to] > s.cost + e.cost) {
+        d[e.to] = s.cost + e.cost;
+        Q.emplace(e.to, d[e.to]);
       }
     }
   }
