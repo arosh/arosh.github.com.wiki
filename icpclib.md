@@ -558,7 +558,7 @@ struct LCA {
       if(next != par) dfs(next, v, dep + 1);
     }
   }
-  void init(int root) {
+  void build(int root) {
     dfs(root, -1, 0);
     for(int k = 1; k < logN; k++) {
       for(int v = 0; v < N; v++) {
