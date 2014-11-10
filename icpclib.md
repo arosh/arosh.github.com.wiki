@@ -223,24 +223,22 @@ struct UnionFind {
 
 ```cpp
 struct BIT {
-    int n;
-    vector<int> data;
-    BIT(int size) : n(size), data(size+1, 0) { }
-    void add(int k, int a) {
-        k++;
-        while(k <= n) { data[k] += a; k += (k & -k); }
+  int N;
+  vector<int> data;
+  BIT(int n) : N(n), data(n + 1, 0) { }
+  void add(int a, int w) {
+    ++a;
+    for(int x = a; x <= N; x += x & -x) {
+      data[x] += w;
     }
-    // [0, i) の和(半開区間に注意)
-    int sum(int k) {
-        int s = 0;
-        while(k > 0) { s += data[k]; k -= (k & -k); }
-        return s;
+  }
+  int sum(int a) {
+    int ret = 0;
+    for(int x = a; x > 0; x -= x & -x) {
+      ret += data[x];
     }
-    void update(int k, int a) {
-        int p = sum(k + 1) - sum(k);
-        add(k, -p);
-        add(k, a);
-    }
+    return ret;
+  }
 };
 ```
 
