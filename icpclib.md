@@ -57,7 +57,7 @@ T lexical_cast(const U& from) {
 }
 
 // iostreamが遅いときは std::ios::sync_with_stdio(false); を設定し std::endl を使わずに '\n' を使う。
-// std::cin.tie(0); はあまり関係がない模様
+// std::cin.tie(0); はあまり関係がない模様 (プログラミングコンテストでは出力が少ないから)
 
 printf("%0*d", 4, 123); // => 0123
 cout << setw(4) << setfill('0') << 123 << endl; // => 0123
