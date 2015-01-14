@@ -10,7 +10,7 @@ sweepを使っているあたりが若干闇っぽい。変形すれば転置が
 whiten <- function(x) {
   eig <- eigen(var(x))
   u <- diag(sqrt(1.0 / eig$values)) %*% t(eig$vectors) %*% t(sweep(x, 2, colMeans(x)))
-  return(u)
+  return(t(u))
 }
 ```
 
