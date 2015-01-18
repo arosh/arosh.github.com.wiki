@@ -270,7 +270,7 @@ bit0.sum(r) + r*bit1.sum(r) - bit0.sum(l) - l*bit1.sum(l);
 * 節点の数はN-1個
 * 初期値をどうするか検討しよう(範囲外の対処をするのが嫌なので)
 
-```
+```cpp
 const int INF = (int)1e9;
 struct RMQ {
     vector<int> data;
