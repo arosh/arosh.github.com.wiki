@@ -1,7 +1,7 @@
 ### インストールするもの
 
 ```
-sudo apt-get install build-essential vim-nox gedit g++ clang valgrind gdb ddd
+sudo apt-get install build-essential vim-nox gedit g++ clang valgrind gdb
 ```
 
 ### .vimrc
@@ -904,12 +904,52 @@ vector<int> euler(int n) {
 x^k % m を計算する。m^2 < INT_MAX ならば桁あふれしない
 
 ```cpp
-ll pow_mod(ll x, ll y, ll mod) {
-    ll res = 1;
-    for(; y > 0; y >>= 1, (x *= x) %= mod) {
-        if(y & 1) (res *= x) %= mod;
+ll pow_mod(ll x, ll y) {
+  ll res = 1;
+  for(; y > 0; y >>= 1, (x *= x) %= MOD) {
+    if(y & 1) (res *= x) %= MOD;
+  }
+  return res;
+}
+```
+
+### 最大公約数
+
+```cpp
+ll lcm_many(const vector<ll> &v) {
+  vector<int> maxexp(MAX + 1, 0);
+  for(ll item : v) {
+    ll s = item;
+    for(ll d = 2; d * d <= s; d++) {
+      int k = 0;
+      while (s % d == 0) {
+        s /= d;
+        k++;
+      }
+      maxexp[d] = max(maxexp[d], k);
     }
-    return res;
+    maxexp[s] = max(maxexp[s], 1);
+  }
+  ll lcm = 1;
+  for (ll i = 2; i <= MAX; ++i) {
+    lcm *= pow_mod(i, maxexp[i]);
+    lcm %= MOD;
+  }
+  return lcm;
+}
+
+ll lcm1ton(const int n) {
+  ll lcm = 1;
+  vector<bool> vis(n + 1, false);
+  for(int i = 2; i <= n; ++i) {
+    if(vis[i]) continue;
+    ll num = i;
+    while(num * i <= n) num *= i;
+    for(int j = i * i; j <= n; j += i)
+      vis[j] = true;
+    (lcm *= num) %= MOD;
+  }
+  return lcm;
 }
 ```
 
