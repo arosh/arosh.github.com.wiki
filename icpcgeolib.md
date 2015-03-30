@@ -346,51 +346,38 @@ vector<vector<Edge>> segment_arrangement(vector<L> ss, vector<P> &ps) {
 使い方 `./main 2> data.js && firefox vis.html`
 
 ```cpp
-const int ZOOM = 10;
-const int CENTER = 400;
-
-void vis_red() {
-  cerr << "c.storkeStyle = 'rgb(255,0,0)';" << endl;
-}
-void vis_black() {
-  cerr << "c.storkeStyle = 'rgb(0,0,0)';" << endl;
-}
-void vis_line(L l) {
-  cerr << "line("
-    << CENTER+ZOOM*l.a.x << "," << CENTER-ZOOM*l.a.y << ","
-    << CENTER+ZOOM*l.b.x << "," << CENTER-ZOOM*l.b.y << ");" << endl;
-}
-void vis_point(P p) {
-  cerr << "circle("
-    << CENTER+ZOOM*p.x << "," << CENTER-ZOOM*p.y << ",2);" << endl;
-}
-void vis_circle(C c) {
-  cerr << "circle("
-    << CENTER+ZOOM*c.p.x << "," << CENTER-ZOOM*c.p.y << "," << ZOOM*c.r << ");" << endl;
-}
+cerr << "line(" << a.x << "," << a.y << "," << b.x << "," << b.y << ");" << endl;
+cerr << "circle(" << c.p.x << "," << c.p.y << "," << c.r << ");" << endl;
 ```
 
 vis.html
 ```html
-<canvas id="c" width="800" height="800"
-  style="border:1px solid #000;"></canvas>
+<canvas id="c" style="border:1px solid #000;"></canvas>
 <script>
+var dx=400, dy=400;
+var zoom = 15;
 function line(x,y,a,b) {
+  x *= zoom; y *= zoom;
+  a *= zoom; b *= zoom;
   c.beginPath();
-  c.moveTo(x,y);
-  c.lineTo(a,b);
+  c.moveTo(x+dx,-y+dy);
+  c.lineTo(a+dx,-b+dy);
   c.stroke();
 }
 function circle(x,y,r) {
+  x *= zoom; y *= zoom; r *= zoom;
   c.beginPath();
-  c.arc(x,y,r,0,7,0);
+  c.arc(x+dx,-y+dy,r,0,7,0);
   c.stroke();
 }
 window.onload = function() {
-  c = document.getElementById('c').getContext('2d');
+  // DO NOT use `var`
+  c = document.getElementById('c');
+  c.width = 2*dx; c.height = 2*dy;
+  c = c.getContext('2d');
   c.strokeStyle = 'rgb(0,0,255)';
-  line(400,0,400,800);
-  line(0,400,800,400);
+  line(-dx/zoom,0,dx/zoom,0);
+  line(0,dy/zoom,0,-dy/zoom);
   c.strokeStyle = 'rgb(0,0,0)';
   document.getElementById('s').src = 'data.js';
 }
