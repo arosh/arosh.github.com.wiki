@@ -1,8 +1,5 @@
-* sigよりsgnのほうが良いかもしれない
 * operator /を排除する
-* normを消してabsに統一したほうが分かりやすいかも
 * operator <をラムダ式にする
-* `typedef vector<P> G;`を定義してもあまり便利でないので消す
 
 ```cpp
 #include <iostream>
