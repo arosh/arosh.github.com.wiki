@@ -59,34 +59,31 @@ int ccw(P a, P b, P c) { // 重なっている点があるとうまく動かな�
   if(sgn(abs(b),abs(c)) < 0) return -2; // a - b - c
   return 0;                             // a - c - b
 }
-P projection(L l, P p) { // 直線lに対する点pの写像
+P proj(L l, P p) { // 直線lに対する点pの写像
   P a = vec(l.a,l.b);
   P b = vec(l.a,p);
   D t = inp(a,b)/abs(a);
   return l.a + (a/abs(a))*t;
 }
-P reflection(L l, P p) { // 直線lに対する点pの反射
-  return p + vec(p, projection(l, p)) * 2;
+P refl(L l, P p) { // 直線lに対する点pの反射
+  return p + vec(p, proj(l, p)) * 2;
 }
-
 // 線分と点
 bool iSP(L s, P p) {
   return ccw(s.a, s.b, p) == 0;
 }
 D dSP(L s, P p) {
-  P r = projection(s, p);
+  P r = proj(s, p);
   if(iSP(s, r)) return abs(p - r); // 写像がs上にある
   return min(abs(p - s.a), abs(p - s.b)); // 写像がs上にない
 }
-
 // 直線と点
 bool iLP(L l, P p) {
   return abs(ccw(l.a, l.b, p)) != 1;
 }
 D dLP(L l, P p) {
-  return abs(p - projection(l, p));
+  return abs(p - proj(l, p));
 }
-
 // 線分と線分
 bool iSS(L s, L t) { // 端を含む
   return ccw(s.a, s.b, t.a) * ccw(s.a, s.b, t.b) <= 0 &&
@@ -98,7 +95,6 @@ D dSS(L s, L t) {
       min(dSP(t, s.a), dSP(t, s.b)));
 }
 // P cSS(L s, L t) はiSS(s,t)を確認してからcLLを使う
-
 // 直線と直線
 bool iLL(L l, L m) {
   return sgn(outp(vec(l.a, l.b), vec(m.a, m.b)), 0.0) != 0 || // 平行でない
@@ -111,7 +107,6 @@ P cLL(L l, L m) {
   D d = outp(vec(m.a, m.b), vec(l.a, l.b));
   return l.a + vec(l.a, l.b) * outp(vec(m.a, m.b), vec(l.a, m.b)) / d;
 }
-
 // 直線と線分
 bool iLS(L l, L s) {
   return sgn(outp(vec(l.a, l.b), vec(l.a, s.a)), 0.0) *
@@ -122,7 +117,6 @@ D dLS(L l, L s) {
   return min(dLP(l, s.a), dLP(l, s.b));
 }
 // P cLS(L s, L t) はiSS(s,t)を確認してからcLLを使う
-
 // 円と直線
 int iCL(C c, L l) {
   D d = dLP(l, c.p);
@@ -132,7 +126,7 @@ int iCL(C c, L l) {
   return 0;
 }
 vector<P> cCL(C c, L l) {
-  P a = projection(l, c.p);
+  P a = proj(l, c.p);
   D s = abs(c.p - a);
   D t = sqrt(c.r*c.r-s*s);
   P v = vec(l.a,l.b)/abs(l.a-l.b);
@@ -141,7 +135,6 @@ vector<P> cCL(C c, L l) {
   res.push_back(a-v*t);
   return res;
 }
-
 // 円と点
 vector<P> tCP(C c, P p) {
   vector<P> res;
@@ -154,7 +147,6 @@ vector<P> tCP(C c, P p) {
   res.emplace_back(c.p + v*rc - rot90(v)*rs);
   return res;
 }
-
 // 円と線分
 int iCS(C c, L s) {
   if(sgn(abs(c.p - s.a), c.r) <= 0 && sgn(abs(c.p - s.b), c.r) <= 0)
@@ -169,7 +161,7 @@ int iCS(C c, L s) {
 }
 // vector<P> cCS(C c, L s) はiCSの状態によって定義が難しいが、
 // p <- cCL(c,s)からiSP(s,p)==trueのものだけを抜き出せば良い気がする
-
+//
 // 円と円
 // int iCC(C a, C b) はaがbの内側にある場合などもあるので定義が難しい
 // 2点で接していることを確認すること
@@ -221,7 +213,6 @@ vector<L> tCC(C a, C b) {
   for(L l : tCCin(a, b)) res.push_back(l);
   return res;
 }
-
 // 半時計回りを仮定している (時計回りならabsを取る)
 D area(vector<P> g) {
   D res = 0.0;
