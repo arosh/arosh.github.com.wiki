@@ -372,6 +372,8 @@ void vis_circle(C c) {
 
 vis.html
 ```html
+<canvas id="c" width="800" height="800"
+  style="border:1px solid #000;"></canvas>
 <script>
 function line(x,y,a,b) {
   c.beginPath();
@@ -393,11 +395,7 @@ window.onload = function() {
   document.getElementById('s').src = 'data.js';
 }
 </script>
-<body>
-<canvas id="c" width="800" height="800"
-  style="border:1px solid #000;"></canvas>
 <script id="s"></script>
-</body> 
 ```
 
 ## 三角形の五心
