@@ -150,9 +150,9 @@ vector<P> tCP(C c, P p) {
 // 円と線分
 int iCS(C c, L s) {
   if(sgn(abs(c.p - s.a), c.r) <= 0 && sgn(abs(c.p - s.b), c.r) <= 0)
-    return -2; // 線分の両端が円の内側にある
+    return -2; // 線分の両端が円の内側(境界含む)にある
   if(sgn(abs(c.p - s.a), c.r) <= 0 || sgn(abs(c.p - s.b), c.r) <= 0)
-    return -1; // 線分の端の一方が円の内側、他方が円の外側にある
+    return -1; // 線分の端の一方が円の内側(境界含む)、他方が円の外側にある
   if(sgn(dLP(s, c.p), c.r) < 0) // dSPじゃなくてdLPで十分だと思う
     return +2; // 線分と円周が2点で交わる
   if(sgn(dLP(s, c.p), c.r) == 0)
