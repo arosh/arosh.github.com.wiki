@@ -10,7 +10,7 @@
 #include <vector>
 #include <cmath>
 using namespace std;
-#define DEBUG(x) cerr << #x << " = " << x << endl
+
 typedef double D;
 const D EPS = 1e-8;
 const D PI = M_PI;
@@ -33,43 +33,40 @@ P operator +(P a, P b) { return P(a.x + b.x, a.y + b.y); }
 P operator -(P a, P b) { return P(a.x - b.x, a.y - b.y); }
 P operator *(P a, D b) { return P(a.x * b, a.y * b); }
 P operator /(P a, D b) { return P(a.x / b, a.y / b); }
-P vec(P from, P to) { return to - from; }
+P vec(P st, P en) { return en - st; }
 D inp(P a, P b) { return a.x*b.x + a.y*b.y; }
 D outp(P a, P b) { return a.x*b.y - a.y*b.x; }
-D norm(P p) { return inp(p, p); }
-D abs(P p) { return sqrt(norm(p)); }
-int sig(D a, D b) {
+D abs(P p) { return sqrt(inp(p,p)); }
+int sgn(D a, D b) {
   if(a < b - EPS) return -1;
   if(a > b + EPS) return +1;
   return 0;
 }
 // !!! とりあえずここまで写してください !!!
-D arg(P p) { return atan2(p.y, p.x); }
-P rot90(P p) { return P(-p.y, p.x); }
-P rot(P p, D radian) {
-  P q;
-  q.x = cos(radian)*p.x - sin(radian)*p.y;
-  q.y = sin(radian)*p.x + cos(radian)*p.y;
-  return q;
+D arg(P p) { return atan2(p.y,p.x); }
+P rot90(P p) { return P(-p.y,p.x); }
+P rot(P p, D rad) {
+  return P(cos(rad)*p.x - sin(rad)*p.y,
+           sin(rad)*p.x + cos(rad)*p.y);
 }
 int ccw(P a, P b, P c) { // 重なっている点があるとうまく動かないと思われる
-  b = vec(a, b); c = vec(a, c);
+  b = vec(a,b); c = vec(a,c);
 
   // a - b - c が折れ曲がるとき
-  if(sig(outp(b, c),0.0) > 0) return +1; // 反時計回り
-  if(sig(outp(b, c),0.0) < 0) return -1; // 時計回り
+  if(sgn(outp(b,c),0.0) > 0) return +1; // 反時計回り
+  if(sgn(outp(b,c),0.0) < 0) return -1; // 時計回り
 
   // a - b - c が直線上に並ぶとき
-  // sigを使わない実装が主流っぽい？
-  if(sig(inp(b, c),0.0) < 0)   return +2; // c - a - b
-  if(sig(norm(b),norm(c)) < 0) return -2; // a - b - c
-  return 0;                               // a - c - b
+  // sgnを使わない実装が主流っぽい？
+  if(sgn(inp(b,c),0.0) < 0)  return +2; // c - a - b
+  if(sgn(abs(b),abs(c)) < 0) return -2; // a - b - c
+  return 0;                             // a - c - b
 }
 P projection(L l, P p) { // 直線lに対する点pの写像
-  P a = vec(l.a, l.b);
-  P b = vec(l.a, p);
-  D t = inp(a, b) / norm(a);
-  return l.a + a * t;
+  P a = vec(l.a,l.b);
+  P b = vec(l.a,p);
+  D t = inp(a,b)/abs(a);
+  return l.a + (a/abs(a))*t;
 }
 P reflection(L l, P p) { // 直線lに対する点pの反射
   return p + vec(p, projection(l, p)) * 2;
@@ -107,8 +104,8 @@ D dSS(L s, L t) {
 
 // 直線と直線
 bool iLL(L l, L m) {
-  return sig(outp(vec(l.a, l.b), vec(m.a, m.b)), 0.0) != 0 || // 平行でない
-    sig(outp(vec(l.a, l.b), vec(l.a, m.a)), 0.0) == 0;   // 同じ直線
+  return sgn(outp(vec(l.a, l.b), vec(m.a, m.b)), 0.0) != 0 || // 平行でない
+    sgn(outp(vec(l.a, l.b), vec(l.a, m.a)), 0.0) == 0;   // 同じ直線
 }
 D dLL(L l, L m) {
   return iLL(l, m) ? 0.0 : dLP(l, m.a);
@@ -120,8 +117,8 @@ P cLL(L l, L m) {
 
 // 直線と線分
 bool iLS(L l, L s) {
-  return sig(outp(vec(l.a, l.b), vec(l.a, s.a)), 0.0) *
-    sig(outp(vec(l.a, l.b), vec(l.a, s.b)), 0.0) <= 0;
+  return sgn(outp(vec(l.a, l.b), vec(l.a, s.a)), 0.0) *
+    sgn(outp(vec(l.a, l.b), vec(l.a, s.b)), 0.0) <= 0;
 }
 D dLS(L l, L s) {
   if(iSS(l, s)) return 0.0;
@@ -132,7 +129,7 @@ D dLS(L l, L s) {
 // 円と直線
 int iCL(C c, L l) {
   D d = dLP(l, c.p);
-  int s = sig(d, c.r);
+  int s = sgn(d, c.r);
   if(s < 0) return 2;
   if(s == 0) return 1;
   return 0;
@@ -152,7 +149,7 @@ vector<P> cCL(C c, L l) {
 vector<P> tCP(C c, P p) {
   vector<P> res;
   D d = abs(c.p - p);
-  if(sig(d,c.r) < 0) return res;
+  if(sgn(d,c.r) < 0) return res;
   D rc = c.r*c.r/d;
   D rs = sqrt(max(0.0, c.r*c.r - rc*rc));
   P v = (p - c.p) / abs(p - c.p);
@@ -163,13 +160,13 @@ vector<P> tCP(C c, P p) {
 
 // 円と線分
 int iCS(C c, L s) {
-  if(sig(abs(c.p - s.a), c.r) <= 0 && sig(abs(c.p - s.b), c.r) <= 0)
+  if(sgn(abs(c.p - s.a), c.r) <= 0 && sgn(abs(c.p - s.b), c.r) <= 0)
     return -2; // 線分の両端が円の内側にある
-  if(sig(abs(c.p - s.a), c.r) <= 0 || sig(abs(c.p - s.b), c.r) <= 0)
+  if(sgn(abs(c.p - s.a), c.r) <= 0 || sgn(abs(c.p - s.b), c.r) <= 0)
     return -1; // 線分の端の一方が円の内側、他方が円の外側にある
-  if(sig(dLP(s, c.p), c.r) < 0) // dSPじゃなくてdLPで十分だと思う
+  if(sgn(dLP(s, c.p), c.r) < 0) // dSPじゃなくてdLPで十分だと思う
     return +2; // 線分と円周が2点で交わる
-  if(sig(dLP(s, c.p), c.r) == 0)
+  if(sgn(dLP(s, c.p), c.r) == 0)
     return +1; // 線分と円周が1点で交わる
   return 0;
 }
@@ -194,8 +191,8 @@ vector<P> cCC(C a, C b) {
 // そのあたりが厳密にverifyできていない (AOJ 2201でACすることは確認した)
 vector<L> tCCout(C a, C b) {
   vector<L> res;
-  if(sig(abs(a.r - b.r), abs(a.p - b.p)) >= 0) return res;
-  if(sig(a.r, b.r) == 0) {
+  if(sgn(abs(a.r - b.r), abs(a.p - b.p)) >= 0) return res;
+  if(sgn(a.r, b.r) == 0) {
     P v = (b.p - a.p) / abs(b.p - a.p);
     v = rot90(v);
     res.emplace_back(a.p + v*a.r, b.p + v*b.r);
@@ -212,7 +209,7 @@ vector<L> tCCout(C a, C b) {
 }
 vector<L> tCCin(C a, C b) {
   vector<L> res;
-  if(sig(abs(a.r + b.r), abs(a.p - b.p)) >= 0) return res;
+  if(sgn(abs(a.r + b.r), abs(a.p - b.p)) >= 0) return res;
   P p = (a.p*b.r + b.p*a.r) / (a.r + b.r);
   vector<P> at = tCP(a, p);
   vector<P> bt = tCP(b, p);
@@ -228,10 +225,8 @@ vector<L> tCC(C a, C b) {
   return res;
 }
 
-// 多角形
-typedef vector<P> G;
 // 半時計回りを仮定している (時計回りならabsを取る)
-D area(G g) {
+D area(vector<P> g) {
   D res = 0.0;
   for(int i = 0; i < (int)g.size(); i++) {
     res += outp(g[i], g[(i+1)%g.size()]);
@@ -239,28 +234,28 @@ D area(G g) {
   return res / 2.0;
 }
 // ON = 0, IN = 1, OUT = -1
-int containsGP(G g, P p) {
+int containsGP(vector<P> g, P p) {
   int side = -1;
   for(int i = 0; i < (int)g.size(); i++) {
     if(ccw(g[i], g[(i+1)%g.size()], p) == 0) return 0;
     P a = vec(p, g[i]);
     P b = vec(p, g[(i+1)%g.size()]);
     if(a.y > b.y) swap(a, b);
-    if(sig(a.y, 0.0) <= 0 && sig(b.y, 0.0) > 0 && sig(outp(a, b), 0.0) > 0) side *= -1;
+    if(sgn(a.y, 0.0) <= 0 && sgn(b.y, 0.0) > 0 && sgn(outp(a, b), 0.0) > 0) side *= -1;
   }
   return side;
 }
 bool operator <(P a, P b) {
-  if(sig(a.x, b.x) != 0) return a.x < b.x;
+  if(sgn(a.x, b.x) != 0) return a.x < b.x;
   return a.y < b.y;
 }
 // 凸包を構成する点を得る。半時計回り
 // 辺上の点も含めるときは ccw(..) == -1 とすること
-G convex_hull(vector<P> ps) {
+vector<P> convex_hull(vector<P> ps) {
   int N = ps.size();
   int k = 0; // 凸包を構成する点の数
   sort(ps.begin(), ps.end());
-  G res(N * 2);
+  vector<P> res(N * 2);
   for(int i = 0; i < N; i++) {
     // 時計回りの折れ曲がりがあったら、折れ点を削除
     while(k >= 2 && ccw(res[k - 2], res[k - 1], ps[i]) <= 0) k--;
@@ -277,8 +272,8 @@ G convex_hull(vector<P> ps) {
   return res;
 }
 // l.a -> l.b の厳密に右側の領域を切り落とす
-G convex_cut(G g, L l) {
-  G res;
+vector<P> convex_cut(vector<P> g, L l) {
+  vector<P> res;
   for(int i = 0; i < (int)g.size(); ++i) {
     P a = g[i];
     P b = g[(i+1)%g.size()];
@@ -296,7 +291,7 @@ L bisector(P a, P b) {
   return L(p, p + rot90(vec(a,b)));
 }
 // 外枠をgとして点集合vのk番目の点のボロノイ領域を返す
-G voronoi_cell(G g, vector<P> v, int k) {
+vector<P> voronoi_cell(vector<P> g, vector<P> v, int k) {
   for(int i = 0; i < (int)v.size(); ++i) {
     if(i == k) continue;
     g = convex_cut(g, bisector(v[k], v[i]));
@@ -333,15 +328,16 @@ vector<vector<Edge>> segment_arrangement(vector<L> ss, vector<P> &ps) {
     vector<pair<double,int>> li;
     for(int j = 0; j  < (int)ps.size(); ++j) {
       if(iSP(ss[i], ps[j])) {
-        li.emplace_back(norm(ss[i].a - ps[j]), j);
+        li.emplace_back(abs(vec(ss[i].a,ps[j])), j);
       }
     }
     sort(li.begin(), li.end());
     for(int j = 0; j < (int)li.size() - 1; ++j) {
       int a = li[j].second;
       int b = li[j+1].second;
-      G[a].emplace_back(a, b, abs(ps[a] - ps[b]));
-      G[b].emplace_back(b, a, abs(ps[a] - ps[b]));
+      D len = abs(vec(ps[a], ps[b]));
+      G[a].emplace_back(a, b, len);
+      G[b].emplace_back(b, a, len);
     }
   }
   return G;
