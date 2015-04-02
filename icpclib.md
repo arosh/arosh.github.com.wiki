@@ -356,6 +356,8 @@ struct SegTree {
 
 `sqrtN`の調整によって速度が結構変わる。2*sqrt(N)くらいが良い気がする。
 
+`update`と`query`は、ブロックを覆うような場合 (Large) とブロックの内部だけの場合 (Small) の合計4通りに対応することが確かめれば合ってる気がする。
+
 ```cpp
 struct SegmentArray {
   vector<int> data;
