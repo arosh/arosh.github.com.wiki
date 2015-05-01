@@ -1,6 +1,6 @@
 ## 概要
 
-[政治資金報告書](http://www.soumu.go.jp/senkyo/seiji_s/seijishikin/)のPDFの内容をビジュアライズしてみようという企画です。
+[政治資金収支報告書](http://www.soumu.go.jp/senkyo/seiji_s/seijishikin/)のPDFの内容をビジュアライズしてみようという企画です。
 
 ## ライブラリ
 
