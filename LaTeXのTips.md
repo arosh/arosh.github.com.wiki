@@ -62,6 +62,8 @@ hoge~~~
 
 `eqnarray`を使うのが普通だと思っていたけど，そうでもないらしい。
 
+そういえば，`eqnarray`の上下の空白がおかしいような…
+
 [使ってはいけない LaTeX のコマンド・パッケージ・作法 - Ichiro Maruta Homepage](http://ichiro-maruta.blogspot.jp/2013/03/latex.html)
 
 #### (数式)〜となり，
@@ -98,3 +100,7 @@ hoge~~~
  \label{fig:rgb2gray}
 \end{figure}
 ```
+
+#### 表の項目内で改行
+
+`\shortstack{電動機負荷電流 \\ $I_m(A)$ }`
