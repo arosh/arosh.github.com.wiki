@@ -46,7 +46,7 @@ hoge~~~
 
 ### テクニック
 
-#### \maketitleで日付は不要
+#### \maketitleで日付が不要な場合
 
 `\date{\empty}`
 
