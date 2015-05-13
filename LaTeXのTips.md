@@ -49,3 +49,17 @@ hoge~~~
 #### \maketitleで日付は不要
 
 `\date{\empty}`
+
+#### ページの余白の調整
+
+`geometry`で設定するのが良いという情報を見かけたような記憶があるが，本当かどうか知らない。
+
+```latex
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+```
+
+#### 複数の数式を=で揃える
+
+`eqnarray`を使うのが普通だと思っていたけど，そうでもないらしい。
+
+[使ってはいけない LaTeX のコマンド・パッケージ・作法 - Ichiro Maruta Homepage](http://ichiro-maruta.blogspot.jp/2013/03/latex.html)
