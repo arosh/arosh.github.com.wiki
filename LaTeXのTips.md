@@ -63,3 +63,38 @@ hoge~~~
 `eqnarray`を使うのが普通だと思っていたけど，そうでもないらしい。
 
 [使ってはいけない LaTeX のコマンド・パッケージ・作法 - Ichiro Maruta Homepage](http://ichiro-maruta.blogspot.jp/2013/03/latex.html)
+
+#### (数式)〜となり，
+
+`\noindent`しないとキモい。
+
+#### (数字)節で述べる
+
+`section`内で`\label`を付けて`\ref`する。
+
+#### 文献番号
+
+`~\cite`しないと禁則処理の問題が起こる。
+
+[文献引用 - TeX Wiki](http://oku.edu.mie-u.ac.jp/~okumura/texwiki/?%E6%96%87%E7%8C%AE%E5%BC%95%E7%94%A8)
+
+#### 図を2段組
+
+```latex
+\begin{figure}[h]
+ \begin{minipage}{0.5\hsize}
+  \begin{center}
+   \includegraphics[width=\columnwidth]{Reset.jpg}
+   (a) カラー画像
+  \end{center}
+ \end{minipage}
+ \begin{minipage}{0.5\hsize}
+ \begin{center}
+  \includegraphics[width=\columnwidth]{Gray.jpg}
+  (b) グレースケール画像
+ \end{center}
+ \end{minipage}
+ \caption{グレースケール変換}
+ \label{fig:rgb2gray}
+\end{figure}
+```
