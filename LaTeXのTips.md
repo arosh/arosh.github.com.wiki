@@ -82,7 +82,7 @@ hoge~~~
 
 [数式:align 環境: LaTeX](http://www.biwako.shiga-u.ac.jp/sensei/kumazawa/tex/form019.html)
 
-#### (数式)〜となり，
+#### 〜。ここで，(数式)〜となり，
 
 `\noindent`しないとキモい。
 
