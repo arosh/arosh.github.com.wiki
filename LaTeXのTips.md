@@ -10,7 +10,7 @@
 
 #### graphicx
 
-`\includegraphics`を使うため。よく使う。
+`\includegraphics`を使うために必要。テンプレ入り。
 
 #### latexsym
 
