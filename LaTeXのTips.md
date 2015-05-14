@@ -135,6 +135,15 @@ hoge~~~
 
 `\shortstack{電動機負荷電流 \\ $I_m(A)$}`
 
+#### `\documentclass[twocolumn]{jsarticle}`の中で図表だけ1段組
+
+```latex
+\begin{figure*}
+\end{figure*}
+```
+
+[LaTeXのメモ - Multicols環境での図の張り付け方法など](http://d.hatena.ne.jp/seihiguchi/20060713/1152742715)
+
 ### 秘伝のタレ
 
 某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．
