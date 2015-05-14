@@ -110,6 +110,8 @@ hoge~~~
 
 #### 図を2段組
 
+↓`subfigure`を使うべきです
+
 ```latex
 \begin{figure}[h]
  \begin{minipage}{0.5\hsize}
