@@ -139,7 +139,7 @@ hoge~~~
 
 `\shortstack{電動機負荷電流 \\ $I_m(A)$}`
 
-#### `\documentclass[twocolumn]{jsarticle}`の中で図表だけ1段組
+#### 2段組の中で図表だけ1段組
 
 ```latex
 \begin{figure*}
