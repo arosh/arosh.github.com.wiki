@@ -165,6 +165,8 @@ hoge~~~
 \end{document}
 ```
 
+http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-column-document
+
 ### 秘伝のタレ
 
 某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．
