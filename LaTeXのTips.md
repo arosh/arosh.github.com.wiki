@@ -52,6 +52,10 @@ hoge~~~
 
 `\bm{x}`でベクトルの太字が出る
 
+#### multicol
+
+『図表だけ1段組』を参照．
+
 ### テクニック
 
 #### \maketitleで日付が不要な場合
@@ -143,6 +147,23 @@ hoge~~~
 ```
 
 [LaTeXのメモ - Multicols環境での図の張り付け方法など](http://d.hatena.ne.jp/seihiguchi/20060713/1152742715)
+
+ただし，これは1段組の図表だけのページができるので，微妙かもしれない．共存させたいなら`multicol`を使う
+
+```latex
+\usepackage{multicol}
+\begin{document}
+\begin{multicols}{2}
+
+% 図表を始めたい
+\end{multicols}
+\begin{figure}
+\end{figure}
+\begin{multicols}{2}
+% 図表終わり
+\end{multicols}
+\end{document}
+```
 
 ### 秘伝のタレ
 
