@@ -110,7 +110,7 @@ hoge~~~
 
 #### 図を2段組
 
-↓`subfigure`を使うべきです
+↓`subcaption`を使うべきです (`subfigure`はとても時代遅れ)
 
 ```latex
 \begin{figure}[h]
