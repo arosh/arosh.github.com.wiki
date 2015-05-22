@@ -630,6 +630,54 @@ struct LCA {
 };
 ```
 
+### 橋
+
+```cpp
+vector<pair<int, int>> bridge(const vector<vector<int>> &G) {
+  const int N = G.size();
+  vector<bool> vis(N, false);
+  vector<int> parent(N);
+  vector<int> indeg(N, 0);
+  vector<int> imos(N, 0);
+  stack<int> S;
+  S.push(0);
+  parent[0] = -1;
+  while(!S.empty()) {
+    int v = S.top(); S.pop();
+    if(vis[v]) continue;
+    vis[v] = true;
+    for(int u : G[v]) {
+      if(u == parent[v]) continue;
+      if(vis[u]) {
+        imos[v]++;
+        imos[u]--;
+        indeg[u]--;
+      }
+      else {
+        parent[u] = v;
+        indeg[v]++;
+        S.push(u);
+      }
+    }
+  }
+  queue<int> Q;
+  for(int i = 0; i < N; ++i) {
+    if(indeg[i] == 0) Q.push(i);
+  }
+  vector<pair<int, int>> ret;
+  while(!Q.empty()) {
+    int v = Q.front(); Q.pop();
+    if(parent[v] == -1) break;
+    int u = parent[v];
+    if(imos[v] == 0) ret.emplace_back(v, u);
+    imos[u] += imos[v];
+    indeg[u]--;
+    if(indeg[u] == 0) Q.push(u);
+  }
+  return ret;
+}
+```
+
 ### Ford-Fulkersonのアルゴリズム
 
 間に合ったらいいなぁ(遠い目)
