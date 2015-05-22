@@ -546,35 +546,32 @@ struct Scc {
 
 ### トポロジカルソート
 
+Gには隣接リストを格納する
+
 ```cpp
-struct TopologicalSort {
-    const int N;
-    vector<vector<int> > G;
-    vector<char> used;
-    vector<int> ord;
-
-    TopologicalSort(int n) : N(n), G(n) { }
-
-    void add_edge(int from, int to) {
-        G[from].push_back(to);
+vector<int> topological_sort(const vector<vector<int>> &G) {
+  const int N = G.size();
+  vector<int> indeg(N, 0);
+  for(auto &&vs : G) {
+    for(int v : vs) {
+      indeg[v]++;
     }
-    void dfs(int v) {
-        used[v] = true;
-        for(int i : G[v]) {
-            if(used[i] == false) dfs(i);
-        }
-        ord.push_back(v);
+  }
+  queue<int> Q;
+  for(int i = 0; i < N; ++i) {
+    if(indeg[i] == 0) Q.push(i);
+  }
+  vector<int> ret;
+  while(!Q.empty()) {
+    int v = Q.front(); Q.pop();
+    ret.push_back(v);
+    for(int u : G[v]) {
+      indeg[u]--;
+      if(indeg[u] == 0) Q.push(u);
     }
-    // ordに結果が入る
-    void sort() {
-        used.assign(N, false);
-        ord.clear();
-        for(int i = 0; i < N; i++) {
-            if(used[i] == false) dfs(i);
-        }
-        reverse(ord.begin(), ord.end());
-    }
-};
+  }
+  return ret;
+}
 ```
 
 ### 最小共通祖先
