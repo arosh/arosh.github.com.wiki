@@ -546,6 +546,8 @@ struct Scc {
 
 ### トポロジカルソート
 
+O(V+E)
+
 ```cpp
 vector<int> topological_sort(const vector<vector<int>> &G) {
   const int N = G.size();
