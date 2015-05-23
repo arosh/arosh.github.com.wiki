@@ -678,6 +678,61 @@ vector<pair<int, int>> bridge(const vector<vector<int>> &G) {
 }
 ```
 
+### LowLink
+
+```cpp
+struct LowLink {
+  const int N;
+  vector<vector<int>> G;
+  vector<bool> vis;
+  vector<int> ord, parent, low;
+  LowLink(int size) : N(size), G(size), vis(size, false), ord(size), parent(size), low(size) { }
+  void add(int a, int b) {
+    G[a].push_back(b); G[b].push_back(a);
+  }
+  void dfs(int v, int &k) {
+    ord[v] = low[v] = k++;
+    vis[v] = true;
+    for(int u : G[v]) {
+      if(!vis[u]) {
+        parent[u] = v;
+        dfs(u, k);
+        low[v] = min(low[v], low[u]);
+      }
+      else if(u != parent[v]) {
+        low[v] = min(low[v], ord[u]);
+      }
+    }
+  }
+  void compute() {
+    int k = 0;
+    dfs(0, k);
+  }
+  vector<pair<int, int>> bridge() {
+    compute();
+    vector<pair<int, int>> ret;
+    for(int i = 0; i < N; ++i) {
+      if(ord[parent[i]] < low[i]) ret.emplace_back(parent[i], low[i]);
+    }
+    return ret;
+  }
+  vector<int> articulation() {
+    compute();
+    vector<int> ret;
+    int c = 0;
+    for(int i = 1; i < N; ++i) {
+      int p = parent[i];
+      if(p == 0) ++c;
+      else if(ord[p] <= low[i]) ret.push_back(p);
+    }
+    if(c >= 2) ret.push_back(0);
+    sort(ret.begin(), ret.end());
+    ret.erase(unique(ret.begin(), ret.end()), ret.end());
+    return ret;
+  }
+};
+```
+
 ### Ford-Fulkersonのアルゴリズム
 
 間に合ったらいいなぁ(遠い目)
