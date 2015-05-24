@@ -880,42 +880,46 @@ enum FACE { TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT };
 
 template<typename T>
 struct Dice {
-    T var[6]; int id[6];
-    Dice() {
-        id[0] = TOP, id[1] = FRONT, id[2] = LEFT;
-        id[3] = RIGHT, id[4] = BACK, id[5] = BOTTOM;
+  T var[6]; int id[6];
+  Dice() {
+    id[0] = TOP, id[1] = FRONT, id[2] = LEFT;
+    id[3] = RIGHT, id[4] = BACK, id[5] = BOTTOM;
+  }
+  T& operator[] (FACE f) { return var[id[f]]; }
+  const T& operator[] (FACE f) const { return var[id[f]]; }
+  bool operator ==(const Dice<T>& b) const {
+    const Dice<T>& a = *this;
+    if(a[TOP] != b[TOP]) return false;
+    if(a[BOTTOM] != b[BOTTOM]) return false;
+    if(a[FRONT] != b[FRONT]) return false;
+    if(a[BACK] != b[BACK]) return false;
+    if(a[LEFT] != b[LEFT]) return false;
+    if(a[RIGHT] != b[RIGHT]) return false;
+    return true;
+  }
+  // a -> b, b -> c, c -> d, d -> a
+  void roll(FACE a, FACE b, FACE c, FACE d) {
+    int value = id[d];
+    id[d] = id[c], id[c] = id[b], id[b] = id[a], id[a] = value;
+  }
+  // FRONTがRIGHTに移動する
+  void roll_r() { roll(FRONT, RIGHT, BACK, LEFT); }
+  // FRONTがTOPに移動する
+  void roll_u() { roll(FRONT, TOP, BACK, BOTTOM); }
+  // TOP, RIGHT, BOTTOM, LEFTが時計回りに移動する
+  void roll_c() { roll(TOP, RIGHT, BOTTOM, LEFT); }
+  // roll_rとroll_uを交互に行いながら、毎回roll_cを4回行う
+  bool eq(const Dice& d) {
+    for(int k = 0; k < 6; k++) {
+      for(int i = 0; i < 4; i++) {
+        if(*this == d) return true;
+        roll_c();
+      }
+      if(k % 2 == 0) roll_r();
+      else roll_u();
     }
-    T& operator[] (FACE f) { return var[id[f]]; }
-    const T& operator[] (FACE f) const { return var[id[f]]; }
-    bool operator ==(const Dice<T>& a) const {
-        const Dice<T>& b = *this;
-        for(int i = 0; i < 6; i++) {
-            if(a[i] != b[i]) return false;
-        }
-        return true;
-    }
-    // a -> b, b -> c, c -> d, d -> a
-    void roll(FACE a, FACE b, FACE c, FACE d) {
-        int value = id[d];
-        id[d] = id[c], id[c] = id[b], id[b] = id[a], id[a] = value;
-    }
-    // FRONTがRIGHTに移動する
-    void roll_r() { roll(FRONT, RIGHT, BACK, LEFT); }
-    // FRONTがTOPに移動する
-    void roll_u() { roll(FRONT, TOP, BACK, BOTTOM); }
-    // TOP, RIGHT, BOTTOM, LEFTが時計回りに移動する
-    void roll_c() { roll(TOP, RIGHT, BOTTOM, LEFT); }
-    // roll_rとroll_uを交互に行いながら、毎回roll_cを4回行う
-    bool eq(const Dice& d) {
-        for(int k = 0; k < 6; k++) {
-            for(int i = 0; i < 4; i++) {
-                if(*this == d) return true;
-                roll_c();
-            }
-            if(k % 2 == 0) roll_r();
-            else roll_u();
-        }
-    }
+    return false;
+  }
 };
 ```
 
