@@ -26,7 +26,7 @@ CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g
 # 実用的には -Woverloaded-virtual と -Wnon-virtual-dtor も付けておきたい
 ```
 
-Vimの操作
+### Vimの操作
 
 ```
 :make ビルドする
