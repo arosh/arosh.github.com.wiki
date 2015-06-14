@@ -24,7 +24,7 @@ URLをいい感じに表示する。
 
 #### fancyvrb
 
-`verbatim`を中央揃えにすることができる，`BVerbatim`というのが使える。
+`verbatim`を中央揃えにするために`BVerbatim`というのが使える。
 
 ```latex
 \begin{figure}
