@@ -110,6 +110,8 @@ hoge~~~
 
 `~\cite`しないと禁則処理の問題が起こる。
 
+ちなみにMSWordでは「改行なしスペース」と呼ばれている特殊文字で，Ctrl+Shift+スペースで入力できる。
+
 [文献引用 - TeX Wiki](http://oku.edu.mie-u.ac.jp/~okumura/texwiki/?%E6%96%87%E7%8C%AE%E5%BC%95%E7%94%A8)
 
 #### 図を2段組
@@ -167,6 +169,6 @@ hoge~~~
 
 http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-column-document
 
-### 秘伝のタレ
+### 某秘伝のタレ
 
-某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．
+某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．すなわち，不幸にも出ない文字がある。世間はキビシイ！
