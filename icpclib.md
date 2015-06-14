@@ -738,8 +738,6 @@ struct LowLink {
 
 ### Ford-Fulkersonのアルゴリズム
 
-間に合ったらいいなぁ(遠い目)
-
 ```cpp
 const int INF = (int)1e9;
 
@@ -788,10 +786,6 @@ struct FordFulkerson {
 ### 最小費用流
 
 割り当て問題 → ソートするだけだったりしませんか？
-
-## 幾何
-
-[多くなってきたので移転](https://github.com/arosh/arosh.github.com/wiki/icpcgeolib)
 
 ## 構文解析
 
@@ -877,6 +871,8 @@ int number(iter& p) {
 ## サイコロ
 
 もっと複雑な構造物の場合は、面の移動を配列に全列挙したほうが結果的に楽に書けるかも？
+
+http://ideone.com/1z1eF2
 
 ```cpp
 enum FACE { TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT };
