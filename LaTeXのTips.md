@@ -6,7 +6,7 @@
 
 #### booktabs
 
-`tabular`の罫線をかっこ良くする。`\toprule`，`\midrule`，`\bottomrule`などが使える
+`tabular`の罫線をかっこ良くする。`\toprule`，`\midrule`，`\cmidrule{3-4}`,`\bottomrule`などが使える
 
 #### graphicx
 
