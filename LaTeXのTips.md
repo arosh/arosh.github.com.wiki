@@ -188,12 +188,10 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 % \twocolumn[
 % \thetitle{タイトル}
-% \thedate{日付} \\ % ← 強制改行必須
-% \thename{名前}
+% \theproperty{日付 \\ 名前}
 % ]
 \newcommand{\thetitle}[1]{\centering{\textgt{\Large #1}}}
-\newcommand{\thename}[1]{\rightline{\large #1}}
-\newcommand{\thedate}[1]{\thename{#1}}
+\newcommand{\theproperty}[1]{\begin{flushright}\large #1\end{flushright}}
 
 % 式，図，表の名前を少しだけ楽に
 \newcommand{\refeq}[1]{(\ref{#1})式}
