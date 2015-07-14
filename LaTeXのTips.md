@@ -200,9 +200,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \renewcommand{\postsectionname}{.}
 \newcommand{\postsubsectionname}{.}
 \let\oldthesubsection\thesubsection
-\makeatletter
 \renewcommand{\thesubsection}{\oldthesubsection\postsubsectionname}
-\makeatother
 
 % 使い方
 % \twocolumn[
