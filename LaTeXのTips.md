@@ -193,27 +193,20 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \usepackage[left=20truemm,right=20truemm,top=15truemm,bottom=15truemm]{geometry}
 % 行間を狭くする
 \renewcommand{\baselinestretch}{0.8}
-% \sectionの欧文をセリフ体にする
+% \sectionの欧文をサンセリフ体からセリフ体にする
 \renewcommand{\headfont}{\bfseries}
 
-% \sectionの後ろに.を付ける (謎のこだわり)
-\renewcommand{\postsectionname}{.}
-
-% \subsectionの後ろに.を付ける
-% \postsubsectionnameは定義されていないので，\thesubsectionを編集
-\newcommand{\postsubsectionname}{.}
-% \renewcommand{\thesubsection}{\thesubsection\postsubsectionname} のように書けると簡単なのだが，
-% LaTeXは再帰的な定義ができないので，このように書くことが多い
-\let\oldthesubsection\thesubsection
-\renewcommand{\thesubsection}{\oldthesubsection\postsubsectionname}
-
-% \subsubsectionを使うと 1.1..1 みたいになるので，適時対応
+% \sectionの後ろに.を付ける
+% http://tex.stackexchange.com/questions/24439/how-to-add-a-dot-after-the-section-number
+\usepackage{titlesec}
+\titlelabel{\thetitle.\quad}
 
 % 使い方
 % \twocolumn[
 % \thetitle{タイトル}
 % \theproperty{日付 \\ 名前}
 % ]
+% 余白のことを考えるとcenter環境よりも\centeringのほうが良い？
 \newcommand{\thetitle}[1]{\centering\textbf{\Large #1}}
 \newcommand{\theproperty}[1]{\begin{flushright}\large #1\end{flushright}}
 
