@@ -56,6 +56,12 @@ hoge~~~
 
 『図表だけ1段組』を参照．
 
+#### fontenc
+
+パイプ文字などを表示するのに使った．副作用などは不明．
+
+[Special LaTeX characters | TeXblog](http://texblog.net/latex-archive/uncategorized/symbols/)
+
 ### テクニック
 
 #### \maketitleで日付が不要な場合
@@ -174,7 +180,7 @@ hoge~~~
 
 http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-column-document
 
-### 某秘伝のタレ
+#### 某秘伝のタレ
 
 某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．すなわち，不幸にも出ない文字がある。世間はキビシイ！
 
