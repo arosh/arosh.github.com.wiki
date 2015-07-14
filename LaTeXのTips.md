@@ -191,12 +191,14 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 % 余白の設定
 \usepackage[left=20truemm,right=20truemm,top=15truemm,bottom=15truemm]{geometry}
+% 行間の設定
+\renewcommand{\baselinestretch}{0.8}
 
 % \twocolumn[
 % \thetitle{タイトル}
 % \theproperty{日付 \\ 名前}
 % ]
-\newcommand{\thetitle}[1]{\begin{center}\textgt{\Large #1}\end{center}}
+\newcommand{\thetitle}[1]{\centering\textgt{\Large #1}}
 \newcommand{\theproperty}[1]{\begin{flushright}\large #1\end{flushright}}
 
 % 式，図，表の名前を少しだけ楽に
