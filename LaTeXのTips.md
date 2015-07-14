@@ -196,6 +196,14 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \sectionの欧文をセリフ体にする
 \renewcommand{\headfont}{\bfseries}
 
+% sectionやsubsectionの後ろに.を付ける (謎のこだわり)
+\renewcommand{\postsectionname}{.}
+\newcommand{\postsubsectionname}{.}
+\let\oldthesubsection\thesubsection
+\makeatletter
+\renewcommand{\thesubsection}{\oldthesubsection\postsubsectionname}
+\makeatother
+
 % 使い方
 % \twocolumn[
 % \thetitle{タイトル}
@@ -211,4 +219,8 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 % tabularの列名だけ中央揃え
 \newcommand{\colname}[1]{\multicolumn{1}{c}{#1}}
+
+% 用語
+\newcommand{\tfidf}{$tf\mathchar`-idf$}
+\newcommand{\ngram}{$n$-gram}
 ```
