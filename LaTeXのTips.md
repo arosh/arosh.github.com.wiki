@@ -177,3 +177,29 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 ### 某秘伝のタレ
 
 某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．すなわち，不幸にも出ない文字がある。世間はキビシイ！
+
+### オレオレスタイルシート
+
+```latex
+% \documentclass[uplatex,10pt]{jsarticle} を想定
+
+% 余白の設定
+\usepackage[left=20truemm,right=20truemm,top=15truemm,bottom=15truemm]{geometry}
+
+% \twocolumn[
+% \thetitle{タイトル}
+% \thedate{日付} \\ % ← 強制改行必須
+% \thename{名前}
+% ]
+\newcommand{\thetitle}[1]{\centering{\textgt{\Large #1}}}
+\newcommand{\thename}[1]{\rightline{\large #1}}
+\newcommand{\thedate}[1]{\thename{#1}}
+
+% 式，図，表の名前を少しだけ楽に
+\newcommand{\refeq}[1]{(\ref{#1})式}
+\newcommand{\reffig}[1]{図\ref{#1}}
+\newcommand{\reftab}[1]{表\ref{#1}}
+
+% tabularの列名だけ中央揃え
+\newcommand{\colname}[1]{\multicolumn{1}{c}{#1}}
+```
