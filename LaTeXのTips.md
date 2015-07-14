@@ -196,9 +196,14 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \sectionの欧文をセリフ体にする
 \renewcommand{\headfont}{\bfseries}
 
-% sectionやsubsectionの後ろに.を付ける (謎のこだわり)
+% \sectionの後ろに.を付ける (謎のこだわり)
 \renewcommand{\postsectionname}{.}
+
+% \subsectionの後ろに.を付ける
+% \postsubsectionnameは定義されていないので，\thesubsectionを編集
 \newcommand{\postsubsectionname}{.}
+% \renewcommand{\thesubsection}{\thesubsection\postsubsectionname} のように書けると簡単なのだが，
+% LaTeXは再帰的な定義ができないので，このように書くことが多い
 \let\oldthesubsection\thesubsection
 \renewcommand{\thesubsection}{\oldthesubsection\postsubsectionname}
 
