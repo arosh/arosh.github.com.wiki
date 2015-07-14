@@ -207,6 +207,8 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \let\oldthesubsection\thesubsection
 \renewcommand{\thesubsection}{\oldthesubsection\postsubsectionname}
 
+% \subsubsectionを使うと 1.1..1 みたいになるので，適時対応
+
 % 使い方
 % \twocolumn[
 % \thetitle{タイトル}
