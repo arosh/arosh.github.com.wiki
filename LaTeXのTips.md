@@ -190,7 +190,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \thetitle{タイトル}
 % \theproperty{日付 \\ 名前}
 % ]
-\newcommand{\thetitle}[1]{\centering{\textgt{\Large #1}}}
+\newcommand{\thetitle}[1]{\begin{center}\textgt{\Large #1}\end{center}}
 \newcommand{\theproperty}[1]{\begin{flushright}\large #1\end{flushright}}
 
 % 式，図，表の名前を少しだけ楽に
