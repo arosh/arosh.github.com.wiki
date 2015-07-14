@@ -189,11 +189,14 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 ```latex
 % \documentclass[uplatex,10pt]{jsarticle} を想定
 
-% 余白の設定
+% 余白を狭くする
 \usepackage[left=20truemm,right=20truemm,top=15truemm,bottom=15truemm]{geometry}
-% 行間の設定
+% 行間を狭くする
 \renewcommand{\baselinestretch}{0.8}
+% \sectionの欧文をセリフ体にする
+\renewcommand{\headfont}{\bfseries}
 
+% 使い方
 % \twocolumn[
 % \thetitle{タイトル}
 % \theproperty{日付 \\ 名前}
@@ -201,7 +204,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\thetitle}[1]{\centering\textbf{\Large #1}}
 \newcommand{\theproperty}[1]{\begin{flushright}\large #1\end{flushright}}
 
-% 式，図，表の名前を少しだけ楽に
+% 式，図，表の参照を少しだけ楽に
 \newcommand{\refeq}[1]{(\ref{#1})式}
 \newcommand{\reffig}[1]{図\ref{#1}}
 \newcommand{\reftab}[1]{表\ref{#1}}
