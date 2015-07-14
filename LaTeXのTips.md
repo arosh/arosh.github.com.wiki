@@ -224,6 +224,5 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\colname}[1]{\multicolumn{1}{c}{#1}}
 
 % 用語
-\newcommand{\tfidf}{$tf\mathchar`-idf$}
 \newcommand{\ngram}{$n$-gram}
 ```
