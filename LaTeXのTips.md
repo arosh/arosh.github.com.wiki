@@ -206,8 +206,8 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \thetitle{タイトル}
 % \theproperty{日付 \\ 名前}
 % ]
-% 余白のことを考えるとcenter環境よりも\centeringのほうが良い？
-\newcommand{\thetitle}[1]{\centering\textbf{\Large #1}}
+% \newcommand{\thetitle}[1]{{\centering\textbf{\Large #1}\par}} とどっちにするか迷った
+\newcommand{\thetitle}[1]{\begin{center}\textbf{\Large #1}\end{center}}
 \newcommand{\theproperty}[1]{\begin{flushright}\large #1\end{flushright}}
 
 % 式，図，表の参照を少しだけ楽に
