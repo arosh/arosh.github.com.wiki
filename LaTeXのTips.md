@@ -145,7 +145,21 @@ hoge~~~
 
 #### 表の項目内で改行
 
+##### `\shortstack`による方法
+
 `\shortstack{電動機負荷電流 \\ $I_m(A)$}`
+
+##### `\newline`による方法
+
+p以外のlcrを使うと`\newline`が効かないので注意
+
+http://tex.stackexchange.com/a/2442
+
+```latex
+\begin{tabular}{p{8em}p{13em}}
+hoge \newline hoge hoge hoge & fuga fuga fuga fuga
+\end{tabular}
+```
 
 表のセル結合との相性が最悪なので，注意すること．解決方法としては以下の2つが考えられる．
 
