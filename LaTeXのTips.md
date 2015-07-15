@@ -66,7 +66,7 @@ hoge~~~
 
 ```latex
 \begin{tabularx}{\columnwidth}{XXr}
-~~~
+hoge & fuga & 33.4
 \end{tabularx}
 ```
 
