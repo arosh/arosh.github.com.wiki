@@ -62,6 +62,16 @@ hoge~~~
 
 [Special LaTeX characters | TeXblog](http://texblog.net/latex-archive/uncategorized/symbols/)
 
+#### tabularx
+
+```latex
+\begin{tabularx}{\columnwidth}{XXr}
+~~~
+\end{tabularx}
+```
+
+のようにすると，幅が良さげな感じになるような
+
 ### テクニック
 
 #### \maketitleで日付が不要な場合
