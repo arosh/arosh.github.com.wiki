@@ -44,6 +44,8 @@ hoge~~~
 \end{center}
 ```
 
+長い文をBVerbatim環境で囲んでcenter環境で囲むと，上の余白がおかしなことになるので，そういう場合は普通に`\begin{Verbatim}`すると良い．
+
 #### here
 
 『図をその場に出したい』を参照。
