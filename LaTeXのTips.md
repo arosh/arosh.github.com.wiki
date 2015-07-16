@@ -70,7 +70,13 @@ hoge & fuga & 33.4
 \end{tabularx}
 ```
 
-のようにすると，幅が良さげな感じになるような
+のようにすると，幅が良さげな感じになる
+
+#### siunitx
+
+`\usepackage[group-separator={,}]{siunitx}`してから`\num{12345}`すると12,345のようになる．
+
+4桁の場合は1,234にならず1234になるが，これは英語のルール上validらしい．
 
 ### テクニック
 
@@ -214,7 +220,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \documentclass[uplatex,10pt]{jsarticle} を想定
 
 % 余白を狭くする
-\usepackage[left=20truemm,right=20truemm,top=15truemm,bottom=15truemm]{geometry}
+\usepackage[left=20truemm,right=20truemm,top=20truemm,bottom=20truemm]{geometry}
 % 行間を狭くする
 \renewcommand{\baselinestretch}{0.8}
 % \sectionの欧文をサンセリフ体からセリフ体にする
@@ -230,8 +236,9 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \thetitle{タイトル}
 % \theproperty{日付 \\ 名前}
 % ]
-% \newcommand{\thetitle}[1]{{\centering\textbf{\Large #1}\par}} とどっちにするか迷った
-\newcommand{\thetitle}[1]{\begin{center}\textbf{\Large #1}\end{center}}
+% 余白のことを考えるとcenter環境よりも\centeringのほうが良い？
+\newcommand{\thetitle}[1]{{\centering\textbf{\Large #1}\par}}
+%\newcommand{\thetitle}[1]{\begin{center}\textbf{\Large #1}\end{center}}
 \newcommand{\theproperty}[1]{\begin{flushright}\large #1\end{flushright}}
 
 % 式，図，表の参照を少しだけ楽に
