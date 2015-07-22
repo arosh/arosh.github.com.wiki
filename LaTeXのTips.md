@@ -80,6 +80,11 @@ hoge & fuga & 33.4
 
 4桁の場合は1,234にならず1234になるが，これは英語のルール上validらしい．
 
+#### amsmath
+
+数式を書くための有名なパッケージ．詳しくは[TeX Wikiのサンプル](http://oku.edu.mie-u.ac.jp/~okumura/texwiki/?AMS-LaTeX)を参照．
+
+`align`環境の前に空行を入れると空白が目立ちすぎるので，空白を入れてはならないという罠が存在する．
 ### テクニック
 
 #### \maketitleで日付が不要な場合
