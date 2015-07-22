@@ -258,6 +258,9 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % tabularの列名だけ中央揃え
 \newcommand{\colname}[1]{\multicolumn{1}{c}{#1}}
 
-% 用語
+% 用語・記号
 \newcommand{\ngram}{$n$-gram}
+\newcommand{\eqdef}{\ensuremath{\stackrel{\mathrm{def}}{=}}}
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
 ```
