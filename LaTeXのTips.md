@@ -259,6 +259,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\colname}[1]{\multicolumn{1}{c}{#1}}
 
 % 用語・記号
+\usepackage{amsmath}
 \newcommand{\ngram}{$n$-gram}
 \newcommand{\eqdef}{\ensuremath{\stackrel{\mathrm{def}}{=}}}
 \DeclareMathOperator*{\argmax}{argmax}
