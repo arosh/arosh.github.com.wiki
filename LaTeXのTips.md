@@ -224,7 +224,8 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 ### オレオレスタイルシート
 
 ```latex
-% \documentclass[uplatex,10pt]{jsarticle} を想定
+% \documentclass[uplatex,a4j,10pt,twocolumn]{jsarticle} を想定
+% twocolumnオプションの有無によって\sectionのフォントサイズが変わる
 
 % 余白を狭くする
 \usepackage[left=20truemm,right=20truemm,top=20truemm,bottom=20truemm]{geometry}
