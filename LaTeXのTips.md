@@ -241,15 +241,15 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 % 使い方
 % \twocolumn[
-% \thetitle{タイトル}
-% \theproperty{日付 \\ 名前}
+% \createtitle{タイトル}
+% \createproperty{日付 \\ 名前}
 % ]
 % \begin{center}~\end{center}は余白が目立ちすぎるが，
 % \raggedleftは余白が無さ過ぎる
-\newcommand{\thetitle}[1]{{\centering\textbf{\Large #1}\par}}
-%\newcommand{\thetitle}[1]{\begin{center}\textbf{\Large #1}\end{center}}
-%\newcommand{\theproperty}[1]{\raggedleft\large #1\par}
-\newcommand{\theproperty}[1]{\begin{flushright}\large #1\end{flushright}}
+\newcommand{\createtitle}[1]{{\centering\textbf{\Large #1}\par}}
+%\newcommand{\createtitle}[1]{\begin{center}\textbf{\Large #1}\end{center}}
+%\newcommand{\createproperty}[1]{\raggedleft\large #1\par}
+\newcommand{\createproperty}[1]{\begin{flushright}\large #1\end{flushright}}
 
 % 式，図，表の参照を少しだけ楽に
 \newcommand{\refeq}[1]{(\ref{#1})式}
