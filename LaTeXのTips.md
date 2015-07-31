@@ -261,8 +261,11 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 % 用語・記号
 \usepackage{amsmath}
+\usepackage{bm}
 \newcommand{\ngram}{$n$-gram}
 \newcommand{\eqdef}{\ensuremath{\stackrel{\mathrm{def}}{=}}}
 \DeclareMathOperator*{\argmax}{argmax}
 \DeclareMathOperator*{\argmin}{argmin}
+\newcommand{\vect}[1]{\ensuremath{\bm{#1}}}
+\newcommand{\transpose}{\mathrm{T}}
 ```
