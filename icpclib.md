@@ -783,6 +783,45 @@ struct FordFulkerson {
 };
 ```
 
+### 二部マッチング
+
+```cpp
+struct Matching {
+  int N, M;
+  vector<vector<int>> G;
+  vector<int> match;
+  vector<bool> used;
+  Matching(int n, int m) : N(n), M(m), G(n + m) {}
+  void add_edge(int u, int v) {
+    G[u].push_back(v);
+    G[v].push_back(u);
+  }
+  bool dfs(int v) {
+    used[v] = true;
+    for (int u : G[v]) {
+      int w = match[u];
+      if (w < 0 || (!used[w] && dfs(w))) {
+        match[v] = u;
+        match[u] = v;
+        return true;
+      }
+    }
+    return false;
+  }
+  int bipartite_matching() {
+    int res = 0;
+    match.assign(N + M, -1);
+    for (int v = 0; v < N + M; ++v) {
+      if (match[v] < 0) {
+        used.assign(N + M, false);
+        if (dfs(v)) res++;
+      }
+    }
+    return res;
+  }
+};
+```
+
 ### 最小費用流
 
 割り当て問題 → ソートするだけだったりしませんか？
