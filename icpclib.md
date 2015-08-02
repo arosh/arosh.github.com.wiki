@@ -808,7 +808,7 @@ struct Matching {
     }
     return false;
   }
-  int bipartite_matching() {
+  int match() {
     int res = 0;
     match.assign(N + M, -1);
     for (int v = 0; v < N + M; ++v) {
