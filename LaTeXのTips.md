@@ -267,5 +267,6 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \DeclareMathOperator*{\argmax}{argmax}
 \DeclareMathOperator*{\argmin}{argmin}
 \newcommand{\vect}[1]{\ensuremath{\bm{#1}}}
-\newcommand{\transpose}{\mathrm{T}}
+\newcommand{\trans}{\ensuremath{\mathrm{T}}}
+\newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
 ```
