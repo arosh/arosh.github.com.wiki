@@ -224,13 +224,15 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 ### オレオレスタイルシート
 
 ```latex
-% \documentclass[uplatex,a4j,10pt,twocolumn]{jsarticle} を想定
-% twocolumnオプションの有無によって\sectionのフォントサイズが変わる
+% \documentclass[uplatex,a4j,twocolumn,10pt]{jsarticle} を想定
+% (twocolumnオプションの有無によって\sectionのフォントサイズが変わる)
 
 % 余白を狭くする
 \usepackage[left=20truemm,right=20truemm,top=20truemm,bottom=20truemm]{geometry}
+
 % 行間を狭くする
 \renewcommand{\baselinestretch}{0.8}
+
 % \sectionの欧文をサンセリフ体からセリフ体にする
 \renewcommand{\headfont}{\bfseries}
 
@@ -252,7 +254,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\createproperty}[1]{\begin{flushright}#1\end{flushright}}
 
 % 式，図，表の参照を少しだけ楽に
-\newcommand{\refeq}[1]{(\ref{#1})式}
+\newcommand{\refeq}[1]{(\ref{#1}) 式}
 \newcommand{\reffig}[1]{図\ref{#1}}
 \newcommand{\reftab}[1]{表\ref{#1}}
 
@@ -261,12 +263,13 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 % 用語・記号
 \usepackage{amsmath}
-\usepackage{bm}
 \newcommand{\ngram}{$n$-gram}
 \newcommand{\eqdef}{\ensuremath{\stackrel{\mathrm{def}}{=}}}
 \DeclareMathOperator*{\argmax}{argmax}
 \DeclareMathOperator*{\argmin}{argmin}
-\newcommand{\vect}[1]{\ensuremath{\bm{#1}}}
+% bmパッケージだとフォントがComputer Modernになる
+% また，mathptmxだとなぜか太字にならないので \usepackage{newtxtext,newtxmath} とする
+\newcommand{\vect}[1]{\mbox{\boldmath $#1$}}
 \newcommand{\trans}{\ensuremath{\mathrm{T}}}
-\newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
+\newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial #1}}}
 ```
