@@ -254,22 +254,41 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\createproperty}[1]{\begin{flushright}#1\end{flushright}}
 
 % 式，図，表の参照を少しだけ楽に
-\newcommand{\refeq}[1]{(\ref{#1}) 式}
+\newcommand{\refeq}[1]{(\ref{#1})式}
 \newcommand{\reffig}[1]{図\ref{#1}}
 \newcommand{\reftab}[1]{表\ref{#1}}
 
-% tabularの列名だけ中央揃え
-\newcommand{\colname}[1]{\multicolumn{1}{c}{#1}}
+% そのセルだけ中央揃え
+\newcommand{\cellcenter}[1]{\multicolumn{1}{c}{#1}}
 
 % 用語・記号
 \usepackage{amsmath}
 \newcommand{\ngram}{$n$-gram}
-\newcommand{\eqdef}{\ensuremath{\stackrel{\mathrm{def}}{=}}}
 \DeclareMathOperator*{\argmax}{argmax}
 \DeclareMathOperator*{\argmin}{argmin}
-% bmパッケージだとフォントがComputer Modernになる
-% また，mathptmxだとなぜか太字にならないので \usepackage{newtxtext,newtxmath} とする
-\newcommand{\vect}[1]{\mbox{\boldmath $#1$}}
+% bmパッケージだとなぜかフォントがComputer Modernになる
+% \boldmathを使ってもmathptmxだとなぜか太字にならないので
+% \usepackage{newtxtext,newtxmath} とする
+\newcommand{\vect}[1]{\mbox{\boldmath$#1$}}
 \newcommand{\trans}{\ensuremath{\mathrm{T}}}
-\newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial #1}}}
+\newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
+
+\usepackage{subcaption}
+% 「図 1:F値としきい値の関係」のように，区切りがコロンになるのを修正
+\captionsetup{labelsep=quad}
+\newcommand{\simplefigure}[3]{
+  \begin{figure}
+  \centering
+  \includegraphics[width=\columnwidth]{#1}
+  \caption{#2}
+  \label{#3}
+  \end{figure}
+}
+\newcommand{\simplesubfigure}[2]{
+  \begin{minipage}{0.49\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{#1}
+  \subcaption{#2}
+  \end{minipage}
+}
 ```
