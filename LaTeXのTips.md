@@ -254,9 +254,9 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\createproperty}[1]{\begin{flushright}#1\end{flushright}}
 
 % 式，図，表の参照を少しだけ楽に
-\newcommand{\refeq}[1]{(\ref{#1})式}
-\newcommand{\reffig}[1]{図\ref{#1}}
-\newcommand{\reftab}[1]{表\ref{#1}}
+\newcommand{\refeq}[1]{(\ref{#1})~式}
+\newcommand{\reffig}[1]{図~\ref{#1}}
+\newcommand{\reftab}[1]{表~\ref{#1}}
 
 % そのセルだけ中央揃え
 \newcommand{\cellcenter}[1]{\multicolumn{1}{c}{#1}}
