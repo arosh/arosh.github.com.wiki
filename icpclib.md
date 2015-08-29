@@ -736,6 +736,11 @@ struct LowLink {
 };
 ```
 
+### 行列と木
+
+* 自己ループ，多重辺を持たない無向グラフGにi↔jの辺があるときに(i,j)要素が1となる行列を隣接行列Aとする。A^nの(i,j)要素は長さnでi→jに行く経路数 (特に(i,i)要素は閉路)
+* 頂点iの次数を対角要素に持つ行列を次数行列Dとする。ラプラシアン行列L=D-Aの任意の余因子は等しく，その値は全域木の個数である ([例](http://www.wolframalpha.com/input/?i=minors%5B%7B%7B2%2C-1%2C-1%2C0%7D%2C%7B-1%2C2%2C0%2C-1%7D%2C%7B-1%2C0%2C2%2C-1%7D%2C%7B0%2C-1%2C-1%2C2%7D%7D%5D))
+
 ### Ford-Fulkersonのアルゴリズム
 
 ```cpp
@@ -833,12 +838,10 @@ struct Matching {
 
 ```cpp
 typedef string::const_iterator iter;
-
 int expr(iter& p);
 int term(iter& p);
 int factor(iter& p);
 int number(iter& p);
-
 int expr(iter& p) {
     int r = term(p);
     while(true) {
@@ -858,7 +861,6 @@ int expr(iter& p) {
     }
     return r;
 }
-
 int term(iter& p) {
     int r = factor(p);
     while(true) {
@@ -878,7 +880,6 @@ int term(iter& p) {
     }
     return r;
 }
-
 int factor(iter& p) {
     if(*p == '(') {
         ++p; // skip (
@@ -888,7 +889,6 @@ int factor(iter& p) {
     }
     return number(p);
 }
-
 int number(iter& p) {
     int r = 0;
     while(isdigit(*p)) {
