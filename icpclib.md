@@ -1189,6 +1189,7 @@ void stern_brocot(int ax = 0, int ay = 1, int bx = 1, int by = 0) {
 
 * 分割数: N個の区別ができない品物をN個以下のグループ(順番は考えない)に分けるときの分け方の数 ([解説](http://techtipshoge.blogspot.jp/2011/01/blog-post_28.html))
 * カタラン数: N+1個の葉を持つ二分木の作り方の総数
+* `dp[i+1][j]=Σ_{k=a}^b dp[i][j-k]`みたいな形式で`O(NM^2)`のときは累積和で`O(NM)`に落とせることが多い
 
 ## その他
 
