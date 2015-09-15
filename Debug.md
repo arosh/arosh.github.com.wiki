@@ -26,6 +26,14 @@ https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Pe
 
 `--tool=callgrind`もおもしろそう
 
+callgrindの使い方
+
+```
+$ g++ -O2 -g hello.cpp # -fno-omit-frame-pointerを付けたほうが良い場合もあるのかもしれない
+$ valgrind --tool=callgrind ./a.out
+$ kcachegrind callgrind.out.$pid
+```
+
 #### Clang
 
 便利なsanitizerがたくさんある．
