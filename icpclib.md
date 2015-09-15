@@ -27,6 +27,8 @@ CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g -fsanitize=addres
 # 実用的には -Woverloaded-virtual と -Wnon-virtual-dtor も付けておきたい
 ```
 
+その他有用なオプション集 [1](http://stackoverflow.com/questions/5088460/flags-to-enable-thorough-and-verbose-g-warnings) [2](http://stackoverflow.com/questions/154630/recommended-gcc-warning-options-for-c) [3](http://stackoverflow.com/questions/3375697/useful-gcc-flags-for-c)
+
 ### Vimの操作
 
 ```
