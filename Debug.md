@@ -31,7 +31,16 @@ callgrindの使い方
 ```
 $ g++ -O2 -g hello.cpp # -fno-omit-frame-pointerを付けたほうが良い場合もあるのかもしれない
 $ valgrind --tool=callgrind ./a.out
-$ kcachegrind callgrind.out.$pid
+$ kcachegrind callgrind.out.$pid # GUIを入れるのが環境によってはめんどい
+$ callgrind_annotate --auto=yes callgrind.out.$pid # CUIでも見られるが，kcachegrindほどは見やすくない
+```
+
+massifの使い方
+
+```
+$ g++ -O2 -g hello.cpp # -fno-omit-frame-pointerを付けたほうが良い場合もあるのかもしれない
+$ valgrind --tool=massif ./a.out
+$ ms_print massif.out.$pid
 ```
 
 #### Clang
@@ -41,8 +50,6 @@ $ kcachegrind callgrind.out.$pid
 http://clang.llvm.org/docs/UsersManual.html
 
 #### google-perftools
-
-CPUプロファイルを取ったりコールグラフを見たいときはこれを使うのが情強らしい．
 
 ### 参考
 
