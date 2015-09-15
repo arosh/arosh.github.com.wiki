@@ -51,6 +51,4 @@ http://clang.llvm.org/docs/UsersManual.html
 
 #### google-perftools
 
-### 参考
-
-* https://www.ipa.go.jp/security/awareness/vendor/programmingv2/contents/c904.html
+http://googlejapan.blogspot.jp/2009/05/google-4-performance-tools.html
