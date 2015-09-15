@@ -2,7 +2,7 @@
 
 ### ICPCで使える
 
-#### -fsanitizer=address
+#### -fsanitize=address
 
 GCC>=4.8でのみ使える．Ubuntuなら14.04以降．
 
