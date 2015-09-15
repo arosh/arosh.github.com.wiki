@@ -22,11 +22,17 @@ https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Pe
 
 https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Performance_Tuning_Guide/ch05s03s03.html
 
+`--tool=callgrind`もおもしろそう
+
 #### Clang
 
 便利なsanitizerがたくさんある．
 
 http://clang.llvm.org/docs/UsersManual.html
+
+#### google-perftools
+
+CPUプロファイルを取ったりコールグラフを見たいときはこれを使うのが情強らしい．
 
 ### 参考
 
