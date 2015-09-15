@@ -55,6 +55,12 @@ CPUプロファイルとヒーププロファイルが行える。
 
 ##### ヒーププロファイル
 
-Valgrindを使うことを勧める。"No nodes to print"と言われてプロファイルが見れなかったり，そもそもビジュアライザが使いにくく，あまり便利でないため。
+競プロではValgrindのほうが適しているかもしれない。"No nodes to print"と言われることがある。
+
+MacではHomebrewを使って`brew install gperftools`でインストール可能。`LD_PRELOAD`の代わりに`DYLD_INSERT_LIBRARIES`でdylibを指定する。
+
+`libtcmalloc_minimal`はヒーププロファイラの機能を取り除いたもの。`libtcmalloc_and_profiler`は`tcmalloc`と`profiler`を両方使いたい時に使う
 
 http://googlejapan.blogspot.jp/2009/05/google-4-performance-tools.html
+
+http://stackoverflow.com/questions/8514783/what-is-the-exact-equivalent-to-ld-preload-on-osx
