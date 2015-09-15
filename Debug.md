@@ -16,6 +16,8 @@ GCC>=4.8でのみ使える．Ubuntuなら14.04以降．
 
 デフォルトで実行されるのは`--tool=memcheck`である．`--leak-check`はメモリリークの情報の表示方法に関するオプションで，`--leak-check=full`に設定しているサイトが多いが，競プロ的にはメモリリークにはあまり関心が無いので設定しなくて良いと思う (デフォルトは`--leak-check=summary`で，個別のメモリリークの詳細を表示しない)
 
+競プロ的にはアクセス違反が一番気になるところだが，valgrindよりも`-fsanitizer=address`のほうが厳密にチェックしてくれている気がする．
+
 https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Performance_Tuning_Guide/s-memory-valgrind.html
 
 `--tool=massif`にも興味があるので，誰か調べてほしい
