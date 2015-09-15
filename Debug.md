@@ -18,6 +18,10 @@ GCC>=4.8でのみ使える．Ubuntuなら14.04以降．
 
 https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Performance_Tuning_Guide/s-memory-valgrind.html
 
+`--tool=massif`にも興味があるので，誰か調べてほしい
+
+https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Performance_Tuning_Guide/ch05s03s03.html
+
 #### Clang
 
 便利なsanitizerがたくさんある．
