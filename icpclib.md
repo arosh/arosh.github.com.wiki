@@ -21,8 +21,9 @@ set backspace=indent,eol,start
 ### Makefile
 
 ```make
-# 速度が遅いときは-D_GLIBCXX_DEBUGと-gを外して-O2を付ける
 CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g -fsanitize=address
+# 速度が遅いときは-D_GLIBCXX_DEBUGを外して-O2を付ける
+# -O1以上のときは，ツールによっては-fno-omit-frame-pointerが必要
 # 実用的には -Woverloaded-virtual と -Wnon-virtual-dtor も付けておきたい
 ```
 
