@@ -57,7 +57,7 @@ CPUプロファイルとヒーププロファイルが行える。
 
 競プロではValgrindのほうが適しているかもしれない。"No nodes to print"と言われることがある。
 
-MacではHomebrewを使って`brew install gperftools`でインストール可能。`LD_PRELOAD`の代わりに`DYLD_INSERT_LIBRARIES`でdylibを指定する。
+MacではHomebrewを使って`brew install gperftools`でインストール可能。`LD_PRELOAD`の代わりに`DYLD_INSERT_LIBRARIES`でdylibを指定する。なぜかアドレスから関数名が引けない．つらい．
 
 `libtcmalloc_minimal`はヒーププロファイラの機能を取り除いたもの。`libtcmalloc_and_profiler`は`tcmalloc`と`profiler`を両方使いたい時に使う
 
