@@ -993,7 +993,9 @@ double simpson(double L, double R, int div = 1) {
 
 ### 逆元
 
-ax≡1 (mod m) を満たすxをaの逆元という。ax=1 (mod m) のとき ax=1+km を満たすkが存在するので、ax-km=1 となるx,kを探せば良い。
+`ax≡1 (mod m)`を満たす`x`を`a`の逆元という。`ax=1 (mod m)`のとき`ax=1+km`を満たす`k`が存在するので，`ax-km=1`となる`x`，`k`を探せば良い。
+
+MODが素数なら，`inv(n)=pow(n,m-2)` (フェルマーの小定理)
 
 ```cpp
 int extgcd(int a, int b, int &x, int &y) {
@@ -1022,7 +1024,7 @@ pが素数、pとnが互いに素であるとき、n^(p-1)=1 (mod p)
 
 φ(n) := i <- 1..n について gcd(n,i)==1 の個数
 
-TODO: どちらかというとO(√n)の実装のほうがほしい… (いつかのSRM Div2 Hard. 620?)
+TODO: どちらかというとO(√n)の実装のほうがほしい… (蟻本p.261)
 
 ```cpp
 vector<int> euler(int n) {
@@ -1185,7 +1187,7 @@ void stern_brocot(int ax = 0, int ay = 1, int bx = 1, int by = 0) {
   * 多重辺、自己ループ、非連結
 * 誤差
   * -0.000
-  * 1.0/999999999 <=> 1.0/999999998 → 1.0\*999999998 <=> 1.0\*999999999 に変形
+  * 1.0/n <=> 1.0/m → 1.0\*m <=> 1.0\*n に変形
 * 幾何
   * 線分は端を含むか？
   * 並行, 同一の直線
