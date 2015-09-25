@@ -233,8 +233,11 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % 行間を狭くする
 \renewcommand{\baselinestretch}{0.8}
 
+% Times系フォントを使う
+\usepackage{newtxtext,newtxmath}
+
 % \sectionの欧文をサンセリフ体からセリフ体にする
-\renewcommand{\headfont}{\bfseries}
+%\renewcommand{\headfont}{\bfseries}
 
 % \sectionの後ろに.を付ける
 % http://tex.stackexchange.com/questions/24439/how-to-add-a-dot-after-the-section-number
@@ -246,11 +249,12 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \createtitle{タイトル}
 % \createproperty{日付 \\ 名前}
 % ]
-% \begin{center}~\end{center}は余白が目立ちすぎるが，
-% \raggedleftは余白が無さ過ぎる
-\newcommand{\createtitle}[1]{{\centering\textbf{\Large #1}\par}}
-%\newcommand{\createtitle}[1]{\begin{center}\textbf{\Large #1}\end{center}}
-%\newcommand{\createproperty}[1]{\raggedleft#1\par}
+
+% ゴシック体+セリフ体にしたいときは\textbfにする
+\newcommand{\createtitle}[1]{{\centering\textsf{\Large #1}\par}}
+%\newcommand{\createtitle}[1]{\begin{center}\textsf{\Large #1}\end{center}} % \begin{center} \end{center}は余白が目立ちすぎる
+
+%\newcommand{\createproperty}[1]{\raggedleft#1\par} % \raggedleftは余白が無さ過ぎる
 \newcommand{\createproperty}[1]{\begin{flushright}#1\end{flushright}}
 
 % 式，図，表の参照を少しだけ楽に
@@ -266,9 +270,10 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\ngram}{$n$-gram}
 \DeclareMathOperator*{\argmax}{argmax}
 \DeclareMathOperator*{\argmin}{argmin}
-% bmパッケージだとなぜかフォントがComputer Modernになる
-% \boldmathを使ってもmathptmxだとなぜか太字にならないので
-% \usepackage{newtxtext,newtxmath} とする
+% Times系フォントを使うときの注意
+% bmパッケージの\bm{x}だとなぜかフォントがComputer Modernになるので\boldmathで太字にする．
+% \boldmathを使ってもmathptmxパッケージだとなぜか太字にならないのでnewtxパッケージを使う．
+% \usepackage{newtxtext,newtxmath}
 \newcommand{\vect}[1]{\mbox{\boldmath$#1$}}
 \newcommand{\trans}{\ensuremath{\mathrm{T}}}
 \newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
@@ -276,14 +281,18 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \usepackage{subcaption}
 % 「図 1:F値としきい値の関係」のように，区切りがコロンになるのを修正
 \captionsetup{labelsep=quad}
-\newcommand{\simplefigure}[3]{
-  \begin{figure}
+
+% 使い方 \simplefigure[位置指定]{ファイル名}{キャプション}{ラベル}
+% 位置指定のデフォルトは [tbp] (http://tex.stackexchange.com/questions/172782)
+\newcommand{\simplefigure}[4][tbp]{
+  \begin{figure}[#1]
   \centering
-  \includegraphics[width=\columnwidth]{#1}
-  \caption{#2}
-  \label{#3}
+  \includegraphics[width=\columnwidth]{#2}
+  \caption{#3}
+  \label{#4}
   \end{figure}
 }
+% 使い方 \simplesubfigure{ファイル名}{キャプション}
 \newcommand{\simplesubfigure}[2]{
   \begin{minipage}{0.49\textwidth}
   \centering
