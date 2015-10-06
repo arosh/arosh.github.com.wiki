@@ -227,11 +227,27 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \documentclass[uplatex,a4j,twocolumn,10pt]{jsarticle} を想定
 % (twocolumnオプションの有無によって\sectionのフォントサイズが変わる)
 
+% 余白を削る方法
+% 図表と図表の間のマージン
+%\setlength{\floatsep}{5pt}
+% 図表と本文の間のマージン
+%\setlength{\textfloatsep}{10pt}
+% 図表のcaptionと図表本体の間のマージン
+%\setlength{\abovecaptionskip}{0pt}
+% 図表のcaptionと本文の間のマージン
+%\setlength{\belowcaptionskip}{0pt}
+% 式の上の余白
+%\setlength{\abovedisplayskip}{5pt}
+% 式の下の余白
+%\setlength{\belowdisplayskip}{5pt}
+% amsmathのalignの中で改ページできるようにする
+%\allowdisplaybreaks
+
 % 余白を狭くする
 \usepackage[left=20truemm,right=20truemm,top=20truemm,bottom=20truemm]{geometry}
 
 % 行間を狭くする
-\renewcommand{\baselinestretch}{0.8}
+\renewcommand{\baselinestretch}{0.85}
 
 % Times系フォントを使う
 \usepackage{newtxtext,newtxmath}
