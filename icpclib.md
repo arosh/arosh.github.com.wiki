@@ -152,7 +152,7 @@ S = -S & (S + 1); // 最も右の0ビット
 ### 二分探索
 
 * 条件を満たす最大値 … [lb, ub) … assert(check(lb) && !check(ub))
-* 条件を満たす最小値 … (lb, ub] … !assert(check(lb)) && check(ub)
+* 条件を満たす最小値 … (lb, ub] … assert(!check(lb) && check(ub))
 
 ```cpp
 int search_max() {
