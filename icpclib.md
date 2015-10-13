@@ -1,7 +1,7 @@
 ### インストールするもの
 
 ```
-sudo apt-get install build-essential vim-nox gedit g++ clang valgrind gdb
+sudo apt-get install build-essential vim-nox gedit g++ clang++ valgrind gdb
 ```
 
 ### .vimrc
@@ -21,13 +21,12 @@ set backspace=indent,eol,start
 ### Makefile
 
 ```make
-CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g -fsanitize=address
+CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g -fsanitize=address,undefined
 # 速度が遅いときは-D_GLIBCXX_DEBUGを外して-O2を付ける
 # -O1以上のときは，ツールによっては-fno-omit-frame-pointerが必要
-# 実用的には -Woverloaded-virtual と -Wnon-virtual-dtor も付けておきたい
 ```
 
-その他有用なオプション集 [1](http://stackoverflow.com/questions/5088460/flags-to-enable-thorough-and-verbose-g-warnings) [2](http://stackoverflow.com/questions/154630/recommended-gcc-warning-options-for-c) [3](http://stackoverflow.com/questions/3375697/useful-gcc-flags-for-c)
+その他有用なオプション集 [1](http://stackoverflow.com/questions/5088460/flags-to-enable-thorough-and-verbose-g-warnings) [2](http://stackoverflow.com/questions/154630/recommended-gcc-warning-options-for-c) [3](http://stackoverflow.com/questions/3375697/useful-gcc-flags-for-c) [4](https://cybozu.atlassian.net/wiki/pages/viewpage.action?pageId=8159240#id-%E3%83%A2%E3%83%80%E3%83%B3C++%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0-%E8%AD%A6%E5%91%8A%E3%81%AF%E5%BF%85%E3%81%9A%E3%81%AA%E3%81%8F%E3%81%99)
 
 ### Vimの操作
 
@@ -152,43 +151,23 @@ S = -S & (S + 1); // 最も右の0ビット
 
 ### 二分探索
 
-* 答えが配列のminより小さかったりmaxより大きかったりする場合の処理は、最初と最後に番兵を仕込むと良いかも？ (INT_MINとINT_MAX)
-
-* min(k; check(k)==True)を求めたい → check(mid)==Trueのときub=midとする(最小値→数直線のなるべく左側を知りたいから)。このときmidは答えになり得るので(lb, ub]の区間で初期化する。
-
-* max(k; check(k)==True)を求めたい → check(mid)==Trueのときlb=midとする(最大値→数直線のなるべく右側を知りたいから)。このときmidは答えになり得るので[lb, ub)の区間で初期化する。
+* 条件を満たす最大値 … [lb, ub) … assert(check(lb) && !check(ub))
+* 条件を満たす最小値 … (lb, ub] … !assert(check(lb)) && check(ub)
 
 ```cpp
-int seq[5] = { 1, 2, 3, 3, 4 };
-
-// min(k; x <= seq[k])
-int lower_bound(int x) {
-  // (lb, ub]
-  int lb = -1, ub = 5 - 1;
+int search_max() {
+  int lb = 0, ub = N;
   while(ub - lb > 1) {
     int mid = (lb + ub) / 2;
-    if(x <= seq[mid]) {
-      ub = mid;
-    }
-    else {
-      lb = mid;
-    }
+    (check(mid) ? lb : ub) = mid;
   }
-  return ub;
+  return lb;
 }
-
-// min(k; x < seq[k])
-int upper_bound(int x) {
-  // (lb, ub]
-  int lb = -1, ub = 5 - 1;
+int search_min() {
+  int lb = -1, ub = N - 1;
   while(ub - lb > 1) {
     int mid = (lb + ub) / 2;
-    if(x < seq[mid]) {
-      ub = mid;
-    }
-    else {
-      lb = mid;
-    }
+    (check(mid) ? ub : lb) = mid;
   }
   return ub;
 }
