@@ -106,22 +106,22 @@ dict[123] = dict.size(); // dict[123] = 0 or 1
 
 ```cpp
 vector<string> splitAll(string s, string t) {
-    vector<string> v;
-    for(int p = 0; (p = s.find(t)) != string::npos; ) {
-   	 v.push_back(s.substr(0, p));
-   	 s = s.substr(p + t.size());
-    }
-    v.push_back(s);
-    return v;
+  vector<string> v;
+  for(int p = 0; (p = s.find(t)) != string::npos; ) {
+    v.push_back(s.substr(0, p));
+    s = s.substr(p + t.size());
+  }
+  v.push_back(s);
+  return v;
 }
 
 string replaceAll(string s, string f, string t) {
-    string r;
-    for(int p = 0; (p = s.find(f)) != string::npos; ) {
-   	 r += s.substr(0, p) + t;
-   	 s = s.substr(p + f.size());
-    }
-    return r + s;
+  string r;
+  for(int p = 0; (p = s.find(f)) != string::npos; ) {
+    r += s.substr(0, p) + t;
+    s = s.substr(p + f.size());
+  }
+  return r + s;
 }
 ```
 
