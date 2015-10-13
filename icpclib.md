@@ -398,7 +398,6 @@ struct Edge {
   int to, cost;
   Edge(int to_, int cost_) : to(to_), cost(cost_) { }
 };
-
 struct State {
   int pos, cost;
   State(int pos_, int cost_) : pos(pos_), cost(cost_) { }
@@ -406,11 +405,9 @@ struct State {
     return cost > s.cost;
   }
 };
-
 vector<int> shortest_path(const vector<vector<Edge>> &G, const int src) {
   const int n = G.size();
-  vector<int> d(n);
-  fill(d.begin(), d.end(), INF);
+  vector<int> d(n, INF);
   priority_queue<State> Q;
   Q.emplace(src, 0);
   d[src] = 0;
