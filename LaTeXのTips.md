@@ -227,7 +227,8 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \documentclass[uplatex,a4j,twocolumn,10pt]{jsarticle} を想定
 % (twocolumnオプションの有無によって\sectionのフォントサイズが変わる)
 
-% 余白を削る方法
+% 余白を削るための設定
+% 頻繁に変更することになると思われるので，.texファイル側に書いたほうが良いと思う
 % 図表と図表の間のマージン
 %\setlength{\floatsep}{5pt}
 % 図表と本文の間のマージン
