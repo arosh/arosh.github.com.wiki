@@ -40,11 +40,11 @@ CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g -fsanitize=addres
 ```
 $ g++ -g ... # デバッグシンボルを付けてコンパイル
 $ gdb ./main
-(gdb) r           # 実行
-(gdb) bt          # backtraceを調べる
-(gdb) f 3とか4とか # 関数フレームの移動
-(gdb) l           # 周辺のソースコードの表示
-(gdb) p x         # 変数の表示
+(gdb) r < a.in > a.out # 実行
+(gdb) bt               # backtraceを調べる
+(gdb) f 3とか4とか     # 関数フレームの移動
+(gdb) l                # 周辺のソースコードの表示
+(gdb) p x              # 変数の表示
 ```
 
 #### ありがちな原因
