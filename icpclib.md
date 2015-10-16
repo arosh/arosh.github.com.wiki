@@ -335,7 +335,7 @@ struct SegTree {
 `update`と`query`は、ブロックを覆うような場合 (Large) とブロックの内部だけの場合 (Small) の合計4通りに対応することが確かめれば合ってる気がする。
 
 ```cpp
-struct SegmentArray {
+struct SqrtDecomposition {
   vector<int> data;
   vector<int> stat;
   SegmentArray(int n) {
