@@ -49,9 +49,7 @@ http://clang.llvm.org/docs/UsersManual.html
 
 #### google-perftools
 
-CPUプロファイルとヒーププロファイルが行える。
-
-##### CPUプロファイル
+ヒーププロファイルとCPUプロファイルが行える。
 
 ##### ヒーププロファイル
 
@@ -64,3 +62,9 @@ MacではHomebrewを使って`brew install gperftools`でインストール可�
 http://googlejapan.blogspot.jp/2009/05/google-4-performance-tools.html
 
 http://stackoverflow.com/questions/8514783/what-is-the-exact-equivalent-to-ld-preload-on-osx
+
+##### CPUプロファイル
+
+ヒーププロファイルと同様に，なぜかアドレスから関数名が引けない．つらい．
+
+http://cell.fixstars.com/ps3linux/index.php/Google-perftools%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6CPU%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%92%E3%81%A8%E3%82%8B
