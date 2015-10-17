@@ -335,33 +335,45 @@ struct SegTree {
 * `N`が小さなケースだと範囲に対する操作のテストが行われないので，サンプルテストのときは`sqrtN = 2`とするべき
 
 ```cpp
+const int sqrtN = 400;
 struct SqrtDecomposition {
+  int N, K;
   vector<int> data;
-  vector<int> stat;
-  SegmentArray(int n) {
-    int k = (n + sqrtN - 1) / sqrtN;
-    data.assign(k * sqrtN, INF);
-    stat.assign(k, INF);
+  vector<int> addpart;
+  vector<int> addall;
+  SqrtDecomposition(int n) : N(n) {
+    K = (N + sqrtN - 1) / sqrtN;
+    data.assign(K * sqrtN, 0);
+    addpart.assign(K, 0);
+    addall.assign(K, 0);
   }
-  void update(int p, int v) {
-    data[p] = v;
-    int k = p / sqrtN;
-    stat[k] = INF;
-    for(int i = k * sqrtN; i < (k + 1) * sqrtN; ++i) {
-      stat[k] = min(stat[k], data[i]);
-    }
-  }
-  int query(int a, int b) {
-    int ret = INF;
-    for(int k = 0; k < sqrtN; ++k) {
+  void put(int a, int b, int value) {
+    for(int k = 0; k < K; ++k) {
       int l = k * sqrtN, r = (k + 1) * sqrtN;
       if(r <= a || b <= l) continue;
       if(a <= l && r <= b) {
-        ret = min(ret, stat[k]);
-        continue;
+        addall[k] += value;
       }
-      for(int i = max(a, l); i < min(b, r); ++i) {
-        ret = min(ret, data[i]);
+      else {
+        for(int i = max(a, l); i < min(b, r); ++i) {
+          data[i] += value;
+          addpart[k] += value;
+        }
+      }
+    }
+  }
+  int get(int a, int b) {
+    int ret = 0;
+    for(int k = 0; k < K; ++k) {
+      int l = k * sqrtN, r = (k + 1) * sqrtN;
+      if(r <= a || b <= l) continue;
+      if(a <= l && r <= b) {
+        ret += addall[k] * sqrtN + addpart[k];
+      }
+      else {
+        for(int i = max(a, l); i < min(b, r); ++i) {
+          ret += data[i] + addall[k];
+        }
       }
     }
     return ret;
