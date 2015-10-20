@@ -121,9 +121,9 @@ D dLS(L l, L s) {
 int iCL(C c, L l) {
   D d = dLP(l, c.p);
   int s = sgn(d, c.r);
-  if(s < 0) return 2;
-  if(s == 0) return 1;
-  return 0;
+  if(s < 0) return 2; // 2点で交差する
+  if(s == 0) return 1; // 1点で接する
+  return 0; // 触れない
 }
 vector<P> cCL(C c, L l) {
   P a = proj(l, c.p);
