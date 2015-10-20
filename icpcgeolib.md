@@ -153,9 +153,9 @@ int iCS(C c, L s) {
     return -2; // 線分の両端が円の内側(境界含む)にある
   if(sgn(abs(c.p - s.a), c.r) <= 0 || sgn(abs(c.p - s.b), c.r) <= 0)
     return -1; // 線分の端の一方が円の内側(境界含む)、他方が円の外側にある
-  if(sgn(dLP(s, c.p), c.r) < 0) // dSPじゃなくてdLPで十分だと思う
+  if(sgn(dSP(s, c.p), c.r) < 0)
     return +2; // 線分と円周が2点で交わる
-  if(sgn(dLP(s, c.p), c.r) == 0)
+  if(sgn(dSP(s, c.p), c.r) == 0)
     return +1; // 線分と円周が1点で交わる
   return 0;
 }
