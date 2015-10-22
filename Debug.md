@@ -55,7 +55,7 @@ http://clang.llvm.org/docs/UsersManual.html
 
 競プロではValgrindのほうが適しているかもしれない。"No nodes to print"と言われることがある。
 
-MacではHomebrewを使って`brew install gperftools`でインストール可能。`LD_PRELOAD`の代わりに`DYLD_INSERT_LIBRARIES`でdylibを指定する。なぜかアドレスから関数名が引けない．つらい．
+MacではHomebrewを使って`brew install gperftools`でインストール可能。`LD_PRELOAD`の代わりに`DYLD_INSERT_LIBRARIES`でdylibを指定する。Macではアドレスから関数名が引けない。
 
 `libtcmalloc_minimal`はヒーププロファイラの機能を取り除いたもの。`libtcmalloc_and_profiler`は`tcmalloc`と`profiler`を両方使いたい時に使う
 
@@ -65,10 +65,13 @@ http://stackoverflow.com/questions/8514783/what-is-the-exact-equivalent-to-ld-pr
 
 ##### CPUプロファイル
 
-ヒーププロファイルと同様に，なぜかアドレスから関数名が引けない．つらい．
-
 http://cell.fixstars.com/ps3linux/index.php/Google-perftools%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6CPU%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%92%E3%81%A8%E3%82%8B
 
-http://stackoverflow.com/questions/10562280/line-number-in-google-perftools-cpu-profiler-on-macosx
-
 http://iwiwi.hatenadiary.jp/entry/2015/05/13/155600
+
+ヒーププロファイルと同様に，OSXだとアドレスから関数名が引けない。
+
+* https://stackoverflow.com/questions/10562280/line-number-in-google-perftools-cpu-profiler-on-macosx
+* http://yukota.hatenablog.com/entry/2015/09/06/233555
+* http://r-kurain.hatenablog.com/entry/20141223/1419336636
+* http://ntakimura.tumblr.com/post/67817100180/ng-google-perftools-on-mac-os-x-109
