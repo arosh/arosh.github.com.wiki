@@ -98,7 +98,7 @@ Luaは存在していない変数へのアクセスがあったとき、その�
 
 ### LuaのBinding
 
-LuaのBindingは[Wikiで無数に列挙されている](http://lua-users.org/wiki/BindingCodeToLua)が、Ubuntuのリポジトリで管理されているのは以下のものくらいしか無かった。
+LuaのBindingは[Wikiで無数に列挙されている](http://lua-users.org/wiki/BindingCodeToLua)が、Ubuntuの標準リポジトリでは以下のものしか見つからなかった（簡単にしか探していないので，ちゃんと探せば見つかるかもしれない）．
 
 * luabind
 * tolua
