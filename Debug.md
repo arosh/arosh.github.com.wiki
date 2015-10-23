@@ -20,15 +20,15 @@ GCC>=4.8でのみ使える．Ubuntuなら14.04以降．
 
 https://access.redhat.com/documentation/ja-JP/Red_Hat_Enterprise_Linux/6/html/Performance_Tuning_Guide/s-memory-valgrind.html
 
-`--tool=callgrind`もおもしろそう
+##### callgrind
 
-##### callgrindの使い方
+標準では`callgrind.out.$pid`というファイルに出力されるが，最新の`$pid`を探すのが面倒なので`--callgrind-out-file`で指定している。
 
 ```
 $ g++ -O2 -g hello.cpp # -fno-omit-frame-pointerを付けたほうが良い場合もあるのかもしれない
-$ valgrind --tool=callgrind ./a.out
-$ kcachegrind callgrind.out.$pid # GUIを入れるのが環境によってはめんどい
-$ callgrind_annotate --auto=yes callgrind.out.$pid # CUIでも見られるが，kcachegrindほどは見やすくない
+$ valgrind --tool=callgrind --callgrind-out-file=callgrind.out ./a.out
+$ kcachegrind callgrind.out # GUIを入れるのが環境によってはめんどい
+$ callgrind_annotate --auto=yes callgrind.out # CUIでも見られるが，kcachegrindほどは見やすくない
 ```
 
 ##### massif
