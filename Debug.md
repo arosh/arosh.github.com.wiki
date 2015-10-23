@@ -51,6 +51,10 @@ http://clang.llvm.org/docs/UsersManual.html
 
 ヒーププロファイルとCPUプロファイルが行える。
 
+```
+sudo apt-get install libgoogle-perftools-dev
+```
+
 ##### ヒーププロファイル
 
 競プロではValgrindのほうが適しているかもしれない。"No nodes to print"と言われることがある。
