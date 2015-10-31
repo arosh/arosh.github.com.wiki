@@ -1,8 +1,19 @@
 ### インストールするもの
 
 ```
-sudo apt-get install build-essential vim-nox gedit g++ clang++ valgrind gdb
+$ sudo apt-get install build-essential vim-nox gedit g++ clang++ valgrind gdb
 ```
+
+### CapsLockの挙動を変更
+
+```
+# CapsLockキーを追加のCtrlキーとして使う
+$ dconf write /org/gnome/desktop/input-sources/xkb-options "['ctrl:nocaps']"
+# CapsLockキーの動作をデフォルトに戻す
+$ dconf reset /org/gnome/desktop/input-sources/xkb-options
+```
+
+[UbuntuTips/Desktop/HowToSetCapsLockAsCtrl - Ubuntu Japanese Wiki](https://wiki.ubuntulinux.jp/UbuntuTips/Desktop/HowToSetCapsLockAsCtrl)
 
 ### .vimrc
 
