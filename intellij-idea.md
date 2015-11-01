@@ -4,7 +4,7 @@
 
 ショートカット記号は以下のページを参照して下さい。
 
-[Mac Tips X/ショートカット記号について](http://www33.ocn.ne.jp/~xinoue/mactipsx/shortcutMark.html)
+[Mac のキーボードショートカット - Apple サポート](https://support.apple.com/ja-jp/HT201236)
 
 ### 空気読め ⌥⏎
 
@@ -23,6 +23,9 @@
 ### 引数忘れた ⌘P
 
 https://www.jetbrains.com/idea/help/viewing-method-parameter-information.html
+
+### なんでも検索 ⇧ → ⇧
+
 
 ### for文 `fori`
 
