@@ -20,6 +20,10 @@
 
 略
 
+### 引数忘れた ⌘P
+
+https://www.jetbrains.com/idea/help/viewing-method-parameter-information.html
+
 ### for文 `fori`
 
 `for (int i = 0; i < N; i++)` のようなスニペットが補完されます。
