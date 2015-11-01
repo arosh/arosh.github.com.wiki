@@ -18,17 +18,17 @@
 
 ### 代入 Cmd+Alt+V
 
-"Variable"で検索
+"variable"で検索
 
 `new ArrayList<Integer>()` まで入力してからキーを押すと `ArrayList<Integer> list = new ArrayList<Integer>();` まで補間される。
 
 ### Reformat Code Cmd+Alt+L
 
-"Reformat"で検索
+"reformat"で検索
 
 ### Optimize Imports Cmd+Alt+O
 
-"Optimize"で検索 ("Import"のmore...にもある)
+"optimize"で検索 ("import"のmore...にもある)
 
 ### 引数忘れた Cmd+P
 
@@ -36,11 +36,11 @@ https://www.jetbrains.com/idea/help/viewing-method-parameter-information.html
 
 ### Quick Documentation Ctrl+J
 
-"Document"で検索
+"document"で検索
 
 ### Quick Definition Cmd+Shift+I
 
-"Definition"で検索
+"definition"で検索
 
 http://samuraism.com/products/jetbrains/intellij-idea/quickstart/code-completion
 
@@ -54,6 +54,8 @@ http://samuraism.com/products/jetbrains/intellij-idea/quickstart/code-completion
 
 ### Cmd+J
 
+"template"で検索
+
 スニペットがたくさん出てきます。
 
 ### Ctrl+N
@@ -61,6 +63,8 @@ http://samuraism.com/products/jetbrains/intellij-idea/quickstart/code-completion
 コード生成メニューが出てきます。
 
 ### 構造マップ Cmd+F12
+
+"file structure"で検索
 
 http://samuraism.com/products/jetbrains/intellij-idea/quickstart/navigation
 
