@@ -42,7 +42,7 @@ https://www.jetbrains.com/idea/help/viewing-method-parameter-information.html
 
 "definition"で検索
 
-http://samuraism.com/products/jetbrains/intellij-idea/quickstart/code-completion
+http://samuraism.com/products/jetbrains/intellij-idea/quickstart/quick-popups
 
 ### for文 `fori`
 
