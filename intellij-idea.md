@@ -12,33 +12,33 @@
 * Show line numbers = true
 * Increase Font Size を2回やる
 
-### 空気読め ⌥⏎
+### 空気読め Alt+Enter
 
-### なんでも検索 ⇧ → ⇧
+### なんでも検索 Shift → Shift
 
-### 代入 ⌘⌥V
+### 代入 Cmd+Alt+V
 
 "Variable"で検索
 
 `new ArrayList<Integer>()` まで入力してからキーを押すと `ArrayList<Integer> list = new ArrayList<Integer>();` まで補間される。
 
-### Reformat Code ⌘⌥L
+### Reformat Code Cmd+Alt+L
 
 "Reformat"で検索
 
-### Optimize Imports ⌘⌥O
+### Optimize Imports Cmd+Alt+O
 
 "Optimize"で検索 ("Import"のmore...にもある)
 
-### 引数忘れた ⌘P
+### 引数忘れた Cmd+P
 
 https://www.jetbrains.com/idea/help/viewing-method-parameter-information.html
 
-### Quick Documentation ⌃J
+### Quick Documentation Ctrl+J
 
 "Document"で検索
 
-### Quick Definition ⌘⇧I
+### Quick Definition Cmd+Shift+I
 
 "Definition"で検索
 
@@ -52,13 +52,17 @@ http://samuraism.com/products/jetbrains/intellij-idea/quickstart/code-completion
 
 `for (type item : collection)` のようなスニペットが補完されます。
 
-### ⌘J
+### Cmd+J
 
 スニペットがたくさん出てきます。
 
-### ⌃N
+### Ctrl+N
 
 コード生成メニューが出てきます。
+
+### 構造マップ Cmd+F12
+
+http://samuraism.com/products/jetbrains/intellij-idea/quickstart/navigation
 
 ### 参考になるサイト
 
