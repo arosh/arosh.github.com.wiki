@@ -32,6 +32,10 @@ https://www.jetbrains.com/idea/help/viewing-method-parameter-information.html
 
 ### なんでも検索 ⇧ → ⇧
 
+### Quick Document ⌃J
+### Quick Definition ⌘⇧I
+
+http://samuraism.com/products/jetbrains/intellij-idea/quickstart/code-completion
 
 ### for文 `fori`
 
