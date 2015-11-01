@@ -1,10 +1,16 @@
 最近、必要に迫られてJavaを書く機会があったので、その時に覚えたことの覚え書きです。殆どの機能はEclipseでも使えた気がします（最近Eclipse使っていないので記憶が曖昧）。
 
-環境はMac版を想定しています。設定は Case sensitive completion = false、Show line numbers = true としています。
+環境はMac版を想定しています。
 
 ショートカット記号は以下のページを参照して下さい。
 
 [Mac のキーボードショートカット - Apple サポート](https://support.apple.com/ja-jp/HT201236)
+
+### 最初にやる設定
+
+* Case sensitive completion
+* Show line numbers = true
+* Increase Font Size を2回やる
 
 ### 空気読め ⌥⏎
 
