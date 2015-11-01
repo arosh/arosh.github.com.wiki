@@ -14,26 +14,33 @@
 
 ### 空気読め ⌥⏎
 
+### なんでも検索 ⇧ → ⇧
+
 ### 代入 ⌘⌥V
 
-`new ArrayList<Integer>()` まで入力してからキーを押すと `ArrayList<Integer> list = new ArrayList<Integer>();` まで補間されます。
+"Variable"で検索
+
+`new ArrayList<Integer>()` まで入力してからキーを押すと `ArrayList<Integer> list = new ArrayList<Integer>();` まで補間される。
 
 ### Reformat Code ⌘⌥L
 
-略
+"Reformat"で検索
 
 ### Optimize Imports ⌘⌥O
 
-略
+"Optimize"で検索 ("Import"のmore...にもある)
 
 ### 引数忘れた ⌘P
 
 https://www.jetbrains.com/idea/help/viewing-method-parameter-information.html
 
-### なんでも検索 ⇧ → ⇧
+### Quick Documentation ⌃J
 
-### Quick Document ⌃J
+"Document"で検索
+
 ### Quick Definition ⌘⇧I
+
+"Definition"で検索
 
 http://samuraism.com/products/jetbrains/intellij-idea/quickstart/code-completion
 
