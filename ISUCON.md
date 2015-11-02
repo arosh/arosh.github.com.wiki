@@ -4,7 +4,7 @@ http://qa.atmarkit.co.jp/q/2923
 
 https://yakst.com/en/posts/200
 
-5.6
+5.6以降が高速で良い
 
 ### innodb_flush_log_at_trx_commit
 
