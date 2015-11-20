@@ -32,7 +32,7 @@ set backspace=indent,eol,start
 ### Makefile
 
 ```make
-CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g -fsanitize=address,undefined
+CXXFLAGS=-D_GLIBCXX_DEBUG -std=c++11 -Wall -Wextra -Wshadow -g -fsanitize=address
 # 速度が遅いときは-D_GLIBCXX_DEBUGを外して-O2を付ける
 # -O1以上のときは，ツールによっては-fno-omit-frame-pointerが必要
 ```
