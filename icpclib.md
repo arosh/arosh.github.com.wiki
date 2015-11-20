@@ -74,8 +74,9 @@ T lexical_cast(const U& from) {
     return to;
 }
 
-// iostreamが遅いときは std::ios::sync_with_stdio(false); を設定し std::endl の代わりに '\n' を使う
-// std::cin.tie(NULL); はあまり効果がないようが気がする
+// iostreamが遅いときは std::ios::sync_with_stdio(false); を設定し
+// std::endl の代わりに '\n' を使う (#define endl '\n')
+// std::cin.tie(nullptr); はあまり効果がないようが気がする
 
 printf("%0*d", 4, 123); // => 0123
 cout << setw(4) << setfill('0') << 123 << endl; // => 0123
@@ -878,7 +879,8 @@ FACE tbl[6][4] = {
   { FRONT, RIGHT, BACK, LEFT },
   { FRONT, LEFT, BACK, RIGHT }
 };
-enum MOVE { TOP_TO_BACK, TOP_TO_RIGHT, TOP_TO_FRONT, TOP_TO_LEFT, FRONT_TO_RIGHT, FRONT_TO_LEFT };
+enum MOVE { TOP_TO_BACK, TOP_TO_RIGHT, TOP_TO_FRONT,
+            TOP_TO_LEFT, FRONT_TO_RIGHT, FRONT_TO_LEFT };
 void rotate(Dice &d, FACE t[4]) {
   int tmp = d[t[3]];
   d[t[3]] = d[t[2]]; d[t[2]] = d[t[1]]; d[t[1]] = d[t[0]]; d[t[0]] = tmp;
