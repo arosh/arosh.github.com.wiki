@@ -244,6 +244,18 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % amsmathのalignの中で改ページできるようにする
 %\allowdisplaybreaks
 
+% ページ内の図表の割合の設定
+% http://www.ice.is.kit.ac.jp/~umehara/misc/comp/latex.html
+%\renewcommand{\topfraction}{1.0}
+%\renewcommand{\bottomfraction}{1.0}
+%\renewcommand{\dbltopfraction}{1.0}
+%\renewcommand{\textfraction}{0.01}
+%\renewcommand{\floatpagefraction}{1.0}
+%\renewcommand{\dblfloatpagefraction}{1.0}
+%\setcounter{topnumber}{5}
+%\setcounter{bottomnumber}{5}
+%\setcounter{totalnumber}{10}
+
 % 余白を狭くする
 \usepackage[left=20truemm,right=20truemm,top=20truemm,bottom=20truemm]{geometry}
 
@@ -251,10 +263,10 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \renewcommand{\baselinestretch}{0.85}
 
 % Times系フォントを使う
-\usepackage{newtxtext,newtxmath}
+%\usepackage{newtxtext,newtxmath}
 
 % \sectionの欧文をサンセリフ体からセリフ体にする
-%\renewcommand{\headfont}{\bfseries}
+\renewcommand{\headfont}{\bfseries}
 
 % \sectionの後ろに.を付ける
 % http://tex.stackexchange.com/questions/24439/how-to-add-a-dot-after-the-section-number
@@ -267,8 +279,9 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % \createproperty{日付 \\ 名前}
 % ]
 
+% ゴシック体+サンセリフ体にしたいときは\textsfにする
 % ゴシック体+セリフ体にしたいときは\textbfにする
-\newcommand{\createtitle}[1]{{\centering\textsf{\Large #1}\par}}
+\newcommand{\createtitle}[1]{{\centering\textbf{\Large #1}\par}}
 %\newcommand{\createtitle}[1]{\begin{center}\textsf{\Large #1}\end{center}} % \begin{center} \end{center}は余白が目立ちすぎる
 
 %\newcommand{\createproperty}[1]{\raggedleft#1\par} % \raggedleftは余白が無さ過ぎる
@@ -294,6 +307,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\vect}[1]{\mbox{\boldmath$#1$}}
 \newcommand{\trans}{\ensuremath{\mathrm{T}}}
 \newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
+\newcommand{\eq}[1]{\begin{equation}\begin{aligned}#1\end{aligned}\end{equation}}
 
 \usepackage{subcaption}
 % 「図 1:F値としきい値の関係」のように，区切りがコロンになるのを修正
@@ -310,6 +324,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
   \end{figure}
 }
 % 使い方 \simplesubfigure{ファイル名}{キャプション}
+% http://www.latex-cmd.com/fig_tab/alignment.html
 \newcommand{\simplesubfigure}[2]{
   \begin{minipage}{0.49\textwidth}
   \centering
