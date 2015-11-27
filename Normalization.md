@@ -8,3 +8,5 @@
 * http://www.nii.ac.jp/CAT-ILL/MAN2/WebUIP/TOSHO1/2_6_2.html
 * http://anti.rosx.net/etc/tools/enc_normalize.php
 * http://www.scripts-lab.co.jp/mindsearch/mindsearchHypermanual/modectrl.html
+* http://d.hatena.ne.jp/y-kawaz/20101112/1289554290
+* https://github.com/neologd/mecab-ipadic-neologd/wiki/Regexp.ja
