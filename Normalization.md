@@ -11,3 +11,4 @@
 * http://d.hatena.ne.jp/y-kawaz/20101112/1289554290
 * https://github.com/neologd/mecab-ipadic-neologd/wiki/Regexp.ja
 * http://tech.albert2005.co.jp/?s=%E6%96%87%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89
+* http://nomenclator.la.coocan.jp/unicode/normalization.htm
