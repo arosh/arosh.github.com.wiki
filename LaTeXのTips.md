@@ -101,7 +101,7 @@ hoge & fuga & 33.4
 
 #### ページ番号の省略
 
-`\pagestyle{\empty}`
+`\pagestyle{empty}`
 
 #### 数式中のハイフンをマイナスより短くする
 
