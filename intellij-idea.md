@@ -20,6 +20,10 @@
 
 ショートカットを忘れたときには，思いつくキーワードで検索してみるとショートカットが表示される．
 
+### カッコとかセミコロンを完成させて次の行へ Shift+Cmd+Enter
+
+"Complete Current Statement"で検索
+
 ### 代入 Cmd+Alt+V
 
 "variable"で検索
