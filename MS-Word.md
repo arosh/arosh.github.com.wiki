@@ -28,7 +28,7 @@
 
 [Word の行形式の数式と数式オートコレクト](https://support.office.com/ja-jp/article/Word-%E3%81%AE%E8%A1%8C%E5%BD%A2%E5%BC%8F%E3%81%AE%E6%95%B0%E5%BC%8F%E3%81%A8%E6%95%B0%E5%BC%8F%E3%82%AA%E3%83%BC%E3%83%88%E3%82%B3%E3%83%AC%E3%82%AF%E3%83%88-2e00618d-b1fd-49d8-8cb4-8d17f25754f8?ui=ja-JP&rs=ja-JP&ad=JP)
 
-#### 改行をしないスペース
+### 改行をしないスペース
 
 Ctrl+Shift+Spaceで入力できる．引用記号 `[??]` を入力するときには改行をしないスペースを使うことを心がけた方が良い．
 
