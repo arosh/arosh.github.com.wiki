@@ -55,3 +55,5 @@ http://www.tipsfound.com/Word2013/02005.vbhtml
 ファイル → エクスポート → PDF/XPS ドキュメントの作成 を使えば良いのだが，オプションの「ISO 19005-1に準拠 (PDF/A)」にチェックを入れると，貼り付けた画像の品質が落ちる（おそらく，アンチエイリアスのような機能が規格で禁止されているため）．
 
 そのため「ISO 19005-1に準拠 (PDF/A)」にはチェックを入れたくないのだが，チェックを入れない状態ではArialやTimes New RomanのItalicなど，一部のフォントの埋め込みが出来ていないように見える．わけがわからない．
+
+[PDF書き出しの注意](http://www.kanazawa-p.co.jp/howtodata/pdf_kakidasi.html)
