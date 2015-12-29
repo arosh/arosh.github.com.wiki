@@ -107,6 +107,8 @@ hoge & fuga & 33.4
 
 ``$tf\mathchar`-idf$``
 
+[Tips/TeX/小技いろいろ - Takatalab](http://www.info.kochi-tech.ac.jp/y-takata/index.php?Tips%2FTeX%2F%BE%AE%B5%BB%A4%A4%A4%ED%A4%A4%A4%ED)
+
 #### 図をその場に出したい
 
 `[!h]`を使ってもダメで，どうしてもその場に出したい場合は`\usepackage{here}`して`[H]`すると，その場に出る。ただし，順番が入れ替わったりするリスクがあるので，使うなら全部に使うと決めておいたほうが良いかもしれないが，そうすると組版のセンスが悪い感じの仕上がりになる。
@@ -142,6 +144,14 @@ hoge & fuga & 33.4
 ちなみにMSWordでは「改行なしスペース」と呼ばれている特殊文字で，Ctrl+Shift+スペースで入力できる。
 
 [文献引用 - TeX Wiki](http://oku.edu.mie-u.ac.jp/~okumura/texwiki/?%E6%96%87%E7%8C%AE%E5%BC%95%E7%94%A8)
+
+#### ハイフンに関する諸々
+
+`$n$-gram`のようにハイフンを途中に含む単語が行末に来そうなときに，ハイフンで行が切れるとダサいと感じる人も少なくない。そういうときは`\mbox{$n$-gram}`とすると改行が抑制される。よく使う単語なら`\newcommand`しても良いだろう。
+
+ハイフンっぽい文字の使い分けについては以下のページが詳しい。
+
+[LaTeXに関する色々](http://www.eng.kagawa-u.ac.jp/~haruna/memo/TeX/TeXtips.html)
 
 #### 図を2段組
 
