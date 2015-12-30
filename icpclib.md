@@ -195,24 +195,26 @@ int search_min() {
 
 ```cpp
 struct UnionFind {
-    vector<int> data;
-    UnionFind(int v) : data(v, -1) { }
-    int root(int x) {
-        return data[x] < 0 ? x : data[x] = root(data[x]);
+  vector<int> data;
+  UnionFind(int v) : data(v, -1) {}
+  int root(int x) {
+    return data[x] < 0 ? x : data[x] = root(data[x]);
+  }
+  bool same(int x, int y) {
+    return root(x) == root(y);
+  }
+  int size(int x) {
+    return -data[root(x)];
+  }
+  void merge(int x, int y) {
+    x = root(x), y = root(y);
+    if (x != y) {
+      if (size(y) > size(x))
+        swap(x, y);
+      data[x] += data[y];
+      data[y] = x;
     }
-    bool same(int x, int y) {
-        return root(x) == root(y);
-    }
-    int size(int x) {
-        return -data[root(x)];
-    }
-    void merge(int x, int y) {
-        x = root(x), y = root(y);
-        if(x != y) {
-            if(size(y) > size(x)) swap(x, y);
-            data[x] += data[y]; data[y] = x;
-        }
-    }
+  }
 };
 ```
 
