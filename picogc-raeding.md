@@ -26,3 +26,8 @@ https://github.com/kazuho/picogc/blob/master/picogc/util.h
 
 ログ等の出力を行うクラスのインターフェース。`picogc.h`の中では具体的な実装は無い。
 
+### `local`
+
+https://github.com/kazuho/picogc/blob/master/picogc.h#L275
+
+GCの管理下に入るオブジェクトは登録作業が必要だが，明示的に`register(&obj)`みたいなのを呼ぶ設計はミスが起こりやすいので，補助するクラスが用意されている。中では`_acquire_local_slot()`を呼んでいるだけ。
