@@ -31,3 +31,9 @@ https://github.com/kazuho/picogc/blob/master/picogc/util.h
 https://github.com/kazuho/picogc/blob/master/picogc.h#L275
 
 GCの管理下に入るオブジェクトは登録作業が必要だが，明示的に`register(&obj)`みたいなのを呼ぶ設計はミスが起こりやすいので，補助するクラスが用意されている。中では`_acquire_local_slot()`を呼んでいるだけ。
+
+### `scope.close`
+
+引数が`picogc::local`からポインタに変わった。
+
+https://github.com/kazuho/picogc/commit/e76bdde1ece41d8a675817eb29286c1ba25ca447
