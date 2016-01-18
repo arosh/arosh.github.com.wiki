@@ -34,6 +34,6 @@ GCの管理下に入るオブジェクトは登録作業が必要だが，明示
 
 ### `scope.close`
 
-引数が`picogc::local`からポインタに変わった。
+初期のバージョンでは引数は`picogc::local`だったが，途中からポインタに変わった。
 
 https://github.com/kazuho/picogc/commit/e76bdde1ece41d8a675817eb29286c1ba25ca447
