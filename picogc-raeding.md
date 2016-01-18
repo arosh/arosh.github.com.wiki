@@ -40,7 +40,7 @@ https://github.com/kazuho/picogc/commit/e76bdde1ece41d8a675817eb29286c1ba25ca447
 
 ### `_stack`
 
-スタックの実装。
+スタックの実装。テンプレート化してあるけど，`value_type`は`gc_object *`だけ。
 
 https://github.com/kazuho/picogc/blob/master/picogc.h#L59
 
