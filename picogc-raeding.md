@@ -20,7 +20,7 @@ https://github.com/kazuho/picogc/blob/master/picogc.h#L175
 
 https://github.com/kazuho/picogc/blob/master/picogc.h#L288
 
-コンストラクタとデストラクタで`gc->scope_`を更新する。コンストラクタが呼び出されてからデストラクタで呼び出されるまでに作られたオブジェクトのマーキングを処理。
+コンストラクタとデストラクタで`gc->scope_`を更新する。コンストラクタが呼び出されてからデストラクタで呼び出されるまでの間に作られたオブジェクトのマーキングを処理。
 
 ### `gc_emitter`
 
