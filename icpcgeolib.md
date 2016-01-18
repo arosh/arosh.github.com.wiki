@@ -394,6 +394,6 @@ http://ir5.hatenablog.com/entry/20131221/1387557630
 
 http://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=1643567
 
-実装するときには気づいていなかったが，標準ライブラリには `std::unordered_multimap` が存在する．
+実装したときには気づいていなかったが，標準ライブラリには `std::unordered_multimap` が存在する．
 
 http://program.station.ez-net.jp/special/handbook/cpp/stl/multimap.asp
