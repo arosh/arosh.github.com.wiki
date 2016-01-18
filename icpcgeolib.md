@@ -383,3 +383,17 @@ window.onload = function() {
 * 重心 … 3辺の中点と、それぞれの向かい合う頂点を結んでできる線(中線)の交点で、その点は中線を2:1の比で内分する。単に`(a+b+c)/2`で良い。
 * 垂心 … 各頂点から、それぞれに向かい合う辺に下ろした垂線の交点。
 * 傍心 … 競プロで使えそうな性質が全く思い浮かばない…
+
+## 最近点対
+
+線形時間で動作する乱択アルゴリズムがある．逐次構成法を実装してみたが，そんなに大変ではなかった．
+
+http://ir5.hatenablog.com/entry/20131221/1387557630
+
+実装上の注意は2つある．ハッシュマップを使えば確かに線形時間になるのだが，`std::hash`は`std::pair<T, U>`に対応した特殊化がされていないので，自分で実装する必要がある．ここで，`std::hash<T>`と`std::hash<U>`のXORをとるような雑な実装をしてしまうとTLEになった．まともなハッシュ関数を実装する自信が無いならば，`std::unordered_map`を使うよりも`std::map`を使ったほうが良いかもしれない．また，`std::map<T, std::vector<U>>` はメモリの消費が大きいので，`std::multimap<T, U>` を使ったほうが良い．
+
+http://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=1643567
+
+また，以下を実装するときには気づいていなかったが，標準ライブラリには `std::unordered_multimap` が存在する．
+
+http://program.station.ez-net.jp/special/handbook/cpp/stl/multimap.asp
