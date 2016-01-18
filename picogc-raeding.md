@@ -14,7 +14,7 @@ https://github.com/kazuho/picogc/blob/master/picogc.h#L175
 
 よく理解していないが，テンプレートの実体化あたりの話と関係があるような気がする．
 
-[14.6.2 明示的実体化(Explicit instantiation) - C++11の文法と機能(C++11: Syntax and Feature)](http://ezoeryou.github.io/cpp-book/C++11-Syntax-and-Feature.xhtml#temp.explicit)
+[14.6.2 明示的実体化 (Explicit instantiation) - C++11の文法と機能 (C++11: Syntax and Feature)](http://ezoeryou.github.io/cpp-book/C++11-Syntax-and-Feature.xhtml#temp.explicit)
 
 ### `scope`
 
