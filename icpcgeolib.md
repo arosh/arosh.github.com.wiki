@@ -390,7 +390,7 @@ window.onload = function() {
 
 http://ir5.hatenablog.com/entry/20131221/1387557630
 
-実装上の注意は2つある．1つめの注意点として，ハッシュマップを使えば確かに線形時間になるのだが，`std::hash`は`std::pair<T, U>`に対応した特殊化がされていないので，(C++14の時点では) 自分で実装する必要がある．ここで，`std::hash<T>`と`std::hash<U>`のXORをとるような雑な実装をしてしまうとTLEになった．まともなハッシュ関数を実装する自信が無いならば，`std::unordered_map`を使うよりも`std::map`を使ったほうが良いかもしれない．2つめの注意点として，`std::map<T, std::vector<U>>` はメモリの消費が大きいので，`std::multimap<T, U>` を使ったほうが良い．
+実装上の注意は2つある．1つめの注意点として，ハッシュマップを使えば確かに線形時間になるのだが，`std::hash`は`std::pair<T, U>`に対応した特殊化がされていないので，(C++14の時点では) 自分で実装する必要がある．ここで，`std::hash<T>`と`std::hash<U>`のXORをとるような雑な実装をしてしまうとTLEする．まともなハッシュ関数を実装する自信が無いならば，`std::unordered_map`を使うよりも`std::map`を使ったほうが良いかもしれない．2つめの注意点として，`std::map<T, std::vector<U>>` はメモリの消費が大きいので，`std::multimap<T, U>` を使ったほうが良い．
 
 http://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=1643567
 
