@@ -12,7 +12,7 @@ picogcではGCのルートオブジェクトを複数持つことができるよ
 
 https://github.com/kazuho/picogc/blob/master/picogc.h#L175
 
-テンプレート化しているのはODRを回避するためだと思う．ただし，`template <bool T> config _globals<T>::default_config;` のような記述が必要となる理由がよく分からない．記述をコメントアウトすると，確かにコンパイルできなくなる．よく理解していないが，テンプレートの実体化あたりの話と関係があるような気がする．また，「テンプレート static」のようなキーワードで検索すると関係がありそうなページがいくつか見つかる．
+テンプレート化しているのはODRを回避するためだと思う．ただし，`template <bool T> config _globals<T>::default_config;` のような記述が必要となる理由がよく分からない．記述をコメントアウトすると，確かにコンパイルできなくなる．よく理解していないが，テンプレートの実体化あたりの話と関係があるような気がする．「テンプレート static」のようなキーワードで検索すると関係がありそうなページがいくつか見つかる．
 
 [14.6.2 明示的実体化 (Explicit instantiation) - C++11の文法と機能 (C++11: Syntax and Feature)](http://ezoeryou.github.io/cpp-book/C++11-Syntax-and-Feature.xhtml#temp.explicit)
 
@@ -24,7 +24,7 @@ https://github.com/kazuho/picogc/blob/master/picogc.h#L288
 
 コンストラクタとデストラクタで`gc->scope_`を更新する。コンストラクタが呼び出されてからデストラクタで呼び出されるまでの間に作られたオブジェクトのマーキングを処理。
 
-`scope::close`の引数は初期のバージョン (ブログに載っているサンプル) では `picogc::local<T>` だったが，途中から `T *` に変わった。
+`scope::close`の引数は初期のバージョン (ブログに載っているサンプル) では `picogc::local<T>` だったが，途中から `T *` に変わった。`picogc::local<T>` だと何か問題があるのだろうか？
 
 https://github.com/kazuho/picogc/commit/e76bdde1ece41d8a675817eb29286c1ba25ca447
 
