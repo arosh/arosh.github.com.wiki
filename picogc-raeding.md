@@ -16,6 +16,8 @@ https://github.com/kazuho/picogc/blob/master/picogc.h#L175
 
 [14.6.2 明示的実体化 (Explicit instantiation) - C++11の文法と機能 (C++11: Syntax and Feature)](http://ezoeryou.github.io/cpp-book/C++11-Syntax-and-Feature.xhtml#temp.explicit)
 
+`config _globals<T>::default_config` は使われていない．`gc`のコンストラクタの引数は `conf = globals::default_config` が正しいような気がする．
+
 ### `scope`
 
 https://github.com/kazuho/picogc/blob/master/picogc.h#L288
