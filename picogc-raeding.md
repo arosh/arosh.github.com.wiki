@@ -12,7 +12,7 @@ picogcではGCのルートオブジェクトを複数持つことができるよ
 
 https://github.com/kazuho/picogc/blob/master/picogc.h#L175
 
-テンプレート化しているのはODRを回避するためだと思う．ただし，`template <bool T> config _globals<T>::default_config;` のような記述が必要となる理由が分からない．記述をコメントアウトすると，確かにコンパイルできなくなる．よく理解していないが，テンプレートの実体化あたりの話と関係があるような気がする．また，「テンプレート static」のようなキーワードで検索すると関係がありそうなページがいくつか見つかる．
+テンプレート化しているのはODRを回避するためだと思う．ただし，`template <bool T> config _globals<T>::default_config;` のような記述が必要となる理由がよく分からない．記述をコメントアウトすると，確かにコンパイルできなくなる．よく理解していないが，テンプレートの実体化あたりの話と関係があるような気がする．また，「テンプレート static」のようなキーワードで検索すると関係がありそうなページがいくつか見つかる．
 
 [14.6.2 明示的実体化 (Explicit instantiation) - C++11の文法と機能 (C++11: Syntax and Feature)](http://ezoeryou.github.io/cpp-book/C++11-Syntax-and-Feature.xhtml#temp.explicit)
 
