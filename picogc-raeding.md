@@ -24,7 +24,7 @@ https://github.com/kazuho/picogc/blob/master/picogc.h#L288
 
 コンストラクタとデストラクタで`gc->scope_`を更新する。コンストラクタが呼び出されてからデストラクタで呼び出されるまでの間に作られたオブジェクトのマーキングを処理。
 
-`scope::close`の引数は初期のバージョン (ブログに載っているサンプル) では `picogc::local<T>` だったが，途中から `T *` に変わった。`picogc::local<T>` だと何か問題があるのだろうか？
+`scope::close`の引数は初期のバージョン (ブログに載っているサンプル) では `picogc::local<T>` だったが，途中のコミットから `T *` に変わった。`picogc::local<T>` だと何か問題があるのだろうか？
 
 https://github.com/kazuho/picogc/commit/e76bdde1ece41d8a675817eb29286c1ba25ca447
 
