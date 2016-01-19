@@ -22,6 +22,10 @@ https://github.com/kazuho/picogc/blob/master/picogc.h#L288
 
 コンストラクタとデストラクタで`gc->scope_`を更新する。コンストラクタが呼び出されてからデストラクタで呼び出されるまでの間に作られたオブジェクトのマーキングを処理。
 
+`scope::close`の引数は初期のバージョン (ブログに載っているサンプル) では `picogc::local<T>` だったが，途中から `T *` に変わった。
+
+https://github.com/kazuho/picogc/commit/e76bdde1ece41d8a675817eb29286c1ba25ca447
+
 ### `gc_emitter`
 
 https://github.com/kazuho/picogc/blob/master/picogc/util.h
@@ -33,12 +37,6 @@ https://github.com/kazuho/picogc/blob/master/picogc/util.h
 https://github.com/kazuho/picogc/blob/master/picogc.h#L275
 
 GCの管理下に入るオブジェクトは登録作業が必要だが，明示的に`register(&obj)`みたいなのを呼ぶ設計はミスが起こりやすいので，補助するクラスが用意されている。中では`_acquire_local_slot()`を呼んでいるだけ。
-
-### `scope.close`
-
-初期のバージョン (ブログに載っているサンプル) では引数は`picogc::local<T>`だったが，途中から`T *`に変わった。
-
-https://github.com/kazuho/picogc/commit/e76bdde1ece41d8a675817eb29286c1ba25ca447
 
 ### `_stack`
 
