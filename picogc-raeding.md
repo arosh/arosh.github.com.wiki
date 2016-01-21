@@ -49,3 +49,9 @@ https://github.com/kazuho/picogc/blob/master/picogc.h#L59
 メモリの確保・解放が頻繁に行われるのを防ぐために`VALUES_PER_NODE`の大きさ (デフォルトでは2048個) の`value_type`の配列を単位としてメモリを確保している。また，スタックの要素数が，確保した領域がいっぱいになるか，ならないかの境界あたりで増減すると，やはりメモリの確保・解放が頻繁に行われてしまうので，`reserved_node_`にキャッシュを作っている。これにより，1回のpush/popあたりのメモリの確保・解放の回数のオーダーがO(1/B)になる。このアルゴリズムには一般的な名前が付いていてもおかしくない気がする。
 
 `restore`は引数の`value_type *slot`が`top`に来るまでの領域を解放する。
+
+### placement new
+
+複数の箇所で`::operator new`や`::operator delete`という記述が見つかるが，これはplacement newと呼ばれる。newやdeleteも演算子のひとつであって，オーバーロードすることができるのである。
+
+http://ppp-lab.sakura.ne.jp/cpp/language/036.html
