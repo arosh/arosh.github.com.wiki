@@ -38,7 +38,7 @@ https://github.com/kazuho/picogc/blob/master/picogc/util.h
 
 https://github.com/kazuho/picogc/blob/master/picogc.h#L275
 
-GCの管理下に入るオブジェクトは登録作業が必要だが，明示的に`register(&obj)`みたいなのを呼ぶ設計はミスが起こりやすいので，補助するクラスが用意されている。中では`_acquire_local_slot()`を呼んでいるだけ。
+所有権をどうにかするっぽい？
 
 ### `_stack`
 
@@ -55,3 +55,11 @@ https://github.com/kazuho/picogc/blob/master/picogc.h#L59
 複数の箇所で`::operator new`や`::operator delete`という記述が見つかるが，これはplacement newと呼ばれる。newやdeleteも演算子のひとつであって，オーバーロードすることができるのである。
 
 http://ppp-lab.sakura.ne.jp/cpp/language/036.html
+
+### `gc_object`
+
+GCの管理下に入れるオブジェクトを登録する方法として，最初に思いつくのはコンストラクタ内で登録関数を呼び出すことだが，この設計は間違いを犯しやすい。そのため，picogcではplacement newによってnewの呼び出しをフックし，その中で登録関数を呼び出す。
+
+登録関数は`gc::allocate`である。この関数では領域を確保した後，よく分からない処理をしている。
+
+https://github.com/kazuho/picogc/blob/master/picogc.h#L334
