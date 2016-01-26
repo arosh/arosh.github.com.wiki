@@ -302,27 +302,39 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \newcommand{\reffig}[1]{図~\ref{#1}}
 \newcommand{\reftab}[1]{表~\ref{#1}}
 
-% そのセルだけ中央揃え
+% テーブルの中で特定のセルだけ中央揃え
 \newcommand{\cellcenter}[1]{\multicolumn{1}{c}{#1}}
 
-% 用語・記号
 \usepackage{amsmath}
-\newcommand{\ngram}{$n$-gram}
+% 宗教戦争回避のためのマクロ群
+% 英語？日本語？ベクター？ベクトル？「・」で区切る？区切らない？
+\newcommand{\svm}{サポートベクターマシン}
+% n-gramのnを数式フォントにするかどうかで揉めたら変える．
+% \mboxは途中で改行を入れないためのコマンド
+\newcommand{\ngram}{\mbox{$n$-gram}}
+% argmax, argminのargとmax/minの間に空白を入れるかどうかで揉めたら変える
 \DeclareMathOperator*{\argmax}{argmax}
 \DeclareMathOperator*{\argmin}{argmin}
-% Times系フォントを使うときの注意
-% bmパッケージの\bm{x}だとなぜかフォントがComputer Modernになるので\boldmathで太字にする．
+% ベクトルなどの太字に何を使うべきかで揉めたら変える
+% bmパッケージの\bm{x}だと，Times系フォントを使うように設定していても，
+% なぜかフォントがComputer Modernになるので，\boldmathで太字にする．
 % \boldmathを使ってもmathptmxパッケージだとなぜか太字にならないのでnewtxパッケージを使う．
-% \usepackage{newtxtext,newtxmath}
+% 例：\usepackage{newtxtext,newtxmath}
+% 参考：http://d.hatena.ne.jp/yascentur/20111215/1323879218
 \newcommand{\vect}[1]{\mbox{\boldmath$#1$}}
 \newcommand{\trans}{\ensuremath{\mathrm{T}}}
+% 偏微分記号で揉めたら変える
 \newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
+% \eq{y=f(x)}みたいなので簡単に数式が書けるようにする
 \newcommand{\eq}[1]{\begin{equation}\begin{aligned}#1\end{aligned}\end{equation}}
 
+% \subcaptionコマンドを使えるようにする
 \usepackage{subcaption}
-% 「図 1:F値としきい値の関係」のように，区切りがコロンになるのを修正
+% subcaptionを導入すると「図 1:F値としきい値の関係」のように
+% 区切りがコロンになるので，それを補正
 \captionsetup{labelsep=quad}
 
+% 図の挿入を簡単にする
 % 使い方 \simplefigure[位置指定]{ファイル名}{キャプション}{ラベル}
 % 位置指定のデフォルトは [tbp] (http://tex.stackexchange.com/questions/172782)
 \newcommand{\simplefigure}[4][tbp]{
