@@ -356,6 +356,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
   \end{figure}
 }
 % 使い方 \simplesubfigure{ファイル名}{キャプション}
+% 0.49\textwidthのところを0.5\textwidthにすると収まらない
 % http://www.latex-cmd.com/fig_tab/alignment.html
 \newcommand{\simplesubfigure}[2]{
   \begin{minipage}{0.49\textwidth}
