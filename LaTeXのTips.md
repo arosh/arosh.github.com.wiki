@@ -301,19 +301,19 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % ゴシック体+セリフ体にしたいときは\textbfにする
 % \begin{center}~\end{center}は余白が大きすぎたので\centeringにした
 \newcommand{\createtitle}[1]{{\centering\textbf{\Large #1}\par}}
-% \raggedleft#1\parは余白が狭すぎたので\begin{flushright}~\end{flushright}にした
+% \raggedleft#1\parは余白が小さすぎたので\begin{flushright}~\end{flushright}にした
 \newcommand{\createproperty}[1]{\begin{flushright}#1\end{flushright}}
-
-% 式，図，表の参照を少しだけ楽に
-\newcommand{\refeq}[1]{(\ref{#1})~式}
-\newcommand{\reffig}[1]{図~\ref{#1}}
-\newcommand{\reftab}[1]{表~\ref{#1}}
 
 % テーブルの中で特定のセルだけ中央揃え
 \newcommand{\cellcenter}[1]{\multicolumn{1}{c}{#1}}
 
 \usepackage{amsmath}
 % 宗教戦争回避のためのマクロ群
+% 「(1)式」ではなく「第(1)式」みたいなことを言われたら変える．
+% ~(チルダ)を入れると，その箇所での改行を抑制する (「図(改行)1」みたいになると先生に怒られるので)
+\newcommand{\refeq}[1]{(\ref{#1})~式}
+\newcommand{\reffig}[1]{図~\ref{#1}}
+\newcommand{\reftab}[1]{表~\ref{#1}}
 % 英語？日本語？ベクター？ベクトル？「・」で区切る？区切らない？
 \newcommand{\svm}{サポートベクターマシン}
 % n-gramのnを数式フォントにするかどうかで揉めたら変える．
