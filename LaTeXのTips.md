@@ -283,6 +283,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 %\usepackage{newtxtext,newtxmath}
 
 % \sectionの欧文をサンセリフ体からセリフ体にする．研究室の方針に従ってください．
+% サンセリフ体というのはゴシック体みたいなやつのこと．jsarticleのデフォルトでは\sectionはサンセリフ体．
 \renewcommand{\headfont}{\bfseries}
 
 % \sectionの後ろに"."を付ける．研究室の方針に従ってください．
