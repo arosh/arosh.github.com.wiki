@@ -237,10 +237,16 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 ```latex
 % \documentclass[uplatex,a4j,twocolumn,10pt]{jsarticle} を想定
-% (twocolumnオプションの有無によって\sectionのフォントサイズが変わる)
+% uplatexではなくplatexを使う場合はuplatexの指定を外す
+% twocolumnオプションは2段組になるだけでなく，\sectionのフォントサイズのデフォルト値にも影響するので，適切に設定した方が良い
 
-% 余白を削るための設定
-% 頻繁に変更することになると思われるので，.texファイル側に書いたほうが良いと思う
+% ページの周りの余白を狭くする
+% 特に何かの規定に従ったわけでは無いが，オーソドックスな大きさだと思う
+\usepackage[left=20truemm,right=20truemm,top=20truemm,bottom=20truemm]{geometry}
+
+% 図表や式の周りの余白を狭くする
+% お世話になることは多いと思うが，.styの中で書き換えると.texと頻繁に行き来しなければならないので，
+% .texファイル側に書いたほうが良いと思う
 % 図表と図表の間のマージン
 %\setlength{\floatsep}{5pt}
 % 図表と本文の間のマージン
@@ -257,6 +263,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 %\allowdisplaybreaks
 
 % ページ内の図表の割合の設定
+% まだお世話になったことが無いので試したことがない
 % http://www.ice.is.kit.ac.jp/~umehara/misc/comp/latex.html
 %\renewcommand{\topfraction}{1.0}
 %\renewcommand{\bottomfraction}{1.0}
@@ -268,23 +275,22 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 %\setcounter{bottomnumber}{5}
 %\setcounter{totalnumber}{10}
 
-% 余白を狭くする
-\usepackage[left=20truemm,right=20truemm,top=20truemm,bottom=20truemm]{geometry}
-
 % 行間を狭くする
+% スペース節約の効果は大きいのだが，これ以上狭くすると，さすがにクレームが来ると思う
 \renewcommand{\baselinestretch}{0.85}
 
-% Times系フォントを使う
+% Times系フォントを使う．研究室の方針に従ってください．
 %\usepackage{newtxtext,newtxmath}
 
-% \sectionの欧文をサンセリフ体からセリフ体にする
+% \sectionの欧文をサンセリフ体からセリフ体にする．研究室の方針に従ってください．
 \renewcommand{\headfont}{\bfseries}
 
-% \sectionの後ろに.を付ける
+% \sectionの後ろに"."を付ける．研究室の方針に従ってください．
 % http://tex.stackexchange.com/questions/24439/how-to-add-a-dot-after-the-section-number
 \usepackage{titlesec}
 \titlelabel{\thetitle.\quad}
 
+% 表題と報告者を書くためのマクロ
 % 使い方
 % \twocolumn[
 % \createtitle{タイトル}
@@ -293,10 +299,9 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 % ゴシック体+サンセリフ体にしたいときは\textsfにする
 % ゴシック体+セリフ体にしたいときは\textbfにする
+% \begin{center}~\end{center}は余白が大きすぎたので\centeringにした
 \newcommand{\createtitle}[1]{{\centering\textbf{\Large #1}\par}}
-%\newcommand{\createtitle}[1]{\begin{center}\textsf{\Large #1}\end{center}} % \begin{center} \end{center}は余白が目立ちすぎる
-
-%\newcommand{\createproperty}[1]{\raggedleft#1\par} % \raggedleftは余白が無さ過ぎる
+% \raggedleft#1\parは余白が狭すぎたので\begin{flushright}~\end{flushright}にした
 \newcommand{\createproperty}[1]{\begin{flushright}#1\end{flushright}}
 
 % 式，図，表の参照を少しだけ楽に
