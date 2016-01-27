@@ -109,6 +109,8 @@ hoge & fuga & 33.4
 
 [Tips/TeX/小技いろいろ - Takatalab](http://www.info.kochi-tech.ac.jp/y-takata/index.php?Tips%2FTeX%2F%BE%AE%B5%BB%A4%A4%A4%ED%A4%A4%A4%ED)
 
+そもそも`$mathrm{TF-IDF}$`とするべきでは？という疑問はある。
+
 #### 図をその場に出したい
 
 `[!h]`を使ってもダメで，どうしてもその場に出したい場合は`\usepackage{here}`して`[H]`すると，その場に出る。ただし，順番が入れ替わったりするリスクがあるので，使うなら全部に使うと決めておいたほうが良いかもしれないが，そうすると組版のセンスが悪い感じの仕上がりになる。
