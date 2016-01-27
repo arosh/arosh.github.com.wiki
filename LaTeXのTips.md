@@ -331,6 +331,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % 例：\usepackage{newtxtext,newtxmath}
 % 参考：http://d.hatena.ne.jp/yascentur/20111215/1323879218
 \newcommand{\vect}[1]{\mbox{\boldmath$#1$}}
+% 行列の転置記号．T派，\mathrm{T}派，\top派など様々な流派がある．
 \newcommand{\trans}{\ensuremath{\mathrm{T}}}
 % 偏微分記号で揉めたら変える
 \newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
