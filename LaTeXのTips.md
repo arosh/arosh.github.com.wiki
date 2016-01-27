@@ -280,6 +280,7 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \renewcommand{\baselinestretch}{0.85}
 
 % Times系フォントを使う．研究室の方針に従ってください．
+% mathptmxを使っていない理由は\vectのマクロ定義のコメントを参照．
 %\usepackage{newtxtext,newtxmath}
 
 % \sectionの欧文をサンセリフ体からセリフ体にする．研究室の方針に従ってください．
