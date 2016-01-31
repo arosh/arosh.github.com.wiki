@@ -18,3 +18,7 @@ forは「その期間ずっと」という継続性があるのに対し，inに
 期間が数値表現のときはin，数値表現でない場合はduringを使う。duringの後ろは所有格か定冠詞。
 
 http://winroad.main.jp/blog/?p=622
+
+### have become/became
+
+http://alcom.alc.co.jp/questions/show/14732
