@@ -11,7 +11,7 @@ It makes no sense at all.
 
 It's not that 〜.
 
-### in/for/during
+### in / for / during
 
 forは「その期間ずっと」という継続性があるのに対し，inには無い。
 
@@ -19,6 +19,9 @@ forは「その期間ずっと」という継続性があるのに対し，inに
 
 http://winroad.main.jp/blog/?p=622
 
-### have become/became
+### have become / became
+
+* have become 〜 → 現在も〜である状態が継続している
+* became 〜 → その当時は〜だったが，今の状態には言及していない
 
 http://alcom.alc.co.jp/questions/show/14732
