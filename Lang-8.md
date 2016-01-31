@@ -7,3 +7,6 @@ It's Greek to me.
 
 It makes no sense at all.
 
+### 〜というわけじゃない
+
+It's not that 〜.
