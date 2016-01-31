@@ -49,3 +49,7 @@ http://eikaiwable.net/content/in-contrast-on-the-contrary
 ### 「にも関わらず」
 
 although / though / despite / in spite of を使うが，使い分けが難しい。
+
+### 「〜曰く」
+
+say の代わりに claim を使うと「主張している感」があっておもしろい。
