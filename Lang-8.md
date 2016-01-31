@@ -45,3 +45,7 @@ http://www.ravco.jp/cat/view.php?cat_id=4784
 opposite to は方向についての言葉であるので in contrast to を使う場面では使えない。似たようなのに on the contrary というのもあるが，これは「それどころか」の意味。
 
 http://eikaiwable.net/content/in-contrast-on-the-contrary
+
+### 「にも関わらず」
+
+although / though / despite / in spite of を使うが，使い分けが難しい。
