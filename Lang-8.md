@@ -28,4 +28,4 @@ http://alcom.alc.co.jp/questions/show/14732
 
 #### 熱中する
 
-普通は get involved in を使うが，「クソゲーにハマる」というようなニュアンスのときは get engrossed in を使っても良い。
+普通は get involved in を使うが，「クソゲーにハマる」というようなニュアンスのときは get engrossed in を使っても良い。get into にも同様の意味があるが，意味が多すぎて難しいかも。
