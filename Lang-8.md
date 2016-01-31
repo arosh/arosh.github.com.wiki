@@ -1,11 +1,9 @@
 ### わけがわからないよ
 
-It's Greek to me.
+まどマギでは "It's Greek to me." (日本語音声の字幕) や "It makes no sense at all." (英語吹き替え版) が使われたようだ。
 
 * http://www.eigo21.com/etc/kimagure/z017.htm
 * http://oshiete.goo.ne.jp/qa/398310.html
-
-It makes no sense at all.
 
 ### 〜というわけじゃない
 
