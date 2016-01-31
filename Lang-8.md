@@ -35,3 +35,9 @@ http://alcom.alc.co.jp/questions/show/14732
 even though は事実に対して使う。even if は事実でないものに対して使う。
 
 http://www.ravco.jp/cat/view.php?cat_id=4784
+
+### in contrast to / opposite to
+
+opposite to は方向についての言葉であるので in contrast to を使う場面では使えない。似たようなのに on the contrary というのもあるが，これは「それどころか」の意味。
+
+http://eikaiwable.net/content/in-contrast-on-the-contrary
