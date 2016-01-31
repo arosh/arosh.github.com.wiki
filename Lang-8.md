@@ -11,6 +11,10 @@ It makes no sense at all.
 
 It's not that 〜.
 
+とても使い勝手が良い。
+
+http://www.cblawfirm.com/
+
 ### in / for / during
 
 forは「その期間ずっと」という継続性があるのに対し，in には無い。
