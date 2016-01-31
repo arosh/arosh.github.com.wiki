@@ -26,6 +26,12 @@ http://winroad.main.jp/blog/?p=622
 
 http://alcom.alc.co.jp/questions/show/14732
 
-#### 熱中する
+### 熱中する
 
 普通は get involved in を使うが，「クソゲーにハマる」というようなニュアンスのときは get engrossed in を使っても良い。get into にも同様の意味があるが，意味が多すぎて難しいかも。
+
+### even if / even though
+
+even though は事実に対して使う。even if は事実でないものに対して使う。
+
+http://www.ravco.jp/cat/view.php?cat_id=4784
