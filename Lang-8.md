@@ -13,9 +13,9 @@ It's not that 〜.
 
 ### in / for / during
 
-forは「その期間ずっと」という継続性があるのに対し，inには無い。
+forは「その期間ずっと」という継続性があるのに対し，in には無い。
 
-期間が数値表現のときはin，数値表現でない場合はduringを使う。duringの後ろは所有格か定冠詞。
+期間が数値表現のときは in，数値表現でない場合は during を使う。during の後ろは所有格か定冠詞。
 
 http://winroad.main.jp/blog/?p=622
 
@@ -25,3 +25,7 @@ http://winroad.main.jp/blog/?p=622
 * became 〜 → その当時は〜だったが，今の状態には言及していない
 
 http://alcom.alc.co.jp/questions/show/14732
+
+#### 熱中する
+
+普通は get involved in を使うが，「クソゲーにハマる」というようなニュアンスのときは got engrossed in を使っても良い。
