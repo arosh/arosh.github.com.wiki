@@ -10,3 +10,11 @@ It makes no sense at all.
 ### 〜というわけじゃない
 
 It's not that 〜.
+
+### in/for/during
+
+forは「その期間ずっと」という継続性があるのに対し，inには無い。
+
+期間が数値表現のときはin，数値表現でない場合はduringを使う。duringの後ろは所有格か定冠詞。
+
+http://winroad.main.jp/blog/?p=622
