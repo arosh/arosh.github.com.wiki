@@ -313,6 +313,8 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 % 宗教戦争回避のためのマクロ群
 % 「(1)式」ではなく「第(1)式」みたいなことを言われたら変える．
 % ~(チルダ)は改行を抑制するスペース
+\newcommand{\refchap}[1]{第\ref{#1}章}
+\newcommand{\refsec}[1]{\ref{#1}節}
 \newcommand{\refeq}[1]{(\ref{#1})~式}
 \newcommand{\reffig}[1]{図\ref{#1}}
 \newcommand{\reftab}[1]{表\ref{#1}}
