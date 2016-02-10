@@ -312,10 +312,10 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 \usepackage{amsmath}
 % 宗教戦争回避のためのマクロ群
 % 「(1)式」ではなく「第(1)式」みたいなことを言われたら変える．
-% ~(チルダ)を入れると，その箇所での改行を抑制する (「図(改行)1」みたいになると先生に怒られるので)
+% ~(チルダ)は改行を抑制するスペース
 \newcommand{\refeq}[1]{(\ref{#1})~式}
-\newcommand{\reffig}[1]{図~\ref{#1}}
-\newcommand{\reftab}[1]{表~\ref{#1}}
+\newcommand{\reffig}[1]{図\ref{#1}}
+\newcommand{\reftab}[1]{表\ref{#1}}
 % 英語？日本語？ベクター？ベクトル？「・」で区切る？区切らない？
 \newcommand{\svm}{サポートベクターマシン}
 % n-gramのnを数式フォントにするかどうかで揉めたら変える．
