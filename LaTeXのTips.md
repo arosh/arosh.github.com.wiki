@@ -229,6 +229,14 @@ hoge \newline hoge hoge hoge & fuga fuga fuga fuga
 
 http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-column-document
 
+#### ImageMagick
+
+MatplotlibでLaTeX用に出力したPDFをPowerPointなどに貼り付けたいときはImageMagickを使うのが簡単だが，Windows版のImageMagickではGhostScriptをインストールする必要がある．
+
+LaTeX環境と混在すると良くないことが起こりそうなので，それが嫌なら仮想マシンにDebianなどを入れておくのが良いかもしれない．
+
+Matplotlibで描画するときには`figsize=(4,3)`にしておくことを勧める．`figsize=(8,6)`では小さすぎて文字が見えない．
+
 #### 某秘伝のタレ
 
 某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．すなわち，不幸にも出ない文字がある。世間はキビシイ！
