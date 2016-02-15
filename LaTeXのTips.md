@@ -235,6 +235,8 @@ MatplotlibでLaTeX用に出力したPDFをPowerPointなどに貼り付けたい�
 
 LaTeX環境と混在すると良くないことが起こりそうなので，それが嫌なら仮想マシンにDebianなどを入れておくのが良いかもしれない．
 
+変換コマンドは`convert -density 400 a.pdf a.png`
+
 Matplotlibで描画するときには`figsize=(4,3)`にしておくことを勧める．`figsize=(8,6)`では小さすぎて文字が見えない．
 
 #### 某秘伝のタレ
