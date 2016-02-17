@@ -80,6 +80,8 @@ hoge & fuga & 33.4
 
 4桁の場合は1,234にならず1234になるが，これは英語のルール上validらしい．
 
+Excelは指数表示を`1.23E-4`のように出力するが，これを書くときも`\SI{5.39E-12}{}`と書いておけば`\times`を使った表記にしてくれる．
+
 #### amsmath
 
 数式を書くための有名なパッケージ．詳しくは[TeX Wikiのサンプル](http://oku.edu.mie-u.ac.jp/~okumura/texwiki/?AMS-LaTeX)を参照．
