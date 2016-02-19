@@ -240,7 +240,7 @@ PATH=%PATH%;\texlive\2014\tlpkg\tlgs\bin
 convert -density 400 a.pdf a.png
 ```
 
-Matplotlibで描画するときには`figsize=(4,3)`にしておくことを勧める．`figsize=(8,6)`では小さすぎて文字が見えない．
+スライド向けの図を作るときには`figsize=(4,3)`にしておくことを勧める．`figsize=(8,6)`では小さすぎて文字が見えない．
 
 #### 論文誌名，国際会議名の略称
 
