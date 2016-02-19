@@ -233,11 +233,12 @@ http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-c
 
 #### ImageMagick
 
-MatplotlibでLaTeX用に出力したPDFをPowerPointなどに貼り付けたいときはImageMagickを使うのが簡単だが，Windows版のImageMagickではGhostScriptをインストールする必要がある．
+MatplotlibでLaTeX用に出力したPDFをPowerPointなどに貼り付けたいときはImageMagickを使うと簡単だが，Windows版のImageMagickではGhostScriptにパスを通す必要がある．
 
-LaTeX環境と混在すると良くないことが起こりそうなので，それが嫌なら仮想マシンにDebianなどを入れておくのが良いかもしれない．
-
-変換コマンドは`convert -density 400 a.pdf a.png`
+```
+PATH=%PATH%;\texlive\2014\tlpkg\tlgs\bin
+convert -density 400 a.pdf a.png
+```
 
 Matplotlibで描画するときには`figsize=(4,3)`にしておくことを勧める．`figsize=(8,6)`では小さすぎて文字が見えない．
 
