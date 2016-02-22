@@ -252,7 +252,7 @@ convert -density 400 a.pdf a.png
 
 ```latex
 % \rensujiを繰り返す
-% \r{ABC123}で\rensuji{A}\rensuji{B}\rensuji{C}\rensuji{1}\rensuji{2}\rensuji{3}となる
+% \re{ABC123}で\rensuji{A}\rensuji{B}\rensuji{C}\rensuji{1}\rensuji{2}\rensuji{3}となる
 % http://tex.stackexchange.com/questions/253203/how-to-repeat-over-all-characters-in-a-string
 \makeatletter
 \newcommand{\re}[1]{\@tfor\next:=#1\do{\rensuji{\next}}}
