@@ -246,6 +246,19 @@ convert -density 400 a.pdf a.png
 
 フルネーム + abbr でググると見つかる．
 
+#### 縦書きのrensuji
+
+縦書き用のスタイルファイルであるtarticleでは，`\rensuji`というコマンドが定義されている．`\rensuji{A}\rensuji{B}...`みたいなのを繰り返したいときは，以下のようにすればよい．
+
+```latex
+% \rensujiを繰り返す
+% \r{ABC123}で\rensuji{A}\rensuji{B}\rensuji{C}\rensuji{1}\rensuji{2}\rensuji{3}となる
+% http://tex.stackexchange.com/questions/253203/how-to-repeat-over-all-characters-in-a-string
+\makeatletter
+\newcommand{\re}[1]{\@tfor\next:=#1\do{\rensuji{\next}}}
+\makeatother
+```
+
 #### 某秘伝のタレ
 
 某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．すなわち，不幸にも出ない文字がある。世間はキビシイ！
