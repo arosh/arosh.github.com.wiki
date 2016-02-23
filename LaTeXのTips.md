@@ -259,6 +259,21 @@ convert -density 400 a.pdf a.png
 \makeatother
 ```
 
+#### パーセント記号
+
+`%`はコメントを表すが，次の行の先頭部分にあるスペースも無視する．`\newcommand`が長くなる場合に，行末に`%`が置いてある理由はこれ．
+
+```latex
+\makeatletter
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+  {0.0\Cvs}{0.0\Cvs}%
+  {\normalfont\headfont\raggedright}}
+\makeatother
+```
+
+http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMENT
+
 #### 某秘伝のタレ
 
 某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．すなわち，不幸にも出ない文字がある。世間はキビシイ！
