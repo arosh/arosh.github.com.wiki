@@ -16,7 +16,7 @@ http://stackoverflow.com/questions/17725927/boxplots-in-matplotlib-markers-and-o
 
 日本の教科書で習うものに準拠する場合は`plt.boxplot(data, showmeans=True, whis='range')`などの設定が必要．
 
-```
+```python
 plt.figure(figsize=(4, 3))
 ax = plt.gca()
 box_values = [df.loc[:, name] for name in names]
@@ -31,7 +31,7 @@ plt.show()
 
 ### カテゴリ毎に色分け
 
-```
+```python
 plt.figure(figsize=(4, 3))
 names = ['type-A', 'type-B']
 categories = ['cat-A', 'cat-B', 'cat-C', 'cat-D']
