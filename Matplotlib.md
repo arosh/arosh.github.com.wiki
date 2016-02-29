@@ -10,9 +10,10 @@ A4用紙に2段組の資料の場合は`figsize=(4, 3)`，A4用紙に1段組の�
 
 ### 箱ひげ図
 
-MatplotlibやRが出力するデフォルトの箱ひげ図は，日本の教科書で習うものとルールがかなり異なる．以下のページに一度目を通すことを勧める．
+MatplotlibやRが出力するデフォルトの箱ひげ図は，箱の1.5倍の長さ以上のものは外れ値とみなすので，日本の教科書で習うものと少しルールが異なる．以下のページに一度目を通すことを勧める．
 
-http://stackoverflow.com/questions/17725927/boxplots-in-matplotlib-markers-and-outliers
+* http://stackoverflow.com/questions/17725927/boxplots-in-matplotlib-markers-and-outliers
+* http://mathtrain.jp/hakohige
 
 日本の教科書で習うものに準拠する場合は`plt.boxplot(data, showmeans=True, whis='range')`などの設定が必要．
 
@@ -23,10 +24,33 @@ box_values = [df.loc[:, name] for name in names]
 ax.boxplot(box_values)
 ax.set_xticklabels(names)
 ax.set_ylim(0.0, 1.0)
-ax.set_ylabel('Nice-measure')
+ax.set_ylabel('Awesome-measure')
 plt.tight_layout()
 plt.show()
 # plt.savefig('foo.pdf')
+```
+
+### 箱ひげ図のラベルを斜めに
+
+`ax.set_xticklabels`の`rotation`オプションで回転させたくなるが，それは罠である．ラベルを斜めにするときは，ラベルのテキストの末端を軸に合わせるのがルールだが，`rotation`オプションはテキストの中心が軸に合うように設定されるので，適切ではない．`fig.autofmt_xdate()`を使えば良い．
+
+正解
+
+```
+fig = plt.gcf()
+ax = plt.gca()
+ax.set_xticklabels(names)
+fig.autofmt_xdate()
+plt.tight_layout()
+plt.savefig('foo.pdf')
+```
+
+まちがい
+
+```
+labels = ax.set_xticklabels(names, rotation=45)
+plt.tight_layout()
+plt.savefig('foo.pdf', bbox_extra_artists=labels, bbox_inches='tight')
 ```
 
 ### カテゴリ毎に色分け
