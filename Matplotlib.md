@@ -1,6 +1,6 @@
 ### figsize
 
-`plt.figure(figsize=(width_inch, height_inch))`によってインチ単位で設定ができる．この設定によって文字サイズや余白の大きさのバランスが決まるので，最初にインチ単位で設定する．解像度は`plt.savefig`の`dpi`オプションで決める．
+`plt.figure(figsize=(width_inch, height_inch))`によってインチ単位で設定ができる．この設定によって文字サイズや余白の大きさのバランスが決まるので，作図するときにはこの設定を最初にやることを勧める．解像度は`plt.savefig`の`dpi`オプションで決める．
 
 A4用紙に2段組の資料の場合は`figsize=(4, 3)`，A4用紙に1段組の資料の場合は`figsize=(8, 6)`がちょうど良いと思う．
 
