@@ -77,8 +77,8 @@ plt.ylabel(names[1])
 plt.tight_layout()
 # legendを枠の外に出す方法
 # http://stackoverflow.com/questions/4700614/how-to-put-the-legend-out-of-the-plot
-# ncolは1行あたりのアイテム数なので，適切に設定する．
-# bbox_to_anchorはlegendの表示位置なので，たぶん大丈夫だとは思うが適切に設定する．
+# ncolは1行あたりのアイテム数なので，カテゴリ数によって適切に設定する．
+# bbox_to_anchorはlegendの表示位置なので適切に設定する．
 lgd = plt.legend(handles=patches, ncol=2, loc='upper center', bbox_to_anchor=(0.5, -0.2))
 plt.show()
 # plt.savefig('foo.pdf', bbox_extra_artists=(lgd, ), bbox_inches='tight')
