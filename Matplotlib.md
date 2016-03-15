@@ -1,10 +1,10 @@
-### `figsize`
+### figsize
 
 `plt.figure(figsize=(width_inch, height_inch))`によってインチ単位で設定ができる．この設定によって文字サイズや余白の大きさのバランスが決まるので，最初にインチ単位で設定する．解像度は`plt.savefig`の`dpi`オプションで決める．
 
 A4用紙に2段組の資料の場合は`figsize=(4, 3)`，A4用紙に1段組の資料の場合は`figsize=(8, 6)`がちょうど良いと思う．
 
-### `plt.gca()`
+### plt.gca()
 
 あんまりお行儀が良いとは思えないのだが，`plt.gca()`で現在のaxisが取れる．
 
@@ -81,3 +81,7 @@ lgd = plt.legend(handles=patches, ncol=2, loc='upper center', bbox_to_anchor=(0.
 plt.show()
 # plt.savefig('foo.pdf', bbox_extra_artists=(lgd, ), bbox_inches='tight')
 ```
+
+### カテゴリカル値のヒストグラム
+
+https://gist.github.com/arosh/4aba8f21b705f4ab601b
