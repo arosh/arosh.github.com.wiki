@@ -67,7 +67,7 @@ for cat, color in zip(categories, colors):
     xs = df.loc[df.loc[:, 'category'] == cat, names[0]]
     ys = df.loc[df.loc[:, 'category'] == cat, names[1]]
     plt.scatter(xs, ys, s=30, facecolor='none', edgecolor=color)
-# scatterの凡例がダサいので，棒にする
+# scatterの標準の凡例はあまりかっこよくない．カラーバーにしておいたほうが良さそうである．
 patches = [Patch(color=color, label=cat) for cat, color in zip(categories, colors)]
 plt.plot([0, 1], [0, 1], 'k--')
 plt.xlim(0.4, 1)
