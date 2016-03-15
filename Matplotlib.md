@@ -55,6 +55,8 @@ plt.savefig('foo.pdf', bbox_extra_artists=labels, bbox_inches='tight')
 
 ### カテゴリ毎に色分け
 
+散布図の各データにカテゴリが設定されている場合には，色で識別できるようにしておいたほうが便利である．
+
 ```python
 plt.figure(figsize=(4, 3))
 names = ['type-A', 'type-B']
