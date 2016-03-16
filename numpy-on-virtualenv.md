@@ -1,4 +1,4 @@
-virtualenvは便利だが，NumPyやSciPy，Matplotlibなどはインストールに時間がかかるので，virtualenv環境を作る度にインストールし直すのはさすがに面倒である．既にaptやhomebrewによってシステムにインストールされているパッケージをvirtualenv環境に入れるにはシンボリックリンクを作ればよい．
+virtualenvは便利だが，NumPyやSciPy，Matplotlibなどはインストールに時間がかかるので，virtualenv環境を作る度にインストールし直すのは面倒である．既にaptやhomebrewによってシステムにインストールされているパッケージをvirtualenv環境に入れるにはシンボリックリンクを作ればよい．
 
 ```
 cd path/to/venv
