@@ -286,8 +286,8 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 % twocolumnオプションは2段組になるだけでなく，\sectionのフォントサイズのデフォルト値にも影響するので，適切に設定した方が良い
 
 % ページの周りの余白を狭くする
-% 特に何かの規定に従ったわけでは無いが，オーソドックスな大きさだと思う
-\usepackage[left=20truemm,right=20truemm,top=20truemm,bottom=20truemm]{geometry}
+% 19.05mmという数字はMS Wordの余白設定をパクった
+\usepackage[left=19.05truemm,right=19.05truemm,top=19.05truemm,bottom=19.05truemm]{geometry}
 
 % 図表や式の周りの余白を狭くする
 % お世話になることは多いと思うが，.styの中で書き換えると.texと頻繁に行き来しなければならないので，
@@ -326,7 +326,7 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 
 % Times系フォントを使う．研究室の方針に従ってください．
 % mathptmxを使っていない理由は\vectのマクロ定義のコメントを参照．
-%\usepackage{newtxtext,newtxmath}
+% \usepackage{newtxtext,newtxmath}
 
 % \sectionの欧文をサンセリフ体からセリフ体にする．研究室の方針に従ってください．
 % サンセリフ体というのはゴシック体みたいなやつのこと．jsarticleのデフォルトでは\sectionはサンセリフ体．
@@ -347,7 +347,7 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 % ゴシック体+サンセリフ体にしたいときは\textsfにする
 % ゴシック体+セリフ体にしたいときは\textbfにする
 % \begin{center}~\end{center}は余白が大きすぎたので\centeringにした
-\newcommand{\createtitle}[1]{{\centering\textbf{\Large #1}\par}}
+\newcommand{\createtitle}[1]{{\centering\textbf{\Large#1}\par}}
 % \raggedleft#1\parは余白が小さすぎたので\begin{flushright}~\end{flushright}にした
 \newcommand{\createproperty}[1]{\begin{flushright}#1\end{flushright}}
 
@@ -357,12 +357,10 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 \usepackage{amsmath}
 % 宗教戦争回避のためのマクロ群
 % 「(1)式」ではなく「第(1)式」みたいなことを言われたら変える．
-% ~(チルダ)は改行を抑制するスペース
-\newcommand{\refchap}[1]{第\ref{#1}章}
-\newcommand{\refsec}[1]{\ref{#1}節}
+% ~(チルダ)を入れると，その箇所での改行を抑制する (「図(改行)1」みたいになると先生に怒られるので)
 \newcommand{\refeq}[1]{(\ref{#1})~式}
-\newcommand{\reffig}[1]{図\ref{#1}}
-\newcommand{\reftab}[1]{表\ref{#1}}
+\newcommand{\reffig}[1]{図~\ref{#1}}
+\newcommand{\reftab}[1]{表~\ref{#1}}
 % 英語？日本語？ベクター？ベクトル？「・」で区切る？区切らない？
 \newcommand{\svm}{サポートベクターマシン}
 % n-gramのnを数式フォントにするかどうかで揉めたら変える．
