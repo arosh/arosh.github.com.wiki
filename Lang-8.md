@@ -51,3 +51,7 @@ although / though / despite / in spite of を使うが，使い分けが難し�
 ### 「〜曰く」
 
 say の代わりに claim を使うと「主張している感」があっておもしろい。
+
+### they, those
+
+http://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1368282208
