@@ -55,3 +55,7 @@ say の代わりに claim を使うと「主張している感」があってお
 ### they, those
 
 http://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1368282208
+
+### 過去完了形
+
+http://www.englishcafe.jp/tense2/3-3-2.html
