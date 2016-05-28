@@ -88,4 +88,17 @@ plt.show()
 
 それはヒストグラムではなくて棒グラフである．棒グラフではなくて箱ひげ図のほうが適切ではないか再考したほうが良い．
 
-https://gist.github.com/arosh/4aba8f21b705f4ab601b
+```
+def DiscreteHist(count, xmin=None, xmax=None, figsize=(4, 3)):
+    import numpy as np
+    import pandas as pd
+    if xmax is None:
+        xmax = np.max(count)
+    xs = np.arange(0, xmax+1)
+    ys = np.bincount(count, minlength=xmax+1)
+    ys = ys[:xmax+1]
+    if xmin is not None:
+        xs = xs[xmin:]
+        ys = ys[xmin:]
+    pd.DataFrame({'x': xs, 'y': ys}).plot(x='x', y='y', kind='bar', facecolor='none', figsize=figsize, legend=False)
+```
