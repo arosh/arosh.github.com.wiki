@@ -86,7 +86,11 @@ plt.show()
 
 ### 離散値のヒストグラム
 
-それはヒストグラムではなくて棒グラフである．棒グラフではなくて箱ひげ図のほうが適切ではないか再考したほうが良い．
+それはヒストグラムではなくて棒グラフである。棒グラフではなくて箱ひげ図のほうが適切ではないか再考したほうが良い。
+
+Matplotlibの`plt.bar`はイマイチなのでpandasを使ったほうが簡単。
+
+https://github.com/pydata/pandas/blob/master/pandas/tools/plotting.py
 
 ```python
 def DiscreteHist(count, xmin=None, xmax=None, figsize=(4, 3)):
