@@ -84,7 +84,7 @@ plt.show()
 # plt.savefig('foo.pdf', bbox_extra_artists=(lgd, ), bbox_inches='tight')
 ```
 
-### カテゴリカル値のヒストグラム
+### 離散値のヒストグラム
 
 それはヒストグラムではなくて棒グラフである．棒グラフではなくて箱ひげ図のほうが適切ではないか再考したほうが良い．
 
