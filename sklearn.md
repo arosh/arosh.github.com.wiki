@@ -41,4 +41,4 @@ LLEの変種ではないのだけど，LLEに似ているので同じグルー�
 #### 全体的な注意
 
 * スケールは重要
-* 可視化以外の用途では， [Totally Random Trees Embedding](http://scikit-learn.org/stable/modules/ensemble.html#random-trees-embedding) も有効かもしれない
+* 可視化以外の用途では， [Totally Random Trees Embedding](http://scikit-learn.org/stable/modules/ensemble.html#random-trees-embedding) も有効かもしれない。RandomTreesEmbeddingでは，Random Treeにデータを流して，到達した葉のIDを1 of Kにエンコーディングする。木の本数は複数本にできる。最終的に `n_estimators * 2**max_depth` 次元のベクトルができる。
