@@ -38,15 +38,18 @@ even though は事実に対して使う。even if は事実でないものに対
 
 http://www.ravco.jp/cat/view.php?cat_id=4784
 
+
+### 「にも関わらず」
+
+although / though / despite / in spite of を使うが，使い分けが難しい。
+
+http://hapaeikaiwa.com/2014/03/20/%E3%80%8Calthough%E3%80%8D%E3%80%8Cdespite%E3%80%8D%E3%81%A8%E3%80%8Cin-spite-of%E3%80%8D%E3%81%AE%E9%81%95%E3%81%84%E3%81%A8%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91/
+
 ### in contrast to / opposite to
 
 opposite to は方向についての言葉であるので in contrast to を使う場面では使えない。似たようなのに on the contrary というのもあるが，これは「それどころか」の意味。
 
 http://eikaiwable.net/content/in-contrast-on-the-contrary
-
-### 「にも関わらず」
-
-although / though / despite / in spite of を使うが，使い分けが難しい。
 
 ### 「〜曰く」
 
