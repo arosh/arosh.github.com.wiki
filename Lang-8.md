@@ -70,3 +70,7 @@ talk with は相互に話し合うというニュアンスを含む。talk to �
 talk to を使っておくのが無難。
 
 http://hapaeikaiwa.com/2015/06/18/%E3%80%8Ctalk-to%E3%80%8D%E3%81%A8%E3%80%8Ctalk-with%E3%80%8D%E3%81%AF%E4%BD%95%E3%81%8C%E9%81%95%E3%81%86%EF%BC%9F/
+
+### 壊れた
+
+out of service でも out of order でも良い。一応，out of serviceはサービスが実施できないことについて，out of orderは機械が壊れていることに対して使うようだが，どちらに対して使っても良い。アウトオブオーダー処理と間違えられそうなのでout of serviceにしておくのが無難？
