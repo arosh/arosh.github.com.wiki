@@ -74,3 +74,19 @@ http://hapaeikaiwa.com/2015/06/18/%E3%80%8Ctalk-to%E3%80%8D%E3%81%A8%E3%80%8Ctal
 ### 壊れた
 
 out of service でも out of order でも良い。一応，out of serviceはサービスが実施できないことについて，out of orderは機械が壊れていることに対して使うようだが，どちらに対して使っても良い。アウトオブオーダー処理と間違えられそうなのでout of serviceにしておくのが無難？
+
+### occasion, opportunity, chance
+
+opportunityとchanceの場合は，何かをする選択肢が与えられる。
+
+occasionは強制的にそれをやらされる。
+
+opportunityよりもchanceの方が偶然性が高い。
+
+http://synonym.englishresearch.jp/details/opportunity.html
+
+### include, contain
+
+箱や容器，すなわちcontainerが何かを含んでいる時はcontainを使う。それ以外はinclude。
+
+http://eikaiwa-study.com/include-contain/
