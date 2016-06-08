@@ -1,3 +1,7 @@
+### インストールガイド
+
+* http://doratex.hatenablog.jp/entry/20160608/1465311609
+
 ### 過去に使ったことがある有用なパッケージ
 
 #### textcomp
