@@ -42,11 +42,3 @@ LLEの変種ではないのだけど，LLEに似ているので同じグルー�
 
 * スケールは重要
 * 可視化以外の用途では， [Totally Random Trees Embedding](http://scikit-learn.org/stable/modules/ensemble.html#random-trees-embedding) も有効かもしれない。RandomTreesEmbeddingでは，Random Treeにデータを流して，到達した葉のIDを1 of Kにエンコーディングする。木の本数は複数本にできる。最終的に `n_estimators * 2**max_depth` 次元のベクトルができる。
-
-### XGBoost
-
-* https://xgboost.readthedocs.io/en/latest/how_to/param_tuning.html
-* http://puyokw.hatenablog.com/entry/2015/04/11/040941
-* http://puyokw.hatenablog.com/entry/2015/04/29/000557
-* http://kamonohashiperry.com/archives/500
-* https://xgboost.readthedocs.io/en/latest/model.html
