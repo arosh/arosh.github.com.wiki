@@ -282,6 +282,39 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 
 某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．すなわち，不幸にも出ない文字がある。世間はキビシイ！
 
+#### listings
+
+```
+\usepackage{listings}
+\lstset{%
+    basicstyle=\ttfamily\scriptsize,%
+    commentstyle=\ttfamily\scriptsize,%
+    tabsize=4,%
+    numbers=left,%
+    breaklines=true,%
+    showstringspaces=false,%
+    frame=single,%
+    xleftmargin=10pt,% 左にマージンを開けないと左カラムのフレームと右カラムの行番号が重なる
+    captionpos=b% キャプションの位置。デフォルトでは上
+    }
+
+% How to change listing caption?
+% https://tex.stackexchange.com/questions/64839
+\renewcommand{\lstlistingname}{プログラム}
+```
+
+```
+\begin{lstlisting}[language=Python,caption=キャプションです,label=prog:python-program]
+# coding: UTF-8
+
+def main():
+  printf("Hello, world!")
+
+if __name__ == '__main__':
+  main()
+\end{lstlisting}
+```
+
 ### オレオレスタイルシート
 
 ```latex
