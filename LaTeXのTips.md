@@ -284,7 +284,7 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 
 #### listings
 
-```
+```latex
 \usepackage{listings}
 \lstset{%
     basicstyle=\ttfamily\scriptsize,%
@@ -303,7 +303,7 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 \renewcommand{\lstlistingname}{プログラム}
 ```
 
-```
+```latex
 \begin{lstlisting}[language=Python,caption=キャプションです,label=prog:python-program]
 # coding: UTF-8
 
