@@ -1,28 +1,34 @@
-http://www.labri.fr/perso/nrougier/teaching/numpy.100/
+[﻿100 numpy exercises](http://www.labri.fr/perso/nrougier/teaching/numpy.100/)
 
 ### 4
 
-`np.info(foo)` でヘルプが読める。オブジェクトを渡せばdocstringが読める (これはIPythonで?をつけた時と同じ)。文字列を渡せばNumPyのdocstringから検索してくれる。
+`np.info(・)` でヘルプが読める。オブジェクトを渡せばdocstringが読める (これはIPythonで?をつけた時と同じ)。文字列を渡せばNumPyのdocstringから検索してくれる。
 
-https://docs.scipy.org/doc/numpy-1.10.1/reference/generated/numpy.info.html
+https://docs.scipy.org/doc/numpy/reference/generated/numpy.info.html
 
 ### 27
 
 `numpy.ndarray.flags` にはいろいろなフラグが設定できる。`writeable` を `False` にすれば書き換えができなくなる。
 
-https://docs.scipy.org/doc/numpy-1.10.1/reference/generated/numpy.ndarray.flags.html
+https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.flags.html
 
 ### 30
 
-`meshgrid`
+`numpy.meshgrid`
+
+> meshgrid is very useful to evaluate functions on a grid.
+
+https://docs.scipy.org/doc/numpy/reference/generated/numpy.meshgrid.html
 
 ### 35
 
-structured array
+Structured arraysという機能で構造体の配列が作れる。
+
+https://docs.scipy.org/doc/numpy/user/basics.rec.html
 
 ### 39
 
-`ndenumerate`, `ndindex`
+`numpy.ndenumerate`, `numpy.ndindex`
 
 ### 41
 
@@ -30,5 +36,14 @@ structured array
 
 ### 51
 
-`einsum`
+`numpy.einsum`
 
+### 55
+
+`numpy.roll` rotateする
+
+https://docs.scipy.org/doc/numpy/reference/generated/numpy.roll.html
+
+`numpy.ndarray.view`
+
+https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.view.html
