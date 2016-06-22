@@ -395,6 +395,25 @@ struct SqrtDecomposition {
 };
 ```
 
+### Mo's algorithm
+
+> * 要素が更新されない
+* クエリの先読みが可能
+* 区間 [L,R] の結果から [L-1, R], [L+1, R], [L, R-1], [L, R+1] の結果が容易に得られる
+
+```
+queries.sort(key=lambda x: (x.L // S, x.R))
+i, j = 0, -1
+for l, r, index in queries:
+    while i < l: remove(i++)  // [i, j] -> [i+1, j]
+    while i > l: add(--i)     // [i, j] -> [i-1, j]
+    while j < r: add(++j)     // [i, j] -> [i, j+1]
+    while j > r: remove(j--)  // [i, j] -> [i, j-1]
+    ans[index] = answer
+```
+
+http://pekempey.hatenablog.com/entry/2016/01/23/185143
+
 ## グラフ理論
 
 ### オイラー閉路・ハミルトン閉路
