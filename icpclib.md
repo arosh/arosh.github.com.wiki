@@ -413,6 +413,7 @@ for l, r, index in queries:
 ```
 
 http://pekempey.hatenablog.com/entry/2016/01/23/185143
+https://twitter.com/yosupot/status/745520261819031552
 
 ## グラフ理論
 
