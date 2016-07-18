@@ -3,8 +3,7 @@
 * [TSLint](https://marketplace.visualstudio.com/items?itemName=eg2.tslint)
 * [Go](https://marketplace.visualstudio.com/items?itemName=lukehoban.Go)
 
-```json
-// Place your settings in this file to overwrite the default settings
+```
 {
     // GoプラグインのREADMEを参照
     "files.autoSave": "afterDelay",
