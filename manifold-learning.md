@@ -28,15 +28,15 @@ LLEの変種ではないのだけど，LLEに似ているので同じグルー�
 
 元の高次元空間における点と点の距離を保持するような低次元写像を与える。
 
-#### t-SNE
+#### [t-SNE](http://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html#sklearn.manifold.TSNE)
 
 他の手法と比べて様々な利点があるが，以下のような注意点がある。
 
 * 計算が重い
-* exactな方法とapproximateな方法があるが，approximateな方法 (Barnes-Hut t-SNE) は2次元か3次元にしかすることができない。exactな方法でも，2次元か3次元で効果的に動作する
+* exactな方法とapproximateな方法があるが、approximateな方法 (Barnes-Hut t-SNE) は2次元か3次元にしかすることができない。exactな方法でも、効果的に動作するのは2次元か3次元
 * 初期値で結果がかなり変わる
-* 学習率の設定が超重要
-* 可視化の用途では，計算量的に，approximateな方法であるBarnes-Hut t-SNEの方を推奨
+* `perplexity` と `early_exaggeration` はどうでもいいが　`learning_rate` の設定は超重要
+* 可視化の用途では、計算量的にapproximateな方法であるBarnes-Hut t-SNEの方を推奨
 
 #### 全体的な注意
 
