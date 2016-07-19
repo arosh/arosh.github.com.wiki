@@ -2,6 +2,7 @@
 
 * [TSLint](https://marketplace.visualstudio.com/items?itemName=eg2.tslint)
 * [Go](https://marketplace.visualstudio.com/items?itemName=lukehoban.Go)
+* [C/C++ Clang](https://marketplace.visualstudio.com/items?itemName=mitaki28.vscode-clang)
 
 ```
 {
@@ -18,6 +19,8 @@
     },
 
     // TSLintの設定として，とりあえずデフォルト設定を使ってみる
-    "tslint.validateWithDefaultConfig": true
+    "tslint.validateWithDefaultConfig": true,
+
+    "clang.cxxflags": ["-std=gnu++1z"]
 }
 ```
