@@ -323,8 +323,10 @@ if __name__ == '__main__':
 % twocolumnオプションは2段組になるだけでなく，\sectionのフォントサイズのデフォルト値にも影響するので，適切に設定した方が良い
 
 % ページの周りの余白を狭くする
-% 19.05mmという数字はMS Wordの余白設定をパクった
-\usepackage[left=19.05truemm,right=19.05truemm,top=19.05truemm,bottom=19.05truemm]{geometry}
+% 数字はMS Wordの余白設定をパクった
+%\usepackage[top=35.01truemm,bottom=30truemm,left=30truemm,right=30truemm]{geometry}
+\usepackage[top=25.4truemm,bottom=25.4truemm,left=19.05truemm,right=19.05truemm]{geometry}
+
 
 % 図表や式の周りの余白を狭くする
 % お世話になることは多いと思うが，.styの中で書き換えると.texと頻繁に行き来しなければならないので，
