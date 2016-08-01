@@ -394,14 +394,10 @@ if __name__ == '__main__':
 % テーブルの中で特定のセルだけ中央揃え
 \newcommand{\cellcenter}[1]{\multicolumn{1}{c}{#1}}
 
-% 「(1)式」ではなく「第(1)式」みたいなことを言われたら変える．
-% ~(チルダ)を入れると，その箇所での改行を抑制する (「図(改行)1」みたいになると先生に怒られるので)
+% ~(チルダ)を入れると，その箇所での改行を抑制する（「図(改行)1」みたいになるとダサいので）
 \newcommand{\refeq}[1]{(\ref{#1})~式}
 \newcommand{\reffig}[1]{図~\ref{#1}}
 \newcommand{\reftab}[1]{表~\ref{#1}}
-
-% 英語？日本語？ベクター？ベクトル？「・」で区切る？区切らない？
-% \newcommand{\svm}{サポートベクターマシン}
 
 % n-gramのnを数式フォントにするかどうかで揉めたら変える．
 % \mboxは途中で改行を入れないためのコマンド
@@ -426,7 +422,7 @@ if __name__ == '__main__':
 % 偏微分記号で揉めたら変える
 \newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
 
-% \eq{y=f(x)}みたいなので簡単に数式が書けるようにする
+% \eq{y=f(x)}と書くことで簡単に数式を書けるようにする
 \newcommand{\eq}[1]{\begin{equation}\begin{aligned}#1\end{aligned}\end{equation}}
 
 % \subcaptionコマンドを使えるようにする
