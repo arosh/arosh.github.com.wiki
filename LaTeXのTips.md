@@ -368,11 +368,11 @@ if __name__ == '__main__':
 \usepackage{newtxtext}
 %\usepackage{newtxmath}
 
-% \sectionの欧文をサンセリフ体からセリフ体にする．研究室の方針に従ってください．
+% \sectionの欧文をサンセリフ体からセリフ体にする．
 % サンセリフ体というのはゴシック体みたいなやつのこと．jsarticleのデフォルトでは\sectionはサンセリフ体．
 %\renewcommand{\headfont}{\bfseries}
 
-% \sectionの後ろに"."を付ける．研究室の方針に従ってください．
+% \sectionの後ろに"."を付ける．
 % http://tex.stackexchange.com/questions/24439/how-to-add-a-dot-after-the-section-number
 \usepackage{titlesec}
 \titlelabel{\thetitle.\quad}
