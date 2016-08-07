@@ -310,10 +310,10 @@ vector<vector<Edge>> segment_arrangement(vector<L> ss, vector<P> &ps) {
   sort(ps.begin(), ps.end());
   ps.erase(unique(ps.begin(), ps.end()), ps.end());
 
-  // もしかしたら隣接行列にしたほうが良いかもしれない
   vector<vector<Edge>> G(ps.size());
   for(int i = 0; i < (int)ss.size(); ++i) {
     vector<pair<double,int>> li;
+    // ps中にssの端点も含まれていることに注意
     for(int j = 0; j  < (int)ps.size(); ++j) {
       if(iSP(ss[i], ps[j])) {
         li.emplace_back(abs(vec(ss[i].a,ps[j])), j);
