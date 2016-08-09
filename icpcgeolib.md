@@ -332,7 +332,7 @@ vector<vector<Edge>> segment_arrangement(vector<L> ss, vector<P> &ps) {
 }
 ```
 
-## ビジュアライザ
+### ビジュアライザ
 
 使い方 `./main 2> data.js && firefox vis.html`
 
@@ -376,7 +376,7 @@ window.onload = function() {
 <script id="s"></script>
 ```
 
-## 三角形の五心
+### 三角形の五心
 
 * 内心 … 角の二等分線の交点で、その点と3辺とのdLPを計算すると内接円が求まる。
 * 外心 … 3辺の垂直二等分線の交点で、その点と3つの頂点とのdPPを計算すると外接円が求まる。
@@ -384,7 +384,7 @@ window.onload = function() {
 * 垂心 … 各頂点から、それぞれに向かい合う辺に下ろした垂線の交点。
 * 傍心 … 競プロで使えそうな性質が全く思い浮かばない…
 
-## 最近点対
+### 最近点対
 
 線形時間で動作する乱択アルゴリズムがある．逐次構成法を実装してみたが，そんなに大変ではなかった．データセットのつくりかたによっては，グリッドのインデックスがオーバーフローするかもしれないので，そこには注意した方が良い．
 
@@ -397,3 +397,9 @@ http://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=1643567
 実装したときには気づいていなかったが，標準ライブラリには `std::unordered_multimap` が存在する．
 
 http://program.station.ez-net.jp/special/handbook/cpp/stl/multimap.asp
+
+### 非凸多角形の三角形分割
+
+http://javaappletgame.blog34.fc2.com/blog-entry-148.html
+
+外積の方向の話がよくわかってない
