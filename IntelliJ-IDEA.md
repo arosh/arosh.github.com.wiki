@@ -1,4 +1,4 @@
-最近、必要に迫られてJavaを書く機会があったので、その時に覚えたことの覚え書きです。多くの機能は探せばEclipseにもあると思います。
+多くの機能は探せばEclipseにもあると思います。
 
 環境はMac版を想定しています。
 
@@ -8,9 +8,10 @@
 
 ### 最初にやる設定
 
-* Case sensitive completion
+* Case sensitive completion = false
 * Show line numbers = true
-* Increase Font Size を2回やる
+* Increase Font Size (2回押す)
+* Autoscroll from Source = true
 
 ### 空気読め Alt+Enter
 
@@ -38,6 +39,12 @@
 
 "optimize"で検索 ("import"のmore...にもある)
 
+### 定義に移動 Ctrl+クリック
+
+### 実装クラスに移動 Ctrl+Alt+クリック
+
+### ジャンプ履歴を進む/戻る Ctrl+Alt+←or→
+
 ### 引数忘れた Cmd+P
 
 https://www.jetbrains.com/idea/help/viewing-method-parameter-information.html
@@ -54,11 +61,11 @@ http://samuraism.com/products/jetbrains/intellij-idea/quickstart/quick-popups
 
 ### for文 `fori`
 
-`for (int i = 0; i < N; i++)` のようなスニペットが補完されます。
+`for (int i = 0; i < N; i++)` のようなスニペットが補完される
 
 ### foreach文 `iter`
 
-`for (type item : collection)` のようなスニペットが補完されます。
+`for (type item : collection)` のようなスニペットが補完される
 
 ### Cmd+J
 
@@ -75,6 +82,8 @@ http://samuraism.com/products/jetbrains/intellij-idea/quickstart/quick-popups
 "file structure"で検索
 
 http://samuraism.com/products/jetbrains/intellij-idea/quickstart/navigation
+
+### クラスダイアグラム Ctrl+Alt+U
 
 ### 参考になるサイト
 
