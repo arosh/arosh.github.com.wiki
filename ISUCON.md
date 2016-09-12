@@ -24,3 +24,5 @@ http://gihyo.jp/dev/serial/01/MySQL-tuning-scale/0003
 
 1. my.cnfは複数存在する。後から読み込まれたファイルが優先
 2. 全ユーザが書き換え可能な設定ファイルは読み込まない
+
+http://www.slideshare.net/tmtm/nseg49-mysql
