@@ -26,3 +26,15 @@ http://gihyo.jp/dev/serial/01/MySQL-tuning-scale/0003
 2. 全ユーザが書き換え可能な設定ファイルは読み込まない
 
 http://www.slideshare.net/tmtm/nseg49-mysql
+
+## Gunicorn
+
+http://docs.gunicorn.org/en/stable/settings.html
+
+CPUを使い切るのが必ずしも良いとは限らない。1から順に増やしていくべき。
+
+https://github.com/TechEmpower/FrameworkBenchmarks/blob/master/frameworks/Python/bottle/gunicorn_conf.py
+
+http://meinheld.org/
+
+MeilheldというWebサーバを使うと若干スコアが向上した
