@@ -284,6 +284,8 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 
 #### listings
 
+設定
+
 ```latex
 \usepackage{listings}
 \lstset{%
@@ -303,6 +305,8 @@ http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMEN
 \renewcommand{\lstlistingname}{プログラム}
 ```
 
+使い方
+
 ```latex
 \begin{lstlisting}[language=Python,caption=キャプションです,label=prog:python-program]
 # coding: UTF-8
@@ -313,6 +317,21 @@ def main():
 if __name__ == '__main__':
   main()
 \end{lstlisting}
+```
+
+実はfancyvrbパッケージのVerbatimでも結構良さげにできる。日本語を入力するならこっちの方が適切かも。
+
+```
+\begin{figure}[h]
+\begin{Verbatim}[frame=single,fontsize=\footnotesize]
+> x<-1:10
+> y<-4:13
+> summary(x)
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   1.00    3.25    5.50    5.50    7.75   10.00 
+\end{Verbatim}
+\caption{\var{summary(x)}の実行結果}
+\end{figure}
 ```
 
 ### オレオレスタイルシート
