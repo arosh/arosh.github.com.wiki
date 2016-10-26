@@ -327,7 +327,6 @@ if __name__ == '__main__':
 %\usepackage[top=35.01truemm,bottom=30truemm,left=30truemm,right=30truemm]{geometry}
 \usepackage[top=25.4truemm,bottom=25.4truemm,left=19.05truemm,right=19.05truemm]{geometry}
 
-
 % 図表や式の周りの余白を狭くする
 % お世話になることは多いと思うが，.styの中で書き換えると.texと頻繁に行き来しなければならないので，
 % .texファイル側に書いたほうが良いと思う
@@ -361,7 +360,7 @@ if __name__ == '__main__':
 
 % 行間を狭くする
 % スペース節約の効果は大きいのだが，これ以上狭くすると，さすがにクレームが来ると思う
-\renewcommand{\baselinestretch}{0.85}
+%\renewcommand{\baselinestretch}{0.85}
 
 % Times系フォントを使う．研究室の方針に従ってください．
 % mathptmxを使っていない理由は\vectのマクロ定義のコメントを参照．
@@ -370,7 +369,7 @@ if __name__ == '__main__':
 
 % \sectionの欧文をサンセリフ体からセリフ体にする．
 % サンセリフ体というのはゴシック体みたいなやつのこと．jsarticleのデフォルトでは\sectionはサンセリフ体．
-%\renewcommand{\headfont}{\bfseries}
+\renewcommand{\headfont}{\bfseries}
 
 % \sectionの後ろに"."を付ける．
 % http://tex.stackexchange.com/questions/24439/how-to-add-a-dot-after-the-section-number
@@ -415,6 +414,7 @@ if __name__ == '__main__':
 % 例：\usepackage{newtxtext,newtxmath}
 % 参考：http://d.hatena.ne.jp/yascentur/20111215/1323879218
 \newcommand{\vect}[1]{\mbox{\boldmath$#1$}}
+% \newcommand{\vect}[1]{\ensuremath{\vec{#1}}}
 
 % 行列の転置記号．T派，\mathrm{T}派，\top派など様々な流派がある．
 \newcommand{\tr}{\ensuremath{\mathrm{T}}}
