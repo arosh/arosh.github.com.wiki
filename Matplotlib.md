@@ -36,7 +36,7 @@ plt.show()
 
 正解
 
-```
+```python
 fig = plt.gcf()
 ax = plt.gca()
 ax.set_xticklabels(names)
@@ -47,7 +47,7 @@ plt.savefig('foo.pdf')
 
 まちがい
 
-```
+```python
 labels = ax.set_xticklabels(names, rotation=45)
 plt.tight_layout()
 plt.savefig('foo.pdf', bbox_extra_artists=labels, bbox_inches='tight')
