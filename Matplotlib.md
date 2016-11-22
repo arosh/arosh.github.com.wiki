@@ -17,7 +17,7 @@ MatplotlibやRが出力するデフォルトの箱ひげ図は，箱の1.5倍の
 
 日本の教科書で習うものに準拠する場合は`plt.boxplot(data, showmeans=True, whis='range')`などの設定が必要．
 
-v1.4から `whis=[2.5,97.5]` のような指定もできるようになった。
+v1.4から `whis=[2.5, 97.5]` のような指定もできるようになった。
 
 参考： http://stackoverflow.com/a/21998600
 
