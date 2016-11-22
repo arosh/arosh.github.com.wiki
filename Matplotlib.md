@@ -106,3 +106,25 @@ def DiscreteHist(count, xmin=None, xmax=None, figsize=(4, 3)):
         ys = ys[xmin:]
     pd.DataFrame({'x': xs, 'y': ys}).plot(x='x', y='y', kind='bar', facecolor='none', figsize=figsize, legend=False)
 ```
+
+### traceplot
+
+某本p.13の図のようなtraceplotを表示する。
+
+参考： http://statmodeling.hatenablog.com/entry/pystan-rstanbook-chap5-1
+
+```python
+from matplotlib import gridspec
+gs = gridspec.GridSpec(1, 2, width_ratios=[3, 1]) 
+ax1 = plt.subplot(gs[0])
+trace = ms[:,:,fit.sim['fnames_oi'].index('a')]
+for i in range(trace.shape[1]):
+    ax1.plot(trace[:,i], alpha=0.5, label='chain%d' % (i + 1))
+ax1.legend(loc='lower right')
+ax1.set_xlabel('iteration')
+ax1.set_ylabel('value')
+ax2 = plt.subplot(gs[1], sharey=ax1)
+for i in range(trace.shape[1]):
+    seaborn.kdeplot(trace[:,i], vertical=True, alpha=0.5, ax=ax2)
+plt.tight_layout()
+```
