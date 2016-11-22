@@ -4,6 +4,10 @@
 
 A4用紙に2段組の資料の場合は`figsize=(4, 3)`，A4用紙に1段組の資料の場合は`figsize=(8, 6)`がちょうど良いと思う．
 
+seabornを使う場合は `seaborn.set_context` も検討したほうが良い
+
+参考： https://nkmk.github.io/blog/python-seaborn-matplotlib/
+
 ### plt.gca()
 
 `plt.hoge` が使えなくて `ax.hoge` が必要となる場合がしばしばある．あまりお行儀が良いとは思えないのだが，`plt.gca()`で現在のaxisが取れる．
