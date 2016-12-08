@@ -89,3 +89,4 @@ http://samuraism.com/products/jetbrains/intellij-idea/quickstart/navigation
 
 * [IntelliJ IDEA クイックスタート | サムライズム](http://samuraism.com/products/jetbrains/intellij-idea/quickstart)
 * [Eclipseのアレ、IntelliJ IDEAでどうやんの？ - 日々常々](http://irof.hateblo.jp/entry/20121223/p1)
+* [忙しい人のためのIntelliJ IDEAショートカット集（´-`） - Qiita](http://qiita.com/yoppe/items/f7cbeb825c071691d3f2)
