@@ -85,7 +85,7 @@ func (io *Io) PrintLn(a ...interface{}) {
 		if i > 0 {
 			io.writer.WriteString(" ")
 		}
-		fmt.Fprintf(io.writer, "%v", v)
+		fmt.Fprint(io.writer, v)
 	}
 	io.writer.WriteString("\n")
 }
