@@ -83,11 +83,11 @@ func (io *Io) NextDouble() float64 {
 func (io *Io) PrintLn(a ...interface{}) {
 	for i, v := range a {
 		if i > 0 {
-			io.writer.WriteString(" ")
+			io.writer.WriteByte(' ')
 		}
 		fmt.Fprint(io.writer, v)
 	}
-	io.writer.WriteString("\n")
+	io.writer.WriteByte('\n')
 }
 
 func (io *Io) PrintfLn(format string, a ...interface{}) {
@@ -97,11 +97,11 @@ func (io *Io) PrintfLn(format string, a ...interface{}) {
 func (io *Io) PrintIntLn(a ...int) {
 	for i, v := range a {
 		if i > 0 {
-			io.writer.WriteString(" ")
+			io.writer.WriteByte(' ')
 		}
 		fmt.Fprint(io.writer, v)
 	}
-	io.writer.WriteString("\n")
+	io.writer.WriteByte('\n')
 }
 
 type UnionFind struct {
