@@ -28,6 +28,8 @@ https://dev.mysql.com/doc/refman/5.6/ja/innodb-parameters.html#sysvar_innodb_flu
 
 ### log_queries_not_using_indexes
 
+有効のほうが良さそう？
+
 https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_log_queries_not_using_indexes
 
 ### max_allowed_packet
