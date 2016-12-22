@@ -95,11 +95,15 @@ TRADITIONALは以下のものと同じ
 
 `TRADITIONAL,NO_AUTO_VALUE_ON_ZERO,ONLY_FULL_GROUP_BY` を指定すると，デフォルト値に`STRICT_ALL_TABLES`と`NO_AUTO_VALUE_ON_ZERO`を足したことになる。
 
-`NO_AUTO_VALUE_ON_ZERO`は付けないと不幸な呪いがかかる。
+`STRICT_ALL_TABLES`や`NO_AUTO_VALUE_ON_ZERO`は付けないと不幸な呪いがかかる。
+
+`PIPES_AS_CONCAT`はMySQLでも文字列結合に||を使えるようにするオプションで，これを付ける人もいる。
 
 http://www.songmu.jp/riji/archives/2013/05/mysqlsql-modetr.html
 
 http://gihyo.jp/dev/serial/01/mysql-road-construction-news/0018
+
+http://sakaik.hateblo.jp/entry/20100303/mysqlmode
 
 ### ISUCONで使っていた設定 (Cloud SQLで使えないものも含む)
 
