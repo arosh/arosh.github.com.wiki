@@ -3,6 +3,17 @@
 * https://github.com/kamipo/etcfiles/blob/master/etc/my.cnf
 * https://cloud.google.com/sql/docs/mysql-flags
 
+```
+[mysqld]
+character_set_server = utf8mb4
+innodb_lock_wait_timeout = 5
+log_queries_not_using_indexes
+long_query_time = 0.1
+lower_case_table_names = 1
+slow_query_log
+sql_mode = TRADITIONAL,NO_AUTO_VALUE_ON_ZERO,ONLY_FULL_GROUP_BY
+```
+
 ### character_set_server
 
 絵文字で泣きたくなければ`utf8mb4`
