@@ -21,7 +21,7 @@ https://cloud.google.com/sql/docs/mysql-flags#tips-file-per-table
 
 ### innodb_flush_log_at_trx_commit
 
-ISUCONでは0にしているやつ。
+0, 2, 1の順番で安全になり遅くなる。ISUCONでは0にしている。
 
 デフォルトは1だが，性能が気になってきたら2にするのは良いかもしれない。
 
