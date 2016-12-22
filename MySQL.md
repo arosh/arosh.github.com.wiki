@@ -21,9 +21,10 @@ https://cloud.google.com/sql/docs/mysql-flags#tips-file-per-table
 
 #### innodb_flush_log_at_trx_commit
 
-性能が気になってきたら2にするのは良いかもしれない。ISUCON以外で0にするのは…
+ISUCONでは0にしているやつ (https://github.com/arosh/arosh.github.com/wiki/ISUCON)。
+性能が気になってきたら2にするのは良いかもしれない。
 
-* https://github.com/arosh/arosh.github.com/wiki/ISUCON
+https://dev.mysql.com/doc/refman/5.6/ja/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit
 
 #### log_queries_not_using_indexes
 
