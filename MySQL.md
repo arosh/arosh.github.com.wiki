@@ -15,7 +15,7 @@ AppEngineはUTCなので設定しなくて良さそう
 
 MySQL 5.6.6からデフォルトで有効。
 
-Cloud SQLでは5.5より後のバージョンで有効。
+Cloud SQLでは5.5より後のバージョンではデフォルトで有効。
 
 https://cloud.google.com/sql/docs/mysql-flags#tips-file-per-table
 
