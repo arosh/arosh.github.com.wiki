@@ -6,12 +6,16 @@
 ```
 [mysqld]
 character_set_server = utf8mb4
-innodb_lock_wait_timeout = 5
-log_queries_not_using_indexes
-long_query_time = 0.1
 lower_case_table_names = 1
-slow_query_log
 sql_mode = TRADITIONAL,NO_AUTO_VALUE_ON_ZERO,ONLY_FULL_GROUP_BY
+
+## slow query log
+slow_query_log
+long_query_time = 0.1
+log_queries_not_using_indexes
+
+## innodb
+innodb_lock_wait_timeout = 5
 ```
 
 ### character_set_server
