@@ -26,6 +26,12 @@ ISUCONでは0にしているやつ (https://github.com/arosh/arosh.github.com/wi
 
 https://dev.mysql.com/doc/refman/5.6/ja/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit
 
+### innodb_large_prefix
+
+5.5と5.6では問題があったらしい。5.7では設定不要。
+
+http://qiita.com/seizans/items/b0e81c44e2b6909a2b32
+
 ### log_queries_not_using_indexes
 
 ぜひ有効にしよう
@@ -55,6 +61,27 @@ https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_slow
 https://dev.mysql.com/doc/refman/5.7/en/sql-mode.html
 
 5.7からのデフォルトは `ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION`
+
+### ISUCONで使っていた設定 (Cloud SQLで使えないものも含む)
+
+```
+innodb_file_format=Barracuda
+
+innodb_buffer_pool_size = 3G
+innodb_log_file_size = 512MB
+innodb_flush_log_at_trx_commit = 0
+innodb_flush_method=O_DIRECT
+
+innodb_buffer_pool_dump_at_shutdown = 1
+innodb_buffer_pool_load_at_startup = 1
+
+slow_query_log                = 1
+slow_query_log_file           = /var/lib/mysql/mysqld-slow.log
+long_query_time               = 0
+log-queries-not-using-indexes = 1
+```
+
+MySQL5.7では`innodb_file_format`のデフォルト値がBarracudaになっているなど，デフォルト値が良くなっている。
 
 ## 文字コード周り
 
