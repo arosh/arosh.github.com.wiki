@@ -31,6 +31,10 @@ https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_log_
 
 #### max_allowed_packet
 
+5.6のデフォルト値は4MBである。BLOBをMySQLに保存したりしていたら問題になるかもしれない。
+
+https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_max_allowed_packet
+
 #### lower_case_table_names
 
 1に設定すると，テーブル名を保存するときには小文字に変換するし，テーブル名を比較するときも大文字小文字を区別しない。
