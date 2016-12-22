@@ -87,6 +87,18 @@ https://dev.mysql.com/doc/refman/5.7/en/sql-mode.html
 
 5.7からのデフォルトは `ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION`
 
+http://dev.mysql.com/doc/refman/5.7/en/sql-mode.html#sqlmode_traditional
+
+TRADITIONALは以下のものと同じ
+
+`STRICT_TRANS_TABLES,STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION`
+
+`TRADITIONAL,NO_AUTO_VALUE_ON_ZERO,ONLY_FULL_GROUP_BY` を指定すると，デフォルト値に`STRICT_ALL_TABLES`と`NO_AUTO_VALUE_ON_ZERO`を足したことになる。
+
+http://www.songmu.jp/riji/archives/2013/05/mysqlsql-modetr.html
+
+http://gihyo.jp/dev/serial/01/mysql-road-construction-news/0018
+
 ### ISUCONで使っていた設定 (Cloud SQLで使えないものも含む)
 
 ```
