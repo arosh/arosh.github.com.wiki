@@ -95,6 +95,8 @@ TRADITIONALは以下のものと同じ
 
 `TRADITIONAL,NO_AUTO_VALUE_ON_ZERO,ONLY_FULL_GROUP_BY` を指定すると，デフォルト値に`STRICT_ALL_TABLES`と`NO_AUTO_VALUE_ON_ZERO`を足したことになる。
 
+`NO_AUTO_VALUE_ON_ZERO`は付けないと不幸な呪いがかかる。
+
 http://www.songmu.jp/riji/archives/2013/05/mysqlsql-modetr.html
 
 http://gihyo.jp/dev/serial/01/mysql-road-construction-news/0018
