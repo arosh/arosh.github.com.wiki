@@ -5,15 +5,35 @@
 
 #### character_set_server
 
-utf8mb4
+`utf8mb4`
 
+#### default_time_zone
 
+AppEngineはUTCなので設定しなくて良さそう
+
+#### innodb_file_per_table
+
+MySQL 5.6.6からデフォルトで有効。
+
+Cloud SQLでは5.5より後のバージョンで有効。
+
+https://cloud.google.com/sql/docs/mysql-flags#tips-file-per-table
 
 #### innodb_flush_log_at_trx_commit
 
 * https://github.com/arosh/arosh.github.com/wiki/ISUCON
 
-### sql_mode
+#### log_queries_not_using_indexes
+
+https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_log_queries_not_using_indexes
+
+#### lower_case_table_names
+
+1に設定すると，テーブル名を保存するときには小文字に変換するし，テーブル名を比較するときも大文字小文字を区別しない。
+
+https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_lower_case_table_names
+
+#### sql_mode
 
 https://dev.mysql.com/doc/refman/5.7/en/sql-mode.html
 
