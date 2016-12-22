@@ -27,6 +27,8 @@ https://cloud.google.com/sql/docs/mysql-flags#tips-file-per-table
 
 https://dev.mysql.com/doc/refman/5.6/ja/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit
 
+http://dba.stackexchange.com/questions/12611/is-it-safe-to-use-innodb-flush-log-at-trx-commit-2
+
 ### innodb_large_prefix
 
 5.5と5.6では問題があったらしい。5.7では設定不要。
