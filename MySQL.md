@@ -9,7 +9,7 @@
 
 ### default_time_zone
 
-AppEngineの中身はUTCなので，UTCに統一しておくとはまらずに済みそう。
+AppEngineの中身はUTCなので，UTCに統一しておくと面倒がなくて済みそう。
 
 ### innodb_file_per_table
 
