@@ -1,17 +1,17 @@
-### my.cnf
+## my.cnf
 
 * https://github.com/kamipo/etcfiles/blob/master/etc/my.cnf
 * https://cloud.google.com/sql/docs/mysql-flags
 
-#### character_set_server
+### character_set_server
 
 `utf8mb4`
 
-#### default_time_zone
+### default_time_zone
 
 AppEngineはUTCなので設定しなくて良さそう
 
-#### innodb_file_per_table
+### innodb_file_per_table
 
 MySQL 5.6.6からデフォルトで有効。
 
@@ -19,36 +19,36 @@ Cloud SQLでは5.5より後のバージョンで有効。
 
 https://cloud.google.com/sql/docs/mysql-flags#tips-file-per-table
 
-#### innodb_flush_log_at_trx_commit
+### innodb_flush_log_at_trx_commit
 
 ISUCONでは0にしているやつ (https://github.com/arosh/arosh.github.com/wiki/ISUCON)。
 性能が気になってきたら2にするのは良いかもしれない。
 
 https://dev.mysql.com/doc/refman/5.6/ja/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit
 
-#### log_queries_not_using_indexes
+### log_queries_not_using_indexes
 
 https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_log_queries_not_using_indexes
 
-#### max_allowed_packet
+### max_allowed_packet
 
 5.6のデフォルト値は4MBである。BLOBをMySQLに保存したりしていたら問題になるかもしれない。
 
 https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_max_allowed_packet
 
-#### lower_case_table_names
+### lower_case_table_names
 
 1に設定すると，テーブル名を保存するときには小文字に変換するし，テーブル名を比較するときも大文字小文字を区別しない。
 
 https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_lower_case_table_names
 
-#### sql_mode
+### sql_mode
 
 https://dev.mysql.com/doc/refman/5.7/en/sql-mode.html
 
 5.7からのデフォルトは `ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION`
 
-### 文字コード周り
+## 文字コード周り
 
 * http://kujira16.hateblo.jp/entry/2016/09/20/013903
 * http://stackoverflow.com/questions/24356090/difference-between-database-table-column-collation
