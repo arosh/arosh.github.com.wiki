@@ -28,7 +28,7 @@ https://dev.mysql.com/doc/refman/5.6/ja/innodb-parameters.html#sysvar_innodb_flu
 
 ### log_queries_not_using_indexes
 
-有効のほうが良さそう？
+ぜひ有効にしよう
 
 https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_log_queries_not_using_indexes
 
@@ -43,6 +43,12 @@ https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_max_
 1に設定すると，テーブル名を保存するときには小文字に変換するし，テーブル名を比較するときも大文字小文字を区別しない。
 
 https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_lower_case_table_names
+
+### slow_query_log
+
+ぜひ有効にしよう
+
+https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_slow_query_log
 
 ### sql_mode
 
