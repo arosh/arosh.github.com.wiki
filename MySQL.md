@@ -5,11 +5,11 @@
 
 ### character_set_server
 
-`utf8mb4`
+絵文字で泣きたくなければ`utf8mb4`
 
 ### default_time_zone
 
-AppEngineはUTCなので設定しなくて良さそう
+AppEngineの中身はUTCなので，UTCに統一しておくとはまらずに済みそう。
 
 ### innodb_file_per_table
 
