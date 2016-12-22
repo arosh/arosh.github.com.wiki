@@ -46,7 +46,7 @@ http://dba.stackexchange.com/questions/12611/is-it-safe-to-use-innodb-flush-log-
 
 ### innodb_large_prefix
 
-5.5と5.6では問題があったらしい。5.7では設定不要。
+5.5と5.6では有効にしないと問題があったらしい。5.7では設定不要。
 
 http://qiita.com/seizans/items/b0e81c44e2b6909a2b32
 
