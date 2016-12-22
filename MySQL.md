@@ -59,6 +59,16 @@ https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_long
 
 https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_max_allowed_packet
 
+### query_cache_type
+
+MySQL 5.7でデフォルト値が0 (クエリキャッシュ不使用) に変わった。
+
+クエリキャッシュを使うことによるオーバーヘッドが無視できないらしい。
+
+https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_query_cache_type
+
+http://downloads.mysql.com/presentations/20151208_02_MySQL_Tuning_for_Beginners.pdf
+
 ### lower_case_table_names
 
 1に設定すると，テーブル名を保存するときには小文字に変換するし，テーブル名を比較するときも大文字小文字を区別しない。
