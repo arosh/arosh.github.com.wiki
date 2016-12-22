@@ -38,6 +38,12 @@ http://qiita.com/seizans/items/b0e81c44e2b6909a2b32
 
 https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_log_queries_not_using_indexes
 
+### long_query_time
+
+デフォルト値が10秒と微妙な値なので，0.1くらいにしておけば良さそう。
+
+https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_long_query_time
+
 ### max_allowed_packet
 
 5.6のデフォルト値は4MBである。BLOBをMySQLに保存したりしていたら問題になるかもしれない。
