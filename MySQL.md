@@ -32,6 +32,12 @@ https://dev.mysql.com/doc/refman/5.6/ja/innodb-parameters.html#sysvar_innodb_flu
 
 http://qiita.com/seizans/items/b0e81c44e2b6909a2b32
 
+### innodb_lock_wait_timeout
+
+デフォルト値が50秒と微妙な値なので，5くらいにしておけば良さそう。
+
+https://dev.mysql.com/doc/refman/5.6/ja/innodb-parameters.html#sysvar_innodb_lock_wait_timeout
+
 ### log_queries_not_using_indexes
 
 ぜひ有効にしよう
