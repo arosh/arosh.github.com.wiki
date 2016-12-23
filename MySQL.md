@@ -4,6 +4,7 @@
 * https://cloud.google.com/sql/docs/mysql-flags
 * http://blog.father.gedow.net/2016/05/23/amazon-aurora-parameter/
 * https://yakst.com/ja/posts/200
+* http://d.hatena.ne.jp/hiroi10/20151210/1449731029
 
 ```
 [mysqld]
