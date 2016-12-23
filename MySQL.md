@@ -150,6 +150,8 @@ MySQL5.7では`innodb_file_format`のデフォルト値がBarracudaになって�
 * innodb_buffer_pool_size (なるべくたくさん)
 * innodb_log_file_size (512MBという魔法のパラメータがよく使われる)
 * collation_server (← utf8mb4_binにしても良いかもしれないけどスキーマ定義時に設定したほうが良いかも？ ISUCONではそうしてる)
+* max_connections
+* skip_name_resolve
 
 ## 文字コード周り
 
