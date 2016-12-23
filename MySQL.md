@@ -2,6 +2,8 @@
 
 * https://github.com/kamipo/etcfiles/blob/master/etc/my.cnf
 * https://cloud.google.com/sql/docs/mysql-flags
+* http://blog.father.gedow.net/2016/05/23/amazon-aurora-parameter/
+* https://yakst.com/ja/posts/200
 
 ```
 [mysqld]
@@ -140,6 +142,13 @@ log-queries-not-using-indexes = 1
 ```
 
 MySQL5.7では`innodb_file_format`のデフォルト値がBarracudaになっているなど，デフォルト値が良くなっている。
+
+### Cloud SQLで設定できない項目
+
+* innodb_file_format (5.7からBarracudaがデフォルト)
+* innodb_buffer_pool_size (なるべくたくさん)
+* innodb_log_file_size (512MBという魔法のパラメータがよく使われる)
+* collation_server (← utf8mb4_binにしても良いかもしれないけどスキーマ定義時に設定したほうが良いかも？ ISUCONではそうしてる)
 
 ## 文字コード周り
 
