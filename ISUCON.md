@@ -41,6 +41,8 @@ MeilheldというWebサーバを使うと若干スコアが向上した
 
 ## Nginx
 
+http://imoz.jp/note/isucon7-prep.html
+
 ```nginx
 # http://kazeburo.hatenablog.com/entry/2014/10/14/170129
 # https://github.com/TechEmpower/FrameworkBenchmarks/blob/master/frameworks/Python/bottle/nginx.conf
