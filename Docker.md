@@ -8,7 +8,7 @@ https://github.com/docker/machine/issues/630#issuecomment-76235930
 
 VMWare Fusionの場合は `docker run -p ...` で指定してもlocalhostに生えるわけではないので…
 
-`docker-machine ssh default -fN -L8080:localhost:8080`
+`docker-machine ssh default -N -L8080:localhost:8080`
 
 ## docker run一覧
 
