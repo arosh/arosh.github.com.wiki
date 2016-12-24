@@ -38,3 +38,45 @@ https://github.com/TechEmpower/FrameworkBenchmarks/blob/master/frameworks/Python
 http://meinheld.org/
 
 MeilheldというWebサーバを使うと若干スコアが向上した
+
+## Nginx
+
+```nginx
+# http://kazeburo.hatenablog.com/entry/2014/10/14/170129
+# https://github.com/TechEmpower/FrameworkBenchmarks/blob/master/frameworks/Python/bottle/nginx.conf
+# http://docs.gunicorn.org/en/stable/deploy.html
+# https://speakerdeck.com/cubicdaiya/nginxfalsepahuomansutiyuningu
+events {
+  worker_connections 10240;
+  accept_mutex_delay 100ms;
+}
+
+http {
+  include mime.types;
+  default_type  application/octet-stream;
+
+  log_format with_time '$remote_addr - $remote_user [$time_local] '
+                       '"$request" $status $body_bytes_sent '
+                       '"$http_referer" "$http_user_agent" $request_time';
+  # access_log  off;
+  access_log /var/log/nginx/access.log with_time;
+
+  sendfile on;
+  open_file_cache max=100 inactive=20s;
+  tcp_nopush on;
+  keepalive_timeout 65;
+
+  upstream app {
+    server unix:/dev/shm/app.sock;
+  }
+
+  server {
+    location / {
+      proxy_pass http://app;
+    }
+    location ~ ^/(css|fonts|js)/ {
+      root /home/isucon/webapp/static;
+    }
+  }
+}
+```
