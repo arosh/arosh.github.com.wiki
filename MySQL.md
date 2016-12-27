@@ -157,3 +157,7 @@ MySQL5.7では`innodb_file_format`のデフォルト値がBarracudaになって�
 
 * http://kujira16.hateblo.jp/entry/2016/09/20/013903
 * http://stackoverflow.com/questions/24356090/difference-between-database-table-column-collation
+
+## Python
+
+まともにメンテナンスされているように見えるのは [mysql-connector-python](https://github.com/mysql/mysql-connector-python) と [PyMySQL](https://github.com/PyMySQL/PyMySQL) だけ。Anacondaで検索して出てくるのも，この2つ。
