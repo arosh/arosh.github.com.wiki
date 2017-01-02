@@ -433,7 +433,6 @@ if __name__ == '__main__':
 % 例：\usepackage{newtxtext,newtxmath}
 % 参考：http://d.hatena.ne.jp/yascentur/20111215/1323879218
 \newcommand{\vect}[1]{\mbox{\boldmath$#1$}}
-% \newcommand{\vect}[1]{\ensuremath{\vec{#1}}}
 
 % 行列の転置記号。T派，\mathrm{T}派，\top派など様々な流派がある
 \newcommand{\tr}{\ensuremath{\mathrm{T}}}
