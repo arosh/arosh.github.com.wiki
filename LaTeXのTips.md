@@ -417,7 +417,7 @@ if __name__ == '__main__':
 \newcommand{\reffig}[1]{図~\ref{#1}}
 \newcommand{\reftab}[1]{表~\ref{#1}}
 
-% n-gramのnを数式フォントにするかどうかで揉めたら変える．
+% n-gramのnを数式フォントにするかどうかで揉めたら変える
 % \mboxは途中で改行を入れないためのコマンド
 % \newcommand{\ngram}{\mbox{$n$-gram}}
 
@@ -428,21 +428,24 @@ if __name__ == '__main__':
 
 % ベクトルなどの太字に何を使うべきかで揉めたら変える
 % bmパッケージの\bm{x}だと，Times系フォントを使うように設定していても，
-% なぜかフォントがComputer Modernになるので，\boldmathで太字にする．
-% \boldmathを使ってもmathptmxパッケージだとなぜか太字にならないのでnewtxパッケージを使う．
+% なぜかフォントがComputer Modernになるので，\boldmathで太字にする
+% \boldmathを使ってもmathptmxパッケージだとなぜか太字にならないのでnewtxパッケージを使う
 % 例：\usepackage{newtxtext,newtxmath}
 % 参考：http://d.hatena.ne.jp/yascentur/20111215/1323879218
 \newcommand{\vect}[1]{\mbox{\boldmath$#1$}}
 % \newcommand{\vect}[1]{\ensuremath{\vec{#1}}}
 
-% 行列の転置記号．T派，\mathrm{T}派，\top派など様々な流派がある．
+% 行列の転置記号。T派，\mathrm{T}派，\top派など様々な流派がある
 \newcommand{\tr}{\ensuremath{\mathrm{T}}}
 
 % 偏微分記号で揉めたら変える
 \newcommand{\pdiff}[1]{\ensuremath{\frac{\partial}{\partial#1}}}
 
-% \eq{y=f(x)}と書くことで簡単に数式を書けるようにする
+% \eq{y=f(x)}と書くことで簡単に数式を書ける
 \newcommand{\eq}[1]{\begin{equation}\begin{aligned}#1\end{aligned}\end{equation}}
+
+% 期待値。イタリックはイマイチなので\mathbfにしている
+\newcommand{\expect}{\ensuremath{\mathbf{E}}}
 
 % \subcaptionコマンドを使えるようにする
 \usepackage{subcaption}
@@ -462,12 +465,13 @@ if __name__ == '__main__':
   \end{figure}
 }
 % 使い方 \simplesubfigure{ファイル名}{キャプション}
-% 0.49\textwidthのところを0.5\textwidthにすると収まらない
+% figure*環境で使う。
+% 0.5\textwidthだと収まらないこともある。
 % http://www.latex-cmd.com/fig_tab/alignment.html
 \newcommand{\simplesubfigure}[2]{
-  \begin{minipage}{0.49\textwidth}
+  \begin{minipage}{0.5\textwidth}
   \centering
-  \includegraphics[width=\textwidth]{#1}
+  \includegraphics[width=\columnwidth]{#1}
   \subcaption{#2}
   \end{minipage}
 }
