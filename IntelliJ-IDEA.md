@@ -21,7 +21,11 @@
 
 ショートカットを忘れたときには，思いつくキーワードで検索してみるとショートカットが表示される．
 
-### カッコとかセミコロンを完成させて次の行へ Shift+Cmd+Enter
+### アクションだけ検索 Cmd+Shift+A
+
+Shift → Shift よりも探しやすい
+
+### カッコとかセミコロンを完成させて次の行へ Cmd+Shift+Enter
 
 "Complete Current Statement"で検索
 
