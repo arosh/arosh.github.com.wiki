@@ -66,9 +66,9 @@ hoge~~~
 
 `<` `>` `|` を入力するのに必要。
 
-[LaTeX の「アレなデフォルト」 傾向と対策 \- Qiita](http://qiita.com/zr_tex8r/items/297154ca924749e62471#%E3%81%9D%E3%81%AE5ot1%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%8C%E3%82%A2%E3%83%AC)
+英文の本文のフォントがComputer Modernならlmodernパッケージも利用したほうがよい。
 
-ビットマップフォントになってしまうらしい？ ので `\usepackage{lmodern}` したほうが良いらしい。
+[LaTeX の「アレなデフォルト」 傾向と対策 \- Qiita](http://qiita.com/zr_tex8r/items/297154ca924749e62471#%E3%81%9D%E3%81%AE5ot1%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%8C%E3%82%A2%E3%83%AC)
 
 [TeXについてのまとめ \| TipsZone](http://tipszone.jp/20111019_tex/)
 
