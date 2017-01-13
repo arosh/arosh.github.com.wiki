@@ -69,7 +69,8 @@ hoge~~~
 [Special LaTeX characters | TeXblog](http://texblog.net/latex-archive/uncategorized/symbols/)
 
 
-ビットマップ
+ビットマップフォントになってしまうらしい？ ので `\usepackage{lmodern}` したほうが良いらしい。
+
 [TeXについてのまとめ \| TipsZone](http://tipszone.jp/20111019_tex/)
 
 #### tabularx
