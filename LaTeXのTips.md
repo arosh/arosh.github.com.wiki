@@ -18,7 +18,7 @@
 
 #### latexsym
 
-□とか△とかを入力するために導入したが，無くてもできるかもしれない。
+□とか△とかの一部の記号を入力するために必要
 
 [数学記号 [物理のかぎしっぽ]](http://hooktail.sub.jp/tex/symbol/mathsymbols.html)
 
@@ -67,6 +67,10 @@ hoge~~~
 パイプ文字などを表示するのに使った．副作用などは不明．
 
 [Special LaTeX characters | TeXblog](http://texblog.net/latex-archive/uncategorized/symbols/)
+
+
+ビットマップ
+[TeXについてのまとめ \| TipsZone](http://tipszone.jp/20111019_tex/)
 
 #### tabularx
 
