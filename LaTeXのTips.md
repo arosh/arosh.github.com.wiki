@@ -64,10 +64,9 @@ hoge~~~
 
 #### fontenc
 
-パイプ文字などを表示するのに使った．副作用などは不明．
+`<` `>` `|` を入力するのに必要。
 
-[Special LaTeX characters | TeXblog](http://texblog.net/latex-archive/uncategorized/symbols/)
-
+[LaTeX の「アレなデフォルト」 傾向と対策 \- Qiita](http://qiita.com/zr_tex8r/items/297154ca924749e62471#%E3%81%9D%E3%81%AE5ot1%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%8C%E3%82%A2%E3%83%AC)
 
 ビットマップフォントになってしまうらしい？ ので `\usepackage{lmodern}` したほうが良いらしい。
 
