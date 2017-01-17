@@ -470,7 +470,7 @@ floatを使わないほうが簡単かもしれない。
 \usepackage{subcaption}
 % subcaptionを導入すると「図 1:F値としきい値の関係」のように
 % 区切りがコロンになるので，それを補正
-\captionsetup{labelsep=quad}
+\captionsetup{labelsep=quad,font=small}
 
 % 図の挿入を簡単にする
 % 使い方 \simplefigure[位置指定]{ファイル名}{キャプション}{ラベル}
