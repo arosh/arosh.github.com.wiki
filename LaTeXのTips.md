@@ -323,7 +323,7 @@ if __name__ == '__main__':
 \end{lstlisting}
 ```
 
-実はfancyvrbパッケージのVerbatimでも結構良さげにできる。日本語を入力するならこっちの方が適切かも。
+実はfancyvrbパッケージのVerbatimでも結構良さげにできる。日本語を入力するならこっちの方が簡単かも。
 
 ```
 \begin{figure}[h]
@@ -336,6 +336,22 @@ if __name__ == '__main__':
 \end{Verbatim}
 \caption{\var{summary(x)}の実行結果}
 \end{figure}
+```
+
+#### 図に枠をつける
+
+`\fbox{\includegraphics{foo.pdf}}`
+
+#### float + here の代わりに center + captionof
+
+floatを使わないほうが簡単かもしれない。
+
+```
+\begin{center}
+\fbox{\includegraphics{foo.pdf}}
+\captionof{figure}{fig:foo}
+\label{ラベルです}
+\end{center}
 ```
 
 ### オレオレスタイルシート
