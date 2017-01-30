@@ -2,11 +2,11 @@
 package main
 
 import (
-	"bufio"
-	"fmt"
-	"os"
-	"strconv"
-	"strings"
+"bufio"
+"fmt"
+"os"
+"strconv"
+"strings"
 )
 
 type Io struct {
@@ -81,27 +81,90 @@ func (io *Io) NextDouble() float64 {
 }
 
 func (io *Io) PrintLn(a ...interface{}) {
-	for i, v := range a {
-		if i > 0 {
-			io.writer.WriteByte(' ')
-		}
-		fmt.Fprint(io.writer, v)
-	}
-	io.writer.WriteByte('\n')
+	fmt.Fprintln(io.writer, a...)
 }
 
-func (io *Io) PrintfLn(format string, a ...interface{}) {
-	fmt.Fprintf(io.writer, format + "\n", a...)
+func (io *Io) Printf(format string, a ...interface{}) {
+	fmt.Fprintf(io.writer, format, a...)
 }
 
-func (io *Io) PrintIntLn(a ...int) {
-	for i, v := range a {
-		if i > 0 {
-			io.writer.WriteByte(' ')
-		}
-		fmt.Fprint(io.writer, v)
+func (io *Io) PrintIntLn(a []int) {
+	b := []interface{}{}
+	for _, x := range a {
+		b = append(b, x)
 	}
-	io.writer.WriteByte('\n')
+	io.PrintLn(b...)
+}
+
+func (io *Io) PrintStringLn(a []string) {
+	b := []interface{}{}
+	for _, x := range a {
+		b = append(b, x)
+	}
+	io.PrintLn(b...)
+}
+
+func Log(name string, value interface{}) {
+	fmt.Fprintf(os.Stderr, "%s=%+v\n", name, value)
+}
+
+type StringStack struct {
+	container []string
+}
+
+func NewStringStack() *StringStack {
+	return &StringStack{
+		container: make([]string, 0),
+	}
+}
+
+func (s *StringStack) Push(value string) {
+	s.container = append(s.container, value)
+}
+
+func (s *StringStack) Pop() string {
+	if s.Size() == 0 {
+		panic("StringStack is empty")
+	}
+	x := s.container[len(s.container) - 1]
+	s.container = s.container[:len(s.container) - 1]
+	return x
+}
+
+func (s *StringStack) Size() int {
+	return len(s.container)
+}
+
+type IntQueue struct {
+	container []int
+	head      int
+	tail      int
+}
+
+func NewIntQueue() *IntQueue {
+	return &IntQueue{
+		container: make([]int, 0),
+		head: 0,
+		tail: 0,
+	}
+}
+
+func (q *IntQueue) Push(value int) {
+	q.container = append(q.container, value)
+	q.tail++
+}
+
+func (q *IntQueue) Shift() int {
+	if q.IsEmpty() {
+		panic(fmt.Errorf("IntQueue is empty"))
+	}
+	ret := q.container[q.head]
+	q.head++
+	return ret
+}
+
+func (q *IntQueue) IsEmpty() bool {
+	return q.head >= q.tail
 }
 
 type UnionFind struct {
@@ -148,36 +211,31 @@ func (u *UnionFind) merge(x, y int) {
 	}
 }
 
-type Tuple2 struct {
-	first, second int
+func intFill(a []int, value int) {
+	for i := 0; i < len(a); i++ {
+		a[i] = value
+	}
+}
+
+func intMax(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func intMin(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
 }
 
 func main() {
 	io := NewIo()
 	defer io.Flush()
-	N, K, L := io.NextInt(), io.NextInt(), io.NextInt()
-	ar := NewUnionFind(N)
-	for i := 0; i < K; i++ {
-		p, q := io.NextInt(), io.NextInt()
-		p--
-		q--
-		ar.merge(p, q)
-	}
-	br := NewUnionFind(N)
-	for i := 0; i < L; i++ {
-		p, q := io.NextInt(), io.NextInt()
-		p--
-		q--
-		br.merge(p, q)
-	}
-	c := make(map[Tuple2]int)
-	for i := 0; i < N; i++ {
-		c[Tuple2{ar.root(i), br.root(i)}]++
-	}
-	ans := make([]int, N)
-	for i := 0; i < N; i++ {
-		ans[i] = c[Tuple2{ar.root(i), br.root(i)}]
-	}
-	io.PrintIntLn(ans...)
+	a := io.NextInt()
+	b := io.NextInt()
+	io.PrintLn(a + b)
 }
 ```
