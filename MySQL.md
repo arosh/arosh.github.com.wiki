@@ -79,7 +79,7 @@ https://dev.mysql.com/doc/refman/5.6/ja/server-system-variables.html#sysvar_max_
 
 ### query_cache_type
 
-MySQL 5.7でデフォルト値が0 (クエリキャッシュ不使用) に変わった。
+MySQL 5.6.8でデフォルト値が0 (クエリキャッシュ不使用) に変わった。
 
 クエリキャッシュを使うことによるオーバーヘッドが無視できないらしい。
 
