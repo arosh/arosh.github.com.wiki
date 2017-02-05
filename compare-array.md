@@ -1,4 +1,4 @@
-[https://github.com/golang/go/blob/b53f0f8c96a46b3cce0f1073787b74dd23f57a80/src/runtime/noasm.go#L38:title]
+https://github.com/golang/go/blob/b53f0f8c96a46b3cce0f1073787b74dd23f57a80/src/runtime/noasm.go#L38
 
 ```go
 func bytes_Compare(s1, s2 []byte) int {
@@ -29,7 +29,7 @@ samebytes:
 }
 ```
 
-[https://cpprefjp.github.io/reference/algorithm/lexicographical_compare.html:title]
+https://cpprefjp.github.io/reference/algorithm/lexicographical_compare.html
 
 ```cpp
 for ( ; first1 != last1 && first2 != last2 ; ++first1, ++first2) {
