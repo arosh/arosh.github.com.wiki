@@ -1,0 +1,22 @@
+## conda で venv を使いたい
+
+conda ではインストールした Python で venv を使っても pip がインストールされないらしい？
+
+そのため，仮想環境を構築後の pip のセットアップスクリプトが動作せず問題が起こる。
+
+これを回避するためには，pip なしで仮想環境を構築し，あとから pip をインストールすればよい
+
+```
+$ python -m venv venv --without-pip
+$ source venv/bin/activate
+$ wget https://bootstrap.pypa.io/get-pip.py
+$ python get-pip.py
+```
+
+## condaで pypi のパッケージを使いたい
+
+準備として `conda upgrade conda-build` を実行する。
+
+`conda skeleton pypi PACKAGE` としてから `conda build PACKAGE` すればよい。
+
+https://gist.github.com/aphlysia/d5fcee79ff81b8272faf
