@@ -20,3 +20,21 @@ $ python get-pip.py
 `conda skeleton pypi PACKAGE` としてから `conda build PACKAGE` すればよい。
 
 https://gist.github.com/aphlysia/d5fcee79ff81b8272faf
+
+## leveldbのインストール
+
+```
+conda install -c conda-forge python-leveldb
+```
+
+## 環境の作成
+
+```
+conda create --name NAME python=VERSION PACKAGES...
+```
+
+## 環境の削除
+
+```
+conda remove --name NAME --all
+```
