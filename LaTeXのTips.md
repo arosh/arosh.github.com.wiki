@@ -375,7 +375,11 @@ algorithm環境のためにalgorithmパッケージを使う必要がある。
 algorithmicの進化版であるalgorithmicxのレイアウトパッケージであるalgpseudocodeを使うと自動的にalgorithmicxが使われる。
 
 ```latex
-\usepackage{algorithm,algpseudocode}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+%\algrenewcommand\algorithmicdo{}
+%\algrenewcommand\algorithmicthen{}
+
 \begin{algorithm}
     \caption{Euclid’s algorithm}
     \label{euclid}
