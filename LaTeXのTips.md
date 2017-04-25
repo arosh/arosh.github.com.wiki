@@ -475,10 +475,10 @@ floatを使わないほうが簡単かもしれない。
 % 位置指定のデフォルトは [tbp] (http://tex.stackexchange.com/questions/172782)
 \newcommand{\simplefigure}[4][tbp]{
   \begin{figure}[#1]
-  \centering
-  \includegraphics[width=\columnwidth]{#2}
-  \caption{#3}
-  \label{#4}
+    \centering
+    \includegraphics[width=\columnwidth]{#2}
+    \caption{#3}
+    \label{#4}
   \end{figure}
 }
 % 使い方 \simplesubfigure{ファイル名}{キャプション}
@@ -489,11 +489,11 @@ floatを使わないほうが簡単かもしれない。
   }
 }
 \newcommand{\simplesubfigurespace}[3]{
-\begin{figure*}[tbp]
-\centering
-#3
-\caption{#1}
-\label{#2}
-\end{figure*}
+  \begin{figure*}[tbp]
+    \centering
+    #3
+    \caption{#1}
+    \label{#2}
+  \end{figure*}
 }
 ```
