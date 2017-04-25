@@ -402,6 +402,10 @@ algorithmicの進化版であるalgorithmicxのレイアウトパッケージで
 * reference algorithm · PMOB/study-tex Wiki https://github.com/PMOB/study-tex/wiki/reference-algorithm
 * 現代的LaTeXコードのすすめ https://prml.main.ist.hokudai.ac.jp/~ryo/contents/textech2016/textech.pdf
 
+### 集合演算
+
+https://proofwiki.org/wiki/Symbols:Set_Operations_and_Relations
+
 ## オレオレスタイルシート
 
 ```latex
