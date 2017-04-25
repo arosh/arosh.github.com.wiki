@@ -346,7 +346,7 @@ if __name__ == '__main__':
 
 floatを使わないほうが簡単かもしれない。
 
-```
+```latex
 \begin{center}
 \fbox{\includegraphics{foo.pdf}}
 \captionof{figure}{fig:foo}
