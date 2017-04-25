@@ -96,6 +96,12 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 
 `align`環境の前に空行を入れると空白が目立ちすぎるので，空白を入れてはならないという罠が存在する．
 
+数式を左揃えにするときには `fleqn` というオプションを指定する。
+
+### amsfonts
+
+実数とかを表すときの `\mathbb{R}` に必要
+
 ## テクニック
 
 ### \maketitleで日付が不要な場合
@@ -364,6 +370,25 @@ floatを使わないほうが簡単かもしれない。
 ### leftarrow, rightarrow
 
 それぞれ `\gets`, `\to` のほうがよい
+
+### 参照された数式にのみ番号を付ける
+
+```latex
+% http://tex.stackexchange.com/questions/4728/how-do-i-number-equations-only-if-they-are-referred-to-in-the-text
+\usepackage{autonum}
+```
+
+### subfigパッケージ
+
+学会のテンプレートを使うときは `caption=false` というオプションを付けたほうがよい。そうしないとcaptionパッケージに上書きされてしまう。
+
+キャプションの上下の余白を減らしたいときには以下のオプションも有用かも
+
+```latex
+% ftp://ctan.tug.org/tex-archive/macros/latex/contrib/subfig/subfig.pdf
+% 逼迫してきたらオプションに captionskip=0pt,farskip=0pt を追加する
+\usepackage[caption=false,captionskip=0pt,farskip=0pt]{subfig}
+```
 
 ## オレオレスタイルシート
 
