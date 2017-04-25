@@ -443,8 +443,8 @@ floatを使わないほうが簡単かもしれない。
 
 \usepackage{amsmath}
 % argmax, argminのargとmax/minの間に空白を入れるかどうかで揉めたら変える
-\DeclareMathOperator*{\argmax}{argmax}
-\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
 
 % ベクトルなどの太字に何を使うべきかで揉めたら変える
 % bmパッケージの\bm{x}だと，Times系フォントを使うように設定していても，
@@ -464,13 +464,11 @@ floatを使わないほうが簡単かもしれない。
 \newcommand{\eq}[1]{\begin{equation}\begin{aligned}#1\end{aligned}\end{equation}}
 
 % 期待値。イタリックはイマイチなので\mathbfにしている
-\newcommand{\expect}{\ensuremath{\mathbf{E}}}
+\newcommand{\E}{\ensuremath{\mathbf{E}}}
+\newcommand{\Var}{\ensuremath{\mathbf{Var}}}
 
-% \subcaptionコマンドを使えるようにする
-\usepackage{subcaption}
-% subcaptionを導入すると「図 1:F値としきい値の関係」のように
-% 区切りがコロンになるので，それを補正
-\captionsetup{labelsep=quad,font=small}
+% \subfloatコマンドを使えるようにする
+\usepackage[caption=false]{subfig}
 
 % 図の挿入を簡単にする
 % 使い方 \simplefigure[位置指定]{ファイル名}{キャプション}{ラベル}
@@ -484,14 +482,18 @@ floatを使わないほうが簡単かもしれない。
   \end{figure}
 }
 % 使い方 \simplesubfigure{ファイル名}{キャプション}
-% figure*環境で使う。
-% 0.5\textwidthだと収まらないこともある。
-% http://www.latex-cmd.com/fig_tab/alignment.html
+% http://qiita.com/nida_001/items/6cc78d12238281d34cab
 \newcommand{\simplesubfigure}[2]{
-  \begin{minipage}{0.5\textwidth}
-  \centering
-  \includegraphics[width=\columnwidth]{#1}
-  \subcaption{#2}
-  \end{minipage}
+  \subfloat[#2]{
+    \includegraphics[width=0.48\textwidth]{#1}
+  }
+}
+\newcommand{\simplesubfigurespace}[3]{
+\begin{figure*}[tbp]
+\centering
+#3
+\caption{#1}
+\label{#2}
+\end{figure*}
 }
 ```
