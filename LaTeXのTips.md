@@ -117,7 +117,7 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 \usepackage[top=25.4truemm,bottom=25.4truemm,left=19.05truemm,right=19.05truemm]{geometry}
 ```
 
-#### 数式中のハイフンをマイナスより短くする
+### 数式中のハイフンをマイナスより短くする
 
 ``$tf\mathchar`-idf$``
 
@@ -125,17 +125,17 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 
 そもそも`$mathrm{TF-IDF}$`とするべきでは？という疑問はある。
 
-#### 図をその場に出したい
+### 図をその場に出したい
 
 `[!h]`を使ってもダメで，どうしてもその場に出したい場合は`\usepackage{here}`して`[H]`すると，その場に出る。ただし，順番が入れ替わったりするリスクがあるので，使うなら全部に使うと決めておいたほうが良いかもしれないが，そうすると組版のセンスが悪い感じの仕上がりになる。
 
-#### 文中で (ソースコードの) 変数を区別しやすくしたい
+### 文中で (ソースコードの) 変数を区別しやすくしたい
 
 `\verb#ptr#`と`\texttt{ptr}`のどっちが良いのだろう…
 
 `\newcommand{\var}` するべきかもしれない
 
-#### 複数の数式を=で揃える
+### 複数の数式を=で揃える
 
 `eqnarray`を使うのが普通だと思っていたけど，そうでもないらしい。
 
@@ -147,15 +147,15 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 
 [数式:align 環境: LaTeX](http://www.biwako.shiga-u.ac.jp/sensei/kumazawa/tex/form019.html)
 
-#### ここで，(諸事情により式番号を付けなければならない数式) となり，〜
+### ここで，(諸事情により式番号を付けなければならない数式) となり，〜
 
 改行後の文 (ここでは「となり」から始まる文) は`\noindent`しないとキモい。
 
-#### (数字)節で述べる
+### (数字)節で述べる
 
 `section`内で`\label`を付けて`\ref`する。
 
-#### 文献番号
+### 文献番号
 
 `~\cite`しないと禁則処理の問題が起こる。
 
@@ -163,7 +163,7 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 
 [文献引用 - TeX Wiki](http://oku.edu.mie-u.ac.jp/~okumura/texwiki/?%E6%96%87%E7%8C%AE%E5%BC%95%E7%94%A8)
 
-#### ハイフンに関する諸々
+### ハイフンに関する諸々
 
 `$n$-gram`のようにハイフンを途中に含む単語が行末に来そうなときに，ハイフンで行が切れるとダサいと感じる人も少なくない。そういうときは`\mbox{$n$-gram}`とすると改行が抑制される。よく使う単語なら`\newcommand`しても良いだろう。
 
@@ -171,7 +171,7 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 
 [LaTeXに関する色々](http://www.eng.kagawa-u.ac.jp/~haruna/memo/TeX/TeXtips.html)
 
-#### 図を2段組
+### 図を2段組
 
 ↓`subcaption`を使うべきです (`subfigure`は時代遅れ)
 
@@ -194,13 +194,13 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 \end{figure}
 ```
 
-#### 表の項目内で改行
+### 表の項目内で改行
 
-##### `\shortstack`による方法
+#### `\shortstack`による方法
 
 `\shortstack{電動機負荷電流 \\ $I_m(A)$}`
 
-##### `\newline`による方法
+#### `\newline`による方法
 
 p以外のlcrを使うと`\newline`が効かないので注意
 
@@ -217,7 +217,7 @@ hoge \newline hoge hoge hoge & fuga fuga fuga fuga
 1. 明示的な改行をあきらめる (`\begin{tabular}{p{3cm}p{4cm}}`のように指定すると，固定幅で自動的に改行される)
 2. セル結合をあきらめる (`cmidrule{2-3}`などと組み合わせて誤魔化す？)
 
-#### 2段組の中で図表だけ1段組
+### 2段組の中で図表だけ1段組
 
 ```latex
 \begin{figure*}
@@ -245,7 +245,7 @@ hoge \newline hoge hoge hoge & fuga fuga fuga fuga
 
 http://tex.stackexchange.com/questions/30985/displaying-a-wide-figure-in-a-two-column-document
 
-#### ImageMagick
+### ImageMagick
 
 MatplotlibでLaTeX用に出力したPDFをPowerPointなどに貼り付けたいときはImageMagickを使うと簡単だが，Windows版ではGhostScriptにパスを通す必要がある．
 
@@ -256,11 +256,11 @@ convert -density 400 a.pdf a.png
 
 スライド向けの図を作るときには`figsize=(4,3)`にしておくことを勧める．`figsize=(8,6)`では文字が小さくなりすぎて，スライド向きではない．
 
-#### 論文誌名，国際会議名の略称
+### 論文誌名，国際会議名の略称
 
 フルネーム + abbr でググると見つかる．
 
-#### 縦書きのrensuji
+### 縦書きのrensuji
 
 縦書き用のスタイルファイルであるtarticleでは，`\rensuji`というコマンドが定義されている．`\rensuji{A}\rensuji{B}...`みたいなのを繰り返したいときは，以下のようにすればよい．
 
@@ -273,7 +273,7 @@ convert -density 400 a.pdf a.png
 \makeatother
 ```
 
-#### パーセント記号
+### パーセント記号
 
 `%`はコメントを表すが，次の行の先頭部分にあるスペースも無視する．`\newcommand`が長くなる場合に，行末に`%`が置いてある理由はこれ．
 
@@ -288,11 +288,7 @@ convert -density 400 a.pdf a.png
 
 http://www.yamamo10.jp/yamamoto/comp/latex/make_doc/basic/index.php#BASIC_COMMENT
 
-#### 某秘伝のタレ
-
-某研究室グループの秘伝のタレはTeXLive2014の`ptex2pdf` (オプションで`-u`を付けない方) なら組版できる．すなわち，不幸にも出ない文字がある。世間はキビシイ！
-
-#### listings
+### listings
 
 設定
 
@@ -349,17 +345,17 @@ if __name__ == '__main__':
 * [LaTeXで載せたプログラムソースがページを跨ぐ場合の対処法について \- muscle\_keisukeの日記](http://muscle-keisuke.hatenablog.com/entry/2016/02/11/195004)
 * [ソースコードの貼り付けができるmintedをpLaTeXで使ってみた \- muscle\_keisukeの日記](http://muscle-keisuke.hatenablog.com/entry/2015/11/06/182214)
 
-#### 図に枠をつける
+### 図に枠をつける
 
 `\fbox{\includegraphics{foo.pdf}}`
 
-#### float + here の代わりに center + captionof
+### float + here の代わりに center + captionof
 
 floatを使わないほうが簡単かもしれない。
 
 ```latex
 \begin{center}
-\fbox{\includegraphics{foo.pdf}}
+\includegraphics{foo.pdf}
 \captionof{figure}{fig:foo}
 \label{ラベルです}
 \end{center}
