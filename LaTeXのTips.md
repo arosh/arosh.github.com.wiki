@@ -113,16 +113,6 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 
 `\pagestyle{empty}`
 
-### ページの余白の調整
-
-`geometry`で設定するのが良いという情報を見かけたような記憶があるが，本当かどうか知らない。
-
-```latex
-% 数字はMS Wordの余白設定をパクった
-%\usepackage[top=35.01truemm,bottom=30truemm,left=30truemm,right=30truemm]{geometry}
-\usepackage[top=25.4truemm,bottom=25.4truemm,left=19.05truemm,right=19.05truemm]{geometry}
-```
-
 ### 数式中のハイフンをマイナスより短くする
 
 ``$tf\mathchar`-idf$``
@@ -131,27 +121,11 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 
 そもそも`$mathrm{TF-IDF}$`とするべきでは？という疑問はある。
 
-### 図をその場に出したい
-
-`[!h]`を使ってもダメで，どうしてもその場に出したい場合は`\usepackage{here}`して`[H]`すると，その場に出る。ただし，順番が入れ替わったりするリスクがあるので，使うなら全部に使うと決めておいたほうが良いかもしれないが，そうすると組版のセンスが悪い感じの仕上がりになる。
-
 ### 文中で (ソースコードの) 変数を区別しやすくしたい
 
 `\verb#ptr#`と`\texttt{ptr}`のどっちが良いのだろう…
 
 `\newcommand{\var}` するべきかもしれない
-
-### 複数の数式を=で揃える
-
-`eqnarray`を使うのが普通だと思っていたけど，そうでもないらしい。
-
-そういえば，`eqnarray`の上下の空白がおかしいような…
-
-[使ってはいけない LaTeX のコマンド・パッケージ・作法 - Ichiro Maruta Homepage](http://ichiro-maruta.blogspot.jp/2013/03/latex.html)
-
-以下のサイトを参考にすれば良さそう
-
-[数式:align 環境: LaTeX](http://www.biwako.shiga-u.ac.jp/sensei/kumazawa/tex/form019.html)
 
 ### ここで，(諸事情により式番号を付けなければならない数式) となり，〜
 
@@ -356,6 +330,10 @@ if __name__ == '__main__':
 `\fbox{\includegraphics{foo.pdf}}`
 
 ### float + here の代わりに center + captionof
+
+`[!h]`を使ってもダメで，どうしてもその場に出したい場合は`\usepackage{here}`して`[H]`すると，その場に出る。
+
+ただし，順番が入れ替わったりするリスクがあるので，使うなら全部に使うと決めておいたほうが良いかもしれないが，そうすると組版のセンスが悪い感じの仕上がりになる。
 
 floatを使わないほうが簡単かもしれない。
 
