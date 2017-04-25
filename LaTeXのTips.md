@@ -399,6 +399,8 @@ algorithmicの進化版であるalgorithmicxのレイアウトパッケージで
 
 * algorithm, algorithmic, algorithmicx, algorithm2e, algpseudocode = confused - TeX - LaTeX Stack Exchange https://tex.stackexchange.com/questions/229355/algorithm-algorithmic-algorithmicx-algorithm2e-algpseudocode-confused
 * LaTeX でアルゴリズムを記述する http://chirimenmonster.github.io/2016/02/19/tex-sty-algorithm.html
+* reference algorithm · PMOB/study-tex Wiki https://github.com/PMOB/study-tex/wiki/reference-algorithm
+* 現代的LaTeXコードのすすめ https://prml.main.ist.hokudai.ac.jp/~ryo/contents/textech2016/textech.pdf
 
 ## オレオレスタイルシート
 
