@@ -1,32 +1,32 @@
-### インストールガイド
+## インストールガイド
 
 * http://doratex.hatenablog.jp/entry/20160608/1465311609
 
-### 過去に使ったことがある有用なパッケージ
+## 過去に使ったことがある有用なパッケージ
 
-#### textcomp
+### textcomp
 
 文中で± (`\textpm`) を表示するのに使った
 
-#### booktabs
+### booktabs
 
 `tabular`の罫線をかっこ良くする。`\toprule`，`\midrule`，`\cmidrule{3-4}`,`\bottomrule`などが使える
 
-#### graphicx
+### graphicx
 
 `\includegraphics`を使うために必要。テンプレ入り。
 
-#### latexsym
+### latexsym
 
 □とか△とかの一部の記号を入力するために必要
 
 [数学記号 [物理のかぎしっぽ]](http://hooktail.sub.jp/tex/symbol/mathsymbols.html)
 
-#### url
+### url
 
 URLをいい感じに表示する。
 
-#### fancyvrb
+### fancyvrb
 
 `verbatim`を中央揃えにするために`BVerbatim`というのが使える。
 
@@ -50,19 +50,19 @@ hoge~~~
 
 長い文をBVerbatim環境で囲んでcenter環境で囲むと，上の余白がおかしなことになるので，そういう場合は普通に`\begin{Verbatim}`すると良い．
 
-#### here
+### here
 
 『図をその場に出したい』を参照。
 
-#### bm
+### bm
 
 `\bm{x}`でベクトルの太字が出る
 
-#### multicol
+### multicol
 
 『図表だけ1段組』を参照．
 
-#### fontenc
+### fontenc
 
 `<` `>` `|` を入力するのに必要。
 
@@ -72,7 +72,7 @@ hoge~~~
 
 [TeXについてのまとめ \| TipsZone](http://tipszone.jp/20111019_tex/)
 
-#### tabularx
+### tabularx
 
 ```latex
 \begin{tabularx}{\columnwidth}{XXr}
@@ -82,7 +82,7 @@ hoge & fuga & 33.4
 
 のようにすると，幅が良さげな感じになる
 
-#### siunitx
+### siunitx
 
 `\usepackage[group-separator={,}]{siunitx}`してから`\num{12345}`すると12,345のようになる．
 
@@ -90,28 +90,32 @@ hoge & fuga & 33.4
 
 Excelは指数表示を`1.23E-4`のように出力するが，これを書くときも`\SI{1.23E-4}{}`と書いておけば`\times`を使った表記にしてくれる．
 
-#### amsmath
+### amsmath
 
 数式を書くための有名なパッケージ．詳しくは[TeX Wikiのサンプル](http://oku.edu.mie-u.ac.jp/~okumura/texwiki/?AMS-LaTeX)を参照．
 
 `align`環境の前に空行を入れると空白が目立ちすぎるので，空白を入れてはならないという罠が存在する．
-### テクニック
 
-#### \maketitleで日付が不要な場合
+## テクニック
+
+### \maketitleで日付が不要な場合
 
 `\date{\empty}`
 
-#### ページの余白の調整
+
+### ページ番号の省略
+
+`\pagestyle{empty}`
+
+### ページの余白の調整
 
 `geometry`で設定するのが良いという情報を見かけたような記憶があるが，本当かどうか知らない。
 
 ```latex
-\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+% 数字はMS Wordの余白設定をパクった
+%\usepackage[top=35.01truemm,bottom=30truemm,left=30truemm,right=30truemm]{geometry}
+\usepackage[top=25.4truemm,bottom=25.4truemm,left=19.05truemm,right=19.05truemm]{geometry}
 ```
-
-#### ページ番号の省略
-
-`\pagestyle{empty}`
 
 #### 数式中のハイフンをマイナスより短くする
 
@@ -128,6 +132,8 @@ Excelは指数表示を`1.23E-4`のように出力するが，これを書くと
 #### 文中で (ソースコードの) 変数を区別しやすくしたい
 
 `\verb#ptr#`と`\texttt{ptr}`のどっちが良いのだろう…
+
+`\newcommand{\var}` するべきかもしれない
 
 #### 複数の数式を=で揃える
 
@@ -338,6 +344,11 @@ if __name__ == '__main__':
 \end{figure}
 ```
 
+ほかにもmintedというパッケージもある
+
+* [LaTeXで載せたプログラムソースがページを跨ぐ場合の対処法について \- muscle\_keisukeの日記](http://muscle-keisuke.hatenablog.com/entry/2016/02/11/195004)
+* [ソースコードの貼り付けができるmintedをpLaTeXで使ってみた \- muscle\_keisukeの日記](http://muscle-keisuke.hatenablog.com/entry/2015/11/06/182214)
+
 #### 図に枠をつける
 
 `\fbox{\includegraphics{foo.pdf}}`
@@ -354,7 +365,11 @@ floatを使わないほうが簡単かもしれない。
 \end{center}
 ```
 
-### オレオレスタイルシート
+### leftarrow, rightarrow
+
+それぞれ `\gets`, `\to` のほうがよい
+
+## オレオレスタイルシート
 
 ```latex
 % \documentclass[uplatex,a4j,twocolumn,10pt]{jsarticle} を想定
