@@ -370,7 +370,28 @@ floatを使わないほうが簡単かもしれない。
 
 ### 擬似コード
 
-algorithmcx + algopseudocode が良さそうである
+algorithm環境のためにalgorithmパッケージを使う必要がある。
+
+algorithmicの進化版であるalgorithmicxのレイアウトパッケージであるalgpseudocodeを使うと自動的にalgorithmicxが使われる。
+
+```latex
+\usepackage{algorithm,algpseudocode}
+\begin{algorithm}
+    \caption{Euclid’s algorithm}
+    \label{euclid}
+    \begin{algorithmic}[1] % The number tells where the line numbering should start
+        \Procedure{Euclid}{$a,b$} \Comment{The g.c.d. of a and b}
+            \State $r\gets a \bmod b$
+            \While{$r\not=0$} \Comment{We have the answer if r is 0}
+                \State $a \gets b$
+                \State $b \gets r$
+                \State $r \gets a \bmod b$
+            \EndWhile\label{euclidendwhile}
+            \State \textbf{return} $b$\Comment{The gcd is b}
+        \EndProcedure
+    \end{algorithmic}
+\end{algorithm}
+```
 
 * algorithm, algorithmic, algorithmicx, algorithm2e, algpseudocode = confused - TeX - LaTeX Stack Exchange https://tex.stackexchange.com/questions/229355/algorithm-algorithmic-algorithmicx-algorithm2e-algpseudocode-confused
 * LaTeX でアルゴリズムを記述する http://chirimenmonster.github.io/2016/02/19/tex-sty-algorithm.html
