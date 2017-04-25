@@ -368,6 +368,13 @@ floatを使わないほうが簡単かもしれない。
 \usepackage[caption=false,captionskip=0pt,farskip=0pt]{subfig}
 ```
 
+### 擬似コード
+
+algorithmcx + algopseudocode が良さそうである
+
+* algorithm, algorithmic, algorithmicx, algorithm2e, algpseudocode = confused - TeX - LaTeX Stack Exchange https://tex.stackexchange.com/questions/229355/algorithm-algorithmic-algorithmicx-algorithm2e-algpseudocode-confused
+* LaTeX でアルゴリズムを記述する http://chirimenmonster.github.io/2016/02/19/tex-sty-algorithm.html
+
 ## オレオレスタイルシート
 
 ```latex
