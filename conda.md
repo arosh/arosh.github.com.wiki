@@ -19,6 +19,8 @@ $ python get-pip.py
 
 `conda skeleton pypi PACKAGE` としてから `conda build PACKAGE` すればよい。
 
+依存関係の解決まではやってくれないので，あまり便利ではない？
+
 https://gist.github.com/aphlysia/d5fcee79ff81b8272faf
 
 ## leveldbのインストール
