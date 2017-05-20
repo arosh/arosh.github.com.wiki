@@ -146,13 +146,13 @@ MySQL5.7では`innodb_file_format`のデフォルト値がBarracudaになって�
 
 ### Cloud SQLで設定できない項目
 
-* innodb_file_format (5.7からBarracudaがデフォルト)
-* innodb_buffer_pool_size (なるべくたくさん)
-* innodb_log_file_size (512MBという魔法のパラメータがよく使われる)
-* collation_server (utf8mb4_binにしても良いかもしれないけどスキーマ定義時に設定したほうが良いかも？ ISUCONではそうしてる)
+* innodb_file_format … 5.7からBarracudaがデフォルト
+* innodb_buffer_pool_size … なるべくたくさん
+* innodb_log_file_size … 512MBという魔法のパラメータがよく使われる
+* collation_server … utf8mb4_binにしても良いかもしれないけどスキーマ定義時に設定したほうが良いかも？ ISUCONではそうしてる
 * max_connections
 * skip_name_resolve
-* transaction_isolation (REPEATABLE-READが最も安全でデフォルト設定だが，MySQL以外のほとんどのRDBMSではREAD-COMMITTEDが使われている。MySQL 5.7でREAD-COMMITTEDがデフォルトになりそうになったが結局そうなっていない https://yoku0825.blogspot.jp/2015/01/mysql-57.html)
+* transaction_isolation … REPEATABLE-READが最も安全でデフォルト設定だが，MySQL以外のほとんどのRDBMSではREAD-COMMITTEDが使われている。MySQL 5.7でREAD-COMMITTEDがデフォルトになりそうになったが結局そうなっていない https://yoku0825.blogspot.jp/2015/01/mysql-57.html
 
 ## 文字コード周り
 
