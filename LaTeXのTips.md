@@ -406,6 +406,10 @@ algorithmicの進化版であるalgorithmicxのレイアウトパッケージで
 
 https://proofwiki.org/wiki/Symbols:Set_Operations_and_Relations
 
+### その他
+
+* http://id.fnshr.info/2017/05/20/my-latex-templates-201705/
+
 ## オレオレスタイルシート
 
 ```latex
