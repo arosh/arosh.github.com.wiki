@@ -397,7 +397,7 @@ struct SqrtDecomposition {
 
 ### Mo's algorithm
 
-> * 要素が更新されない
+* 要素が更新されない
 * クエリの先読みが可能
 * 区間 [L,R] の結果から [L-1, R], [L+1, R], [L, R-1], [L, R+1] の結果が容易に得られる
 
