@@ -330,9 +330,23 @@ if __name__ == '__main__':
 * [LaTeXで載せたプログラムソースがページを跨ぐ場合の対処法について \- muscle\_keisukeの日記](http://muscle-keisuke.hatenablog.com/entry/2016/02/11/195004)
 * [ソースコードの貼り付けができるmintedをpLaTeXで使ってみた \- muscle\_keisukeの日記](http://muscle-keisuke.hatenablog.com/entry/2015/11/06/182214)
 
+IEICEではtabbingというのを紹介していた。
+
 ### 図に枠をつける
 
 `\fbox{\includegraphics{foo.pdf}}`
+
+### Overfullの原因を調べたい
+
+`\documentclass` のオプションに `draft` を付けて，`\usepacakge{showframe}` するとよい。
+
+### 文中数式で改行してくれない…
+
+改行を入れても良いところに `\allowbreak` を設定する。
+
+### BibTeXが固有名詞を勝手に小文字にしてしまう
+
+`.bib` ファイルを編集して波括弧でくくる（`{ZDD}`）。
 
 ### float + here の代わりに center + captionof
 
