@@ -137,7 +137,7 @@ innodb_buffer_pool_dump_at_shutdown = 1
 innodb_buffer_pool_load_at_startup = 1
 
 slow_query_log                = 1
-slow_query_log_file           = /var/log/mysql/mysqld-slow.log
+slow_query_log_file           = /var/log/mysql/mysql-slow.log
 long_query_time               = 0
 log-queries-not-using-indexes = 1
 ```
