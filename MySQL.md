@@ -131,7 +131,7 @@ innodb_file_format=Barracuda
 innodb_buffer_pool_size = 3G
 innodb_log_file_size = 512MB
 innodb_flush_log_at_trx_commit = 0
-innodb_flush_method=O_DIRECT
+innodb_flush_method = O_DIRECT
 
 innodb_buffer_pool_dump_at_shutdown = 1
 innodb_buffer_pool_load_at_startup = 1
