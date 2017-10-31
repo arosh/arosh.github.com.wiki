@@ -1,6 +1,6 @@
-Copy and Pasteでベンチマークしたところ、木の高さはだいたい3*lg(n)くらいに収まりました
+Copy and Pasteでベンチマークしたところ、木の高さはだいたい3*lg(n)くらいに収まった
 
-だれかinsert(immutable)とremove(mutable,immutable)のベリファイよろ
+insert(immutable)とremove(mutable,immutable)のベリファイはできていない
 
 ```cpp
 struct T {
