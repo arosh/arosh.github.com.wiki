@@ -164,5 +164,6 @@ MySQL5.7では`innodb_file_format`のデフォルト値がBarracudaになって�
 * [mysql-connector-python](https://github.com/mysql/mysql-connector-python)
 * [mysqlclient](https://github.com/PyMySQL/mysqlclient-python) ← MySQLdbのフォーク
 * [PyMySQL](https://github.com/PyMySQL/PyMySQL)
+* [aiomysql](https://github.com/aio-libs/aiomysql) ← PyMySQLの非同期版
 
 http://methane.hatenablog.jp/entry/2014/10/27/mysqlclient_%E3%81%8C_Django_%E3%81%AE%E6%8E%A8%E5%A5%A8%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%97%E3%81%9F
