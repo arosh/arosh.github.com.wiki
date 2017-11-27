@@ -13,3 +13,5 @@ p.dump_stats('hoge.prof') # time.time() などを使っても良い
 ```
 gprof2dot -f pstats --colour-nodes-by-selftime /tmp/profile/* > profile.dot && dot -Tpdf profile.dot -o profile.pdf
 ```
+
+`--show-samples` はバイナリレベルで差がなかった。
