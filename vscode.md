@@ -6,6 +6,7 @@
     "workbench.colorTheme": "Solarized Dark",
     "javascript.validate.enable": false,
     "flow.runOnEdit": false,
+    "typescript.autoImportSuggestions.enabled": false,
     "latex-workshop.latex.toolchain": [
         {
             "command": "latexmk",
