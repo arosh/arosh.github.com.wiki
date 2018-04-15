@@ -1,3 +1,4 @@
+```json
 {
     "files.autoSave": "afterDelay",
     "editor.fontSize": 14,
@@ -8,3 +9,4 @@
     "workbench.colorTheme": "Visual Studio Dark",
     "explorer.confirmDragAndDrop": false
 }
+```
