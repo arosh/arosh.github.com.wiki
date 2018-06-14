@@ -38,6 +38,7 @@ https://blog.yux3.net/entry/2017/07/18/110000
 ## typescriptでJavaScriptをチェックする
 
 * https://qiita.com/terrierscript/items/a9826bc58d550d1b2764
+* https://code.visualstudio.com/docs/languages/jsconfig
 * https://github.com/Microsoft/TypeScript/wiki/Type-Checking-JavaScript-Files
 
 ## JSDocの書き方
