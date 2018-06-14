@@ -29,7 +29,8 @@
 
 `strictNullChecks` は有効にする価値がある。
 
-https://blog.yux3.net/entry/2017/07/18/110000
+* https://blog.yux3.net/entry/2017/07/18/110000
+* https://blog.yux3.net/entry/2017/02/05/000805
 
 ## 型定義ファイルの書き方
 
