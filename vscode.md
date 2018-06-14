@@ -30,3 +30,16 @@
 `strictNullChecks` は有効にする価値がある。
 
 https://blog.yux3.net/entry/2017/07/18/110000
+
+## 型定義ファイルの書き方
+
+* http://developer.hatenastaff.com/entry/2016/06/27/140931
+
+## typescriptでJavaScriptをチェックする
+
+* https://qiita.com/terrierscript/items/a9826bc58d550d1b2764
+* https://github.com/Microsoft/TypeScript/wiki/Type-Checking-JavaScript-Files
+
+## JSDocの書き方
+
+* https://github.com/Microsoft/TypeScript/wiki/JSDoc-support-in-JavaScript
