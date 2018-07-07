@@ -5,3 +5,5 @@
 * APTのリポジトリを日本最強のミラーサーバに変える
 * VMwareの指示に従ってVMware-toolsをインストールしても，`open-vm-tools`および`open-vm-tools-desktop`をインストールしても，共有ディレクトリのマウントがうまくいかない．VMware-toolsにパッチを当てる必要があるそうなので，おとなしく[ここ](https://github.com/rasa/vmware-tools-patches)に従って修正済みのVMware-toolsをインストールする．ちなみに，open-vm-toolsでうまくいくならば，そちらを使った方が良い．
 * https://twitter.com/izuru_matsuura/status/714068075646099456
+
+* bashrcにproxyの設定を書いても、sudoしたときには `sudo -E` しない限り、環境変数は引き継がれない。sudoersで`env_keep`にする http://gihyo.jp/admin/serial/01/ubuntu-recipe/0331
