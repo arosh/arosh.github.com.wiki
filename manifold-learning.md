@@ -37,6 +37,7 @@ LLEの変種ではないのだけど，LLEに似ているので同じグルー�
 * 初期値で結果がかなり変わる
 * `perplexity` と `early_exaggeration` はどうでもいいが　`learning_rate` の設定は超重要
 * 可視化の用途では、計算量的にapproximateな方法であるBarnes-Hut t-SNEの方を推奨
+* http://iwiwi.hatenadiary.jp/entry/2016/09/24/230640
 
 #### 全体的な注意
 
