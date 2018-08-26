@@ -117,7 +117,7 @@ def DiscreteHist(count, xmin=None, xmax=None, figsize=(4, 3)):
 
 ### traceplot
 
-某本p.13の図のようなtraceplotを表示する。
+アヒル本 p.13 の図のようなtraceplotを表示する。
 
 参考： http://statmodeling.hatenablog.com/entry/pystan-rstanbook-chap5-1
 
