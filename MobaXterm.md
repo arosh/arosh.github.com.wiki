@@ -11,9 +11,9 @@
   * Show confirmation on terminal exit: [ ]（あんまり便利じゃない）
   * Default syntax highlighting: None
 * SSH
-  * SSH keepalive: [x]
+  * SSH keepalive: [x] ← 効果検証中
 
 ## SSH Session
 
 * Terminal settings
-  * Terminal type: xterm-256color
+  * Terminal type: xterm-256color ← 効果がなかった。調査中
