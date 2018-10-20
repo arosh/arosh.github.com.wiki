@@ -1,3 +1,5 @@
+## General
+
 * General
   * Persistent home directory: %HOME% にする（.kube/config などが見つけられなくなる）
 * Terminal
@@ -10,3 +12,8 @@
   * Default syntax highlighting: None
 * SSH
   * SSH keepalive: [x]
+
+## SSH Session
+
+* Terminal settings
+  * Terminal type: xterm-256color
