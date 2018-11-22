@@ -192,6 +192,7 @@ innodb\_log\_files\_in\_group の設定も重要。
 
 * https://web.archive.org/web/20161204185014/www.mysqlplus.net/2013/01/07/play-innodb_io_capacity/
 * https://yakst.com/ja/posts/61
+* https://www.slideshare.net/takanorisejima/innodb-adaptive-flushing
 
 ### innodb\_flush\_sync
 
