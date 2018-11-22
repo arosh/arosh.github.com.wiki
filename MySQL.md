@@ -174,3 +174,40 @@ http://methane.hatenablog.jp/entry/2014/10/27/mysqlclient_%E3%81%8C_Django_%E3%8
 * READ-UNCOMMITTED … commit していないデータが読める（ダーティリード）
 * READ-COMMITTED … 複数回のSELECTの間にUPDATEがcommitされると結果が違う（ファジィリード）
 * REPEATABLE-READ … 複数回のSELECTの間にINSERTがcommitされると結果が違う（ファントムリード）
+
+## IO周りのパラメータ
+
+### innodb\_flush\_sync
+
+チェックポイント時に innodb\_io\_capacity を無視して全力で書き込む。デフォルトはONだがマルチテナントを考慮するとOFFにすることも検討に値する。
+
+* https://yoku0825.blogspot.com/2015/08/mysql-578.html
+
+### innodb\_log\_file\_size
+
+チェックポイントを遅延させるには大きくする必要がある。
+
+innodb\_log\_files\_in\_group の設定も重要。
+
+http://d.hatena.ne.jp/hiroi10/20151210/1449731029
+
+### innodb\_io\_capacity, innodb\_io\_capacity\_max
+
+大きすぎると IO wait が増加する。5.6で改善されたという情報もある。
+
+* https://web.archive.org/web/20161204185014/www.mysqlplus.net/2013/01/07/play-innodb_io_capacity/
+* https://yakst.com/ja/posts/61
+
+### innodb\_max\_dirty\_pages\_pct
+
+ダーティページの割合がこのパーセンテージを超えると強制的に（更新処理をブロックして）チェックポイントを実行する。あまり変更しないほうがよさそう。
+
+https://enterprisezine.jp/dbonline/detail/3829?p=2
+
+メンテナンス前にオンラインでこの値を小さく変更して、シャットダウンを高速化するというテクニックもある。
+
+https://www.mk-mode.com/octopress/2015/11/10/mariadb-speedup-shutdown/
+
+シャットダウンプロセスについてのドキュメントは読んでおいたほうがよさそう
+
+https://dev.mysql.com/doc/refman/5.7/en/server-shutdown.html
