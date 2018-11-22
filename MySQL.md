@@ -183,7 +183,8 @@ http://methane.hatenablog.jp/entry/2014/10/27/mysqlclient_%E3%81%8C_Django_%E3%8
 
 innodb\_log\_files\_in\_group の設定も重要。
 
-http://d.hatena.ne.jp/hiroi10/20151210/1449731029
+* http://d.hatena.ne.jp/hiroi10/20151210/1449731029
+* https://www.percona.com/blog/2017/10/18/chose-mysql-innodb_log_file_size/
 
 ### innodb\_io\_capacity, innodb\_io\_capacity\_max
 
