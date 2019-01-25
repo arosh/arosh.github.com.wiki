@@ -213,3 +213,22 @@ https://www.mk-mode.com/octopress/2015/11/10/mariadb-speedup-shutdown/
 シャットダウンプロセスについてのドキュメントは読んでおいたほうがよさそう
 
 https://dev.mysql.com/doc/refman/5.7/en/server-shutdown.html
+
+## マスタースレーブレプリケーション方式
+
+### asynchronous replication
+
+ACK を返した後にスレーブのリレーログに記録する。その間にマスターが壊れるとデータが失われる。
+
+### semi-sync replication
+
+マスターのバイナリログに書いて、ストレージエンジンに書いてからスレーブのリレーログに記録する。
+
+まだクライアントにACKは返していないが、別のクライアントからはストレージエンジンの内容が参照できる状態である。そのため、ストレージエンジンに書いてからスレーブのリレーログに記録するまでの間にマスターが壊れると整合性が取れなくなる。
+
+### loss-less semi-sync replication
+
+マスターのバイナリログに書いたあと、ストレージエンジンに書く前にスレーブのリレーログに記録する。安全。
+
+* https://www.slideshare.net/satoshimitani71/osc-2017-okinawa-mysql-group-replication
+* http://d.hatena.ne.jp/rkajiyama/20150917/p1
