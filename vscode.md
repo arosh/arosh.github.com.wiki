@@ -1,11 +1,12 @@
 ```json
 {
+    "editor.wordWrap": "on",
+    "explorer.confirmDelete": false,
     "files.autoSave": "afterDelay",
     "files.eol": "\n",
-    "editor.fontSize": 14,
-    "editor.wordWrap": "on",
-    "typescript.autoImportSuggestions.enabled": false,
-    "explorer.confirmDragAndDrop": false
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "typescript.suggest.autoImports": false
 }
 ```
 
