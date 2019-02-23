@@ -1,25 +1,11 @@
 ```json
 {
     "files.autoSave": "afterDelay",
+    "files.eol": "\n",
     "editor.fontSize": 14,
     "editor.wordWrap": "on",
-    "javascript.validate.enable": false,
-    "flow.runOnEdit": false,
     "typescript.autoImportSuggestions.enabled": false,
-    "workbench.colorTheme": "Visual Studio Dark",
     "explorer.confirmDragAndDrop": false
-}
-```
-
-```json
-{
-    "files.autoSave": "afterDelay",
-    "javascript.validate.enable": false,
-    "typescript.autoImportSuggestions.enabled": false,
-    "workbench.colorTheme": "Visual Studio Dark",
-    "explorer.confirmDragAndDrop": false,
-    "editor.fontSize": 14,
-    "editor.fontFamily": "'Hack', 'Droid Sans Mono', 'monospace', monospace, 'Droid Sans Fallback'"
 }
 ```
 
@@ -45,3 +31,14 @@
 ## JSDocの書き方
 
 * https://github.com/Microsoft/TypeScript/wiki/JSDoc-support-in-JavaScript
+
+## Extension
+
+* ms-vscode.cpptools
+* peterjausovec.vscode-docker
+* ms-vscode.go
+* ms-python.python
+* richie5um2.vscode-sort-json
+* alexcvzz.vscode-sqlite
+* redhat.vscode-yaml
+
