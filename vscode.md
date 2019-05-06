@@ -1,12 +1,20 @@
 ```json
 {
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
     "editor.wordWrap": "on",
     "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
     "files.autoSave": "afterDelay",
     "files.eol": "\n",
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true,
-    "typescript.suggest.autoImports": false
+    "git.autofetch": true,
+    "git.enableSmartCommit": true,
+    "typescript.suggest.autoImports": false,
+    "yaml.format.enable": true,
+    "yaml.format.singleQuote": true
 }
 ```
 
@@ -37,9 +45,11 @@
 
 * ms-vscode.cpptools
 * peterjausovec.vscode-docker
+* editorconfig.editorconfig
+* dbaeumer.vscode-eslint
 * ms-vscode.go
+* eg2.vscode-npm-script
+* esbenp.prettier-vscode
 * ms-python.python
 * richie5um2.vscode-sort-json
-* alexcvzz.vscode-sqlite
 * redhat.vscode-yaml
-
