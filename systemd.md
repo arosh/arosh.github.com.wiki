@@ -2,7 +2,7 @@ systemd-analyze dot で依存関係が可視化できる。しかし Conflict �
 
 ```
 #!/bin/sh
-grep -Fv '[color="red"]' | dot -Grankdir=RL -Tsvg
+grep -Fv -e '[color="red"]' -e '"shutdown.target"' | dot -Grankdir=RL -Tsvg
 ```
 
 ```
