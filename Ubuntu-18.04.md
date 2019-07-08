@@ -4,3 +4,7 @@
 live が使いのほうのインストーラーは以下からダウンロードできる。
 
 http://cdimage.ubuntu.com/ubuntu/releases/18.04/release/
+
+## Hyper-V
+
+https://docs.microsoft.com/en-us/windows-server/virtualization/hyper-v/supported-ubuntu-virtual-machines-on-hyper-v
