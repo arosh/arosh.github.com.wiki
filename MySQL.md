@@ -232,3 +232,7 @@ ACK を返した後にスレーブのリレーログに記録する。その間�
 
 * https://www.slideshare.net/satoshimitani71/osc-2017-okinawa-mysql-group-replication
 * http://d.hatena.ne.jp/rkajiyama/20150917/p1
+
+### Explain
+
+https://speakerdeck.com/yoshiakiyamasaki/mysqlpahuomansutiyuningutips?slide=39
