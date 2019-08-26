@@ -12,6 +12,9 @@
     "files.trimFinalNewlines": true,
     "git.autofetch": true,
     "git.enableSmartCommit": true,
+    "terminal.integrated.commandsToSkipShell": [
+        "-workbench.action.quickOpen"
+    ],
     "typescript.suggest.autoImports": false,
     "yaml.format.enable": true,
     "yaml.format.singleQuote": true
