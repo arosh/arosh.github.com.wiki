@@ -122,7 +122,7 @@ nginx:
 $
 ```
 
-* [SecurityTeam/FAQ \- Ubuntu Wiki](https://wiki.ubuntu.com/SecurityTeam/FAQ#How_are_components_and_pockets_used_in_the_builds.2C_and_how_do_they_affect_security_updates.3F)
+* [How are components and pockets used in the builds, and how do they affect security updates? - SecurityTeam/FAQ \- Ubuntu Wiki](https://wiki.ubuntu.com/SecurityTeam/FAQ#How_are_components_and_pockets_used_in_the_builds.2C_and_how_do_they_affect_security_updates.3F)
 
 ### security & updates
 
