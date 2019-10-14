@@ -77,6 +77,8 @@ deb http://security.ubuntu.com/ubuntu bionic-security main restricted
 * distribution は `bionic-security`
 * component は `main` と `restricted`
 
+APT のリポジトリには distribution と component という2つの軸があるということに注意する。
+
 * [DebianRepository/Format \- Debian Wiki](https://wiki.debian.org/DebianRepository/Format#Overview)
 * [man 5 sources.list](https://manpages.ubuntu.com/manpages/bionic/en/man5/sources.list.5.html)
 
