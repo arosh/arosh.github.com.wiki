@@ -122,6 +122,8 @@ nginx:
 $
 ```
 
+* [SecurityTeam/FAQ \- Ubuntu Wiki](https://wiki.ubuntu.com/SecurityTeam/FAQ#How_are_components_and_pockets_used_in_the_builds.2C_and_how_do_they_affect_security_updates.3F)
+
 ### security & updates
 
 前述の通り、Ubuntu のリリース時にパッケージはフリーズされ、release のパッケージはアップデートされない。アップデートは `${CODENAME}-security` と `${CODENAME}-updates` で配信される。security ではセキュリティに関するアップデートが配信され、updates では security のアップデートに加えてセキュリティ以外の修正も含むアップデートが配信される。
