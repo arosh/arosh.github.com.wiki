@@ -77,7 +77,7 @@ deb http://security.ubuntu.com/ubuntu bionic-security main restricted
 * distribution は `bionic-security`
 * component は `main` と `restricted`
 
-APT のリポジトリには distribution と component という2つの軸があるということに注意する。
+APT のリポジトリには **distribution** と **component** という2つの軸があるということに注意する。**component** はパッケージの収録ポリシーを、**distribution** はパッケージのアップデートのポリシーを表している。
 
 * [DebianRepository/Format \- Debian Wiki](https://wiki.debian.org/DebianRepository/Format#Overview)
 * [man 5 sources.list](https://manpages.ubuntu.com/manpages/bionic/en/man5/sources.list.5.html)
@@ -101,19 +101,43 @@ Ubuntu チームによるサポートが無いソフトウェアを利用した�
 
 ## distribution
 
-`xenial-security` とか `bionic-updates` といった名前がついている部分のことを distribution と呼ぶ。
+`xenial-security` や `bionic-updates` といった名前がついている部分のことを distribution と呼ぶ。
 
-## security
+### release
 
-## unattended-upgrades
+`-security` や `-updates` といったサフィックスが付いていない distribution は release と呼ばれる。
 
-`-security` は保守的なポリシーで運用されているため、`-security` のアップデートは確認無しで自動で適用してしまってもよいのではないか、という考え方もある。手動で cron を設定することもできるが、unattended-upgrades というパッケージが提供されているので、これを使うとよい。ちなみにこのパッケージの distribution は main である。
+Ubuntu は基本的に、正式版のリリース後にはパッケージがフリーズされる。フリーズ時のパッケージが収録されているのが release である。`apt-cache policy ${PACKAGE}` で表示される一番古いバージョンは release 由来のものになるだろう。
+
+```
+$ apt-cache policy nginx
+nginx:
+  Installed: 1.14.0-0ubuntu1.6
+  Candidate: 1.14.0-0ubuntu1.6
+  Version table:
+ *** 1.14.0-0ubuntu1.6 500
+        500 http://jp.archive.ubuntu.com/ubuntu bionic-updates/main amd64 Packages
+        500 http://jp.archive.ubuntu.com/ubuntu bionic-updates/main i386 Packages
+        500 http://security.ubuntu.com/ubuntu bionic-security/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu bionic-security/main i386 Packages
+        100 /var/lib/dpkg/status
+     1.14.0-0ubuntu1 500
+        500 http://jp.archive.ubuntu.com/ubuntu bionic/main amd64 Packages
+        500 http://jp.archive.ubuntu.com/ubuntu bionic/main i386 Packages
+$
+```
+
+### security
+
+#### unattended-upgrades
+
+`${CODENAME}-security` は保守的なポリシーで運用されているため、`${CODENAME}-security` のアップデートは確認無しで自動で適用してしまってもよいのではないか、という考え方もある。手動で cron を設定することもできるが、unattended-upgrades というパッケージが提供されているので、これを使うとよい。ちなみにこのパッケージの distribution は main である。
 
 注意として、以下のページにも書いてあるが、リブートが必要なアップデートがあった場合に自動で再起動する機能 (`Unattended-Upgrade::Automatic-Reboot`) を使う場合は update-notifier-common パッケージのインストールが必要らしい。
 
 * [AutomaticSecurityUpdates \- Community Help Wiki](https://help.ubuntu.com/community/AutomaticSecurityUpdates)
 
-## backports
+### backports
 
 前述の通り、Ubuntu の公式リポジトリでは「ソフトウェアのバージョンアップ」は基本的に行われない。しかしながら、需要があるパッケージについては `${CODENAME}-backports` という distribution で新しいバージョンのものが収録されることがある。
 
