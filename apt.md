@@ -70,11 +70,11 @@ deb uri distribution [component1] [component2] [...]
 たとえば以下の例を考えよう。
 
 ```
-deb http://jp.archive.ubuntu.com/ubuntu bionic main restricted
+deb http://security.ubuntu.com/ubuntu bionic-security main restricted
 ```
 
-* uri は `http://jp.archive.ubuntu.com/ubuntu`
-* distribution は `bionic`
+* uri は `http://security.ubuntu.com/ubuntu`
+* distribution は `bionic-security`
 * component は `main` と `restricted`
 
 * [DebianRepository/Format \- Debian Wiki](https://wiki.debian.org/DebianRepository/Format#Overview)
@@ -90,6 +90,8 @@ Ubuntu 公式リポジトリに収録されているすべてのソフトウェ�
 | restricted | ✅ | ❌ |
 | universe   | ❌ | ✅ |
 | multiverse | ❌ | ❌ |
+
+
 
 * [Repositories \- Community Help Wiki](https://help.ubuntu.com/community/Repositories)
 * [ASCII\.jp：～師範！　Ubuntuインストールしようと思います！～ \(3/5\)｜行っとけ！　Ubuntu道場！](https://ascii.jp/elem/000/000/441/441502/index-3.html)
