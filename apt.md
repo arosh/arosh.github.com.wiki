@@ -132,7 +132,7 @@ $
 
 security に配信された内容は updates にもコピーされるが、ミラーへの配信が遅れることもある。よって `${CODENAME}-security` は security.ubuntu.com を参照することが推奨されている。Ubuntu はデフォルトでこの設定になっている。
 
-とある環境で `apt-cache policy systemd` を実行したときの結果は以下のようになった。最新版の `237-3ubuntu10.31` は bionic-updates から配信されているが、それより少し古い `237-3ubuntu10.29` が bionic-security から配信されている。このことから、セキュリティに関する修正を含むアップデートが security から配信された後に、セキュリティ以外の修正を含むアップデートが bionic-updates から配信されたことが分かる。
+とある環境で `apt-cache policy systemd` を実行したときの結果は以下のようになった。最新版の `237-3ubuntu10.31` は bionic-updates から配信されているが、それより少し古い `237-3ubuntu10.29` が bionic-security から配信されている。このことから、セキュリティに関する修正を含むアップデートが security から配信された後に、セキュリティ以外の修正を含むアップデートが updates から配信されたことが分かる。
 
 ```
 $ apt-cache policy systemd
