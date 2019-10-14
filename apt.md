@@ -1,13 +1,8 @@
 `/etc/apt/sources.list` の設定内容の意味をよく理解していなかったので調べた。
 
-とある Ubuntu 18.04 のサーバーの設定は以下のようになっている。
+とある Ubuntu 18.04 のサーバーの設定は以下のようになっており、この設定内容を理解することが目的である。
 
 ```
-# deb http://jp.archive.ubuntu.com/ubuntu bionic main restricted
-
-# deb http://jp.archive.ubuntu.com/ubuntu bionic-updates main restricted
-# deb http://security.ubuntu.com/ubuntu bionic-security main restricted
-
 # See http://help.ubuntu.com/community/UpgradeNotes for how to upgrade to
 # newer versions of the distribution.
 deb http://jp.archive.ubuntu.com/ubuntu bionic main restricted
