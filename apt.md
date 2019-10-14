@@ -93,7 +93,7 @@ Ubuntu 公式リポジトリに収録されているすべてのソフトウェ�
 | universe   | ❌ | ✅ |
 | multiverse | ❌ | ❌ |
 
-
+Ubuntu チームによるサポートが無いソフトウェアを利用したくないならば universe と multiverse を `sources.list` から外すこともできる。同様に、「フリー」でないソフトウェアを利用したくないならば restricted と multiverse を外すこともできる。
 
 * [Repositories \- Community Help Wiki](https://help.ubuntu.com/community/Repositories)
 * [ASCII\.jp：～師範！　Ubuntuインストールしようと思います！～ \(3/5\)｜行っとけ！　Ubuntu道場！](https://ascii.jp/elem/000/000/441/441502/index-3.html)
