@@ -82,14 +82,24 @@ deb http://jp.archive.ubuntu.com/ubuntu bionic main restricted
 * [DebianRepository/Format \- Debian Wiki](https://wiki.debian.org/DebianRepository/Format#Overview)
 * [man 5 sources.list](https://manpages.ubuntu.com/manpages/bionic/en/man5/sources.list.5.html)
 
-## distribution
+## component
 
+Ubuntu 公式リポジトリに収録されているすべてのソフトウェアは「Ubuntu チームによってサポートされているか」と「フリーソフトウェア哲学に合致しているか」の2つの観点によって4つのカテゴリに分けられ、それぞれのパッケージがいずれかの component に登録されている。
 
+| component  | Ubuntu チームによるサポート | 「フリー」なソフトウェア |
+| ---------- | -- | -- |
+| main       | ✅ | ✅ |
+| restricted | ✅ | ❎ |
+| universe   | ❎ | ✅ |
+| multiverse | ❎ | ❎ |
 
 ### 参考資料
 
+* [Repositories \- Community Help Wiki](https://help.ubuntu.com/community/Repositories)
 * [ASCII\.jp：～師範！　Ubuntuインストールしようと思います！～ \(3/5\)｜行っとけ！　Ubuntu道場！](https://ascii.jp/elem/000/000/441/441502/index-3.html)
 * [第423回　新しいソフトウェアを書いたら——Ubuntuのリポジトリにパッケージが入るまで：Ubuntu Weekly Recipe｜gihyo\.jp … 技術評論社](https://gihyo.jp/admin/serial/01/ubuntu-recipe/0423)
+
+## distribution
 
 ## unattended-upgrades
 
