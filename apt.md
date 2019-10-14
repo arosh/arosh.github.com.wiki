@@ -127,7 +127,13 @@ nginx:
 $
 ```
 
-### security
+### security & updates
+
+前述の通り、Ubuntu のリリース時にパッケージはフリーズされ、release のパッケージはアップデートされない。アップデートは `${CODENAME}-security` と `${CODENAME}-updates` で配信される。security ではセキュリティに関するアップデートが配信され、updates では security のアップデートに加えてセキュリティ以外のバグ修正も含むアップデートが配信される。
+
+デフォルト設定では security と updates の両方が有効になっているが、ソフトウェアのアップデートは時にはリグレッションのような痛みを伴うことがある。そのため updates を利用しないように設定することで、セキュリティに関するアップデートのみを適用するような運用を行うことも可能である。
+
+security に配信された内容は updates にもコピーされるが、ミラーへの配信が遅れることもある。よって `${CODENAME}-security` は security.ubuntu.com を参照することが推奨されている。Ubuntu はデフォルトでこの設定になっている。
 
 #### unattended-upgrades
 
@@ -139,7 +145,7 @@ $
 
 ### backports
 
-前述の通り、Ubuntu の公式リポジトリでは「ソフトウェアのバージョンアップ」は基本的に行われない。しかしながら、需要があるパッケージについては `${CODENAME}-backports` という distribution で新しいバージョンのものが収録されることがある。
+前述の通り、Ubuntu の公式リポジトリでは機能変更を伴うアップデートは基本的に行われない。しかしながら、需要があるパッケージについては `${CODENAME}-backports` という distribution で新しいバージョンのパッケージが利用可能になることがある。
 
 昔の Ubuntu（10.10 以前？）では backports distribution の設定を `sources.list` に追加すると確認無しで新しいバージョンのパッケージがインストールされていたらしいが、最近の Ubuntu では明示的に `${PACKAGE}/${CODENAME}-backports` をインストールしない限りインストールされなくなったらしい。よって `sources.list` で backports distribution が有効になっていても勝手に新しいバージョンがインストールされることはない。
 
