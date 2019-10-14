@@ -113,7 +113,7 @@ Ubuntu 公式リポジトリに収録されているすべてのソフトウェ�
 
 前述の通り、Ubuntu の公式リポジトリでは「ソフトウェアのバージョンアップ」は基本的に行われない。しかしながら、需要があるパッケージについては `${CODENAME}-backports` という distribution で新しいバージョンのものが収録されることがある。
 
-昔の Ubuntu（10.10 以前？）では backports distribution を `sources.list` で有効にすると、確認無しで新しいバージョンのパッケージがインストールされていたらしいが、最近の Ubuntu では明示的に `${PACKAGE}/${CODENAME}-backports` をインストールしない限りインストールされなくなったらしい。よって `sources.list` で backports distribution が有効になっていても勝手に新しいバージョンがインストールされることはない。
+昔の Ubuntu（10.10 以前？）では backports を `sources.list` で有効にすると確認無しで新しいバージョンのパッケージがインストールされていたらしいが、最近の Ubuntu では明示的に `${PACKAGE}/${CODENAME}-backports` をインストールしない限りインストールされなくなったらしい。よって `sources.list` で backports distribution が有効になっていても勝手に新しいバージョンがインストールされることはない。
 
 * [Ubuntuの「サポートされていないアップデート」とは？デフォルトで「有効」だけど大丈夫？ \| LFI](https://linuxfan.info/ubuntu-backports)
 * [ASCII\.jp：～師範！　Ubuntuインストールしようと思います！～ \(4/5\)｜行っとけ！　Ubuntu道場！](https://ascii.jp/elem/000/000/441/441502/index-4.html)
