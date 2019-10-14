@@ -1,4 +1,6 @@
-とあるサーバーのデフォルト設定
+`/etc/apt/sources.list` の設定内容の意味をよく理解していなかったので調べた。
+
+とある Ubuntu 18.04 のサーバーの設定は以下のようになっている。
 
 ```
 # deb http://jp.archive.ubuntu.com/ubuntu bionic main restricted
@@ -56,3 +58,41 @@ deb http://security.ubuntu.com/ubuntu bionic-security universe
 deb http://security.ubuntu.com/ubuntu bionic-security multiverse
 # deb-src http://security.ubuntu.com/ubuntu bionic-security multiverse
 ```
+
+## 書式
+
+`sources.list` の書式は以下のようになっている。
+
+```
+deb uri distribution [component1] [component2] [...]
+```
+
+たとえば以下の例を考えよう。
+
+```
+deb http://jp.archive.ubuntu.com/ubuntu bionic main restricted
+```
+
+* uri は `http://jp.archive.ubuntu.com/ubuntu`
+* distribution は `bionic`
+* component は `main` と `restricted`
+
+### 参考資料
+
+* [DebianRepository/Format \- Debian Wiki](https://wiki.debian.org/DebianRepository/Format#Overview)
+* [man 5 sources.list](https://manpages.ubuntu.com/manpages/bionic/en/man5/sources.list.5.html)
+
+## distribution
+
+
+
+### 参考資料
+
+* [ASCII\.jp：～師範！　Ubuntuインストールしようと思います！～ \(3/5\)｜行っとけ！　Ubuntu道場！](https://ascii.jp/elem/000/000/441/441502/index-3.html)
+* [第423回　新しいソフトウェアを書いたら——Ubuntuのリポジトリにパッケージが入るまで：Ubuntu Weekly Recipe｜gihyo\.jp … 技術評論社](https://gihyo.jp/admin/serial/01/ubuntu-recipe/0423)
+
+## unattended-upgrades
+
+`-security` は保守的なポリシーで運用されているので、`-security` のアップデートは人手を介さずに自動で適用してしまってもよいのではないか、という考え方もある。手動で cron を設定することもできるが、unattended-upgrades というパッケージが提供されているので、これを使うとよい。ちなみにこのパッケージの distribution は main である。
+
+* [AutomaticSecurityUpdates \- Community Help Wiki](https://help.ubuntu.com/community/AutomaticSecurityUpdates)
