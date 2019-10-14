@@ -77,8 +77,6 @@ deb http://jp.archive.ubuntu.com/ubuntu bionic main restricted
 * distribution は `bionic`
 * component は `main` と `restricted`
 
-### 参考資料
-
 * [DebianRepository/Format \- Debian Wiki](https://wiki.debian.org/DebianRepository/Format#Overview)
 * [man 5 sources.list](https://manpages.ubuntu.com/manpages/bionic/en/man5/sources.list.5.html)
 
@@ -93,13 +91,15 @@ Ubuntu 公式リポジトリに収録されているすべてのソフトウェ�
 | universe   | ❌ | ✅ |
 | multiverse | ❌ | ❌ |
 
-### 参考資料
-
 * [Repositories \- Community Help Wiki](https://help.ubuntu.com/community/Repositories)
 * [ASCII\.jp：～師範！　Ubuntuインストールしようと思います！～ \(3/5\)｜行っとけ！　Ubuntu道場！](https://ascii.jp/elem/000/000/441/441502/index-3.html)
 * [第423回　新しいソフトウェアを書いたら——Ubuntuのリポジトリにパッケージが入るまで：Ubuntu Weekly Recipe｜gihyo\.jp … 技術評論社](https://gihyo.jp/admin/serial/01/ubuntu-recipe/0423)
 
 ## distribution
+
+`xenial-security` とか `bionic-updates` といった名前がついている部分のことを distribution と呼ぶ。
+
+## security
 
 ## unattended-upgrades
 
@@ -108,3 +108,12 @@ Ubuntu 公式リポジトリに収録されているすべてのソフトウェ�
 注意として、以下のページにも書いてあるが、リブートが必要なアップデートがあった場合に自動で再起動する機能 (`Unattended-Upgrade::Automatic-Reboot`) を使う場合は update-notifier-common パッケージのインストールが必要らしい。
 
 * [AutomaticSecurityUpdates \- Community Help Wiki](https://help.ubuntu.com/community/AutomaticSecurityUpdates)
+
+## backports
+
+前述の通り、Ubuntu の公式リポジトリでは「ソフトウェアのバージョンアップ」は基本的に行われない。需要があるパッケージについては `${CODENAME}-backports` という distribution で新しいバージョンのものが収録されることがある。
+
+昔の Ubuntu（10.10 以前？）では backports distribution を `sources.list` で有効にすると、確認無しで新しいバージョンのパッケージがインストールされていたらしいが、最近の Ubuntu では明示的に `${PACKAGE}/${CODENAME}-backports` をインストールしない限りインストールされなくなったらしい。よって `sources.list` で backports distribution が有効になっていても勝手に新しいバージョンがインストールされることはない。
+
+* [Ubuntuの「サポートされていないアップデート」とは？デフォルトで「有効」だけど大丈夫？ \| LFI](https://linuxfan.info/ubuntu-backports)
+* [ASCII\.jp：～師範！　Ubuntuインストールしようと思います！～ \(4/5\)｜行っとけ！　Ubuntu道場！](https://ascii.jp/elem/000/000/441/441502/index-4.html)
