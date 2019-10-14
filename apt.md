@@ -135,6 +135,8 @@ $
 
 security に配信された内容は updates にもコピーされるが、ミラーへの配信が遅れることもある。よって `${CODENAME}-security` は security.ubuntu.com を参照することが推奨されている。Ubuntu はデフォルトでこの設定になっている。
 
+* [How are the "-updates" and "-security" pockets different? - SecurityTeam/FAQ \- Ubuntu Wiki](https://wiki.ubuntu.com/SecurityTeam/FAQ#How_are_the_.22-updates.22_and_.22-security.22_pockets_different.3F)
+
 #### unattended-upgrades
 
 `${CODENAME}-security` は保守的なポリシーで運用されているため、`${CODENAME}-security` のアップデートは確認無しで自動で適用してしまってもよいのではないか、という考え方もある。手動で cron を設定することもできるが、unattended-upgrades というパッケージが提供されているので、これを使うとよい。ちなみにこのパッケージの distribution は main である。
