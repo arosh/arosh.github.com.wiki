@@ -89,9 +89,9 @@ Ubuntu 公式リポジトリに収録されているすべてのソフトウェ�
 | component  | Ubuntu チームによるサポート | 「フリー」なソフトウェア |
 | ---------- | -- | -- |
 | main       | ✅ | ✅ |
-| restricted | ✅ | ❎ |
-| universe   | ❎ | ✅ |
-| multiverse | ❎ | ❎ |
+| restricted | ✅ | ❌ |
+| universe   | ❌ | ✅ |
+| multiverse | ❌ | ❌ |
 
 ### 参考資料
 
