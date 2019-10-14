@@ -155,7 +155,7 @@ $
 
 #### unattended-upgrades
 
-security は保守的なポリシーで運用されているため、security のアップデートは確認無しで自動で適用してしまってもよいのではないか、という考え方もある。手動で cron を設定することもできるが、unattended-upgrades というパッケージが提供されているので、これを使うとよい。ちなみにこのパッケージの distribution は main である。
+security は保守的なポリシーで運用されているため、security のアップデートは確認無しで自動で適用してしまってもよいのではないか、という考え方もある。手動で cron を設定することもできるが、[unattended-upgrades](https://packages.ubuntu.com/en/bionic/unattended-upgrades) というパッケージが提供されているので、これを使うとよい。ちなみにこのパッケージの distribution は main である。
 
 注意として、以下のページにも書いてあるが、リブートが必要なアップデートがあった場合に自動で再起動する機能 (`Unattended-Upgrade::Automatic-Reboot`) を使う場合は update-notifier-common パッケージのインストールが必要らしい。
 
