@@ -95,4 +95,6 @@ deb http://jp.archive.ubuntu.com/ubuntu bionic main restricted
 
 `-security` は保守的なポリシーで運用されているので、`-security` のアップデートは人手を介さずに自動で適用してしまってもよいのではないか、という考え方もある。手動で cron を設定することもできるが、unattended-upgrades というパッケージが提供されているので、これを使うとよい。ちなみにこのパッケージの distribution は main である。
 
+注意として、以下のページにも書いてあるが、リブートが必要なアップデートがあった場合に自動で再起動する機能 (`Unattended-Upgrade::Automatic-Reboot`) を使う場合は update-notifier-common パッケージのインストールが必要らしい。
+
 * [AutomaticSecurityUpdates \- Community Help Wiki](https://help.ubuntu.com/community/AutomaticSecurityUpdates)
