@@ -129,11 +129,30 @@ $
 
 ### security & updates
 
-前述の通り、Ubuntu のリリース時にパッケージはフリーズされ、release のパッケージはアップデートされない。アップデートは `${CODENAME}-security` と `${CODENAME}-updates` で配信される。security ではセキュリティに関するアップデートが配信され、updates では security のアップデートに加えてセキュリティ以外のバグ修正も含むアップデートが配信される。
+前述の通り、Ubuntu のリリース時にパッケージはフリーズされ、release のパッケージはアップデートされない。アップデートは `${CODENAME}-security` と `${CODENAME}-updates` で配信される。security ではセキュリティに関するアップデートが配信され、updates では security のアップデートに加えてセキュリティ以外の修正も含むアップデートが配信される。
 
 デフォルト設定では security と updates の両方が有効になっているが、ソフトウェアのアップデートは単なるバグ修正であってもリグレッションのような痛みを伴うことがある。そのため updates を利用しないように設定することで、セキュリティに関するアップデートのみを適用するような運用を行うことも可能である。
 
 security に配信された内容は updates にもコピーされるが、ミラーへの配信が遅れることもある。よって `${CODENAME}-security` は security.ubuntu.com を参照することが推奨されている。Ubuntu はデフォルトでこの設定になっている。
+
+とある環境で `apt-cache policy systemd` を実行したときの結果は以下のようになった。最新版の `237-3ubuntu10.31` は bionic-updates から配信されているが、それより少し古い `237-3ubuntu10.29` が bionic-security から配信されている。このことから、セキュリティに関する修正を含むアップデートが security から配信された後に、セキュリティ以外の修正を含むアップデートが bionic-updates から配信されたことが分かる。
+
+```
+$ apt-cache policy systemd
+systemd:
+  Installed: 237-3ubuntu10.25
+  Candidate: 237-3ubuntu10.31
+  Version table:
+     237-3ubuntu10.31 500
+        500 http://ftp.iij.ad.jp/pub/linux/ubuntu/archive bionic-updates/main amd64 Packages
+     237-3ubuntu10.29 500
+        500 http://security.ubuntu.com/ubuntu bionic-security/main amd64 Packages
+ *** 237-3ubuntu10.25 100
+        100 /var/lib/dpkg/status
+     237-3ubuntu10 500
+        500 http://ftp.iij.ad.jp/pub/linux/ubuntu/archive bionic/main amd64 Packages
+$
+```
 
 * [How are the "-updates" and "-security" pockets different? - SecurityTeam/FAQ \- Ubuntu Wiki](https://wiki.ubuntu.com/SecurityTeam/FAQ#How_are_the_.22-updates.22_and_.22-security.22_pockets_different.3F)
 
