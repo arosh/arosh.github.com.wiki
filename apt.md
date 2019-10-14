@@ -100,7 +100,7 @@ Ubuntu チームによるサポートが無いソフトウェアを利用した�
 
 ### release
 
-xenial や bionic のように、`-security` や `-updates` といったサフィックスが付いていない distribution は release と呼ばれる。
+`-security` や `-updates` といったサフィックスが付いていない distribution（たとえば xenial や bionic）は release と呼ばれる。
 
 Ubuntu は基本的に、正式版のリリース後にはパッケージがフリーズされる。フリーズ時のパッケージが収録されているのが release である。`apt-cache policy ${PACKAGE}` で表示される一番古いバージョンは release 由来のものになるだろう。
 
