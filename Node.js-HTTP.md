@@ -4,3 +4,4 @@
 * https://www.npmjs.com/package/@hapi/hapi
 * https://www.npmjs.com/package/fastify
 * https://www.npmjs.com/package/loopback
+* https://www.npmjs.com/package/micro
