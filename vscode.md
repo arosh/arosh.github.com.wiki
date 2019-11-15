@@ -28,7 +28,7 @@
   "git.confirmSync": false,
   "git.enableSmartCommit": true,
   "go.useLanguageServer": true,
-  // Enable to use Ctrl+P in a terminal
+  "markdown.extension.list.indentationSize": "inherit",
   "terminal.integrated.commandsToSkipShell": [
     "-workbench.action.quickOpen"
   ],
