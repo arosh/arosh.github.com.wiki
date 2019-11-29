@@ -42,7 +42,6 @@
   "yaml.format.enable": true,
   "yaml.format.singleQuote": true
 }
-ほげ
 ```
 
 ## tsconfig.json
