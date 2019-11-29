@@ -9,6 +9,7 @@
   "[yaml]": {
     "editor.defaultFormatter": "redhat.vscode-yaml"
   },
+  "editor.fontFamily": "Consolas, Meiryo, 'Courier New', monospace",
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
   "explorer.openEditors.visible": 0,
@@ -29,6 +30,12 @@
   "git.enableSmartCommit": true,
   "go.useLanguageServer": true,
   "markdown.extension.list.indentationSize": "inherit",
+  "markdownlint.config": {
+    "code-block-style": false,
+    "fenced-code-language": false,
+    "no-bare-urls": false,
+    "no-inline-html": false
+  },
   "terminal.integrated.commandsToSkipShell": [
     "-workbench.action.quickOpen"
   ],
