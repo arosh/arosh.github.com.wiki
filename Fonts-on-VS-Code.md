@@ -10,3 +10,4 @@
 |       VL Gothic        |  OK   |   OK   |    OK    | よい                       |
 | 源ノ角ゴシック Code JP |  OK   |   OK   |    NG    | なぜかテーブルがそろわない |
 |    源真ゴシック等幅    |  OK   |   OK   |    OK    | よい                       |
+|    源柔ゴシック等幅    |  OK   |   OK   |    OK    | よい                       |
