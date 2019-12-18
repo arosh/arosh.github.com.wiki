@@ -15,10 +15,6 @@
 * https://github.blog/2016-12-08-orchestrator-github/
 * https://github.blog/2018-10-30-oct21-post-incident-analysis/
 
-## Sessions
-
-* https://www.youtube.com/watch?v=nG0nr-IVDVQ
-
 ## Memory Optimization
 
 * https://learn.percona.com/innodb-architecture-and-performance-optimization-for-mysql-8-0
