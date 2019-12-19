@@ -13,6 +13,7 @@
 * https://www.percona.com/blog/2016/11/03/orchestrator-moving-vips-during-failover/
 * https://www.percona.com/blog/2016/03/08/orchestrator-mysql-replication-topology-manager/
 * https://github.blog/2016-12-08-orchestrator-github/
+* https://github.blog/2018-06-20-mysql-high-availability-at-github/
 * https://github.blog/2018-10-30-oct21-post-incident-analysis/
 
 ## Memory Optimization
