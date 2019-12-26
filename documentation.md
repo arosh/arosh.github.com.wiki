@@ -1,6 +1,6 @@
 * Sphinx
 * docsify
 * mkdocs
-* gitbook
+* gitbook ← プロプライエタリになった
 * Docusaurus
 * Gatsby Markdown Starter
