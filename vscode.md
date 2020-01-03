@@ -1,15 +1,13 @@
 ```javascript
 {
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[yaml]": {
     "editor.defaultFormatter": "redhat.vscode-yaml"
   },
-  "editor.fontFamily": "Consolas, Meiryo, 'Courier New', monospace",
+  "diffEditor.ignoreTrimWhitespace": false,
+  "editor.fontFamily": "'源柔ゴシック等幅', Consolas, Meiryo, 'Courier New', monospace",
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
   "explorer.openEditors.visible": 0,
@@ -32,9 +30,11 @@
   "markdown.extension.list.indentationSize": "inherit",
   "markdownlint.config": {
     "code-block-style": false,
-    "fenced-code-language": false,
+    "no-alt-text": false,
     "no-bare-urls": false,
-    "no-inline-html": false
+    "no-duplicate-header": false,
+    "no-inline-html": false,
+    "ul-style": false
   },
   "terminal.integrated.commandsToSkipShell": [
     "-workbench.action.quickOpen"
