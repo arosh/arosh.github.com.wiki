@@ -7,7 +7,7 @@
     "editor.defaultFormatter": "redhat.vscode-yaml"
   },
   "diffEditor.ignoreTrimWhitespace": false,
-  "editor.fontFamily": "'源柔ゴシック等幅', Consolas, Meiryo, 'Courier New', monospace",
+  "editor.fontFamily": "'源柔ゴシック等幅', 'Gen Jyuu Gothic Monospace', Consolas, Meiryo, Osaka-Mono",
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
   "explorer.openEditors.visible": 0,
