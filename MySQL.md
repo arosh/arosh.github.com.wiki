@@ -249,6 +249,6 @@ https://speakerdeck.com/yoshiakiyamasaki/mysqlpahuomansutiyuningutips?slide=39
   * Relay_Master_Log_File
   * Exec_Master_Log_Pos
 
-つまり Read_Master_Log_Pos = Exec_Master_Log_Pos なら SQL スレッドが追い付いている
+つまり Read_Master_Log_Pos = Exec_Master_Log_Pos なら SQL スレッドが追い付いている。Relay_Log_Pos ではないので注意
 
 https://www.slideshare.net/matsunobu/automated-master-failover/14
