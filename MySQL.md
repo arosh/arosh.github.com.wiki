@@ -236,3 +236,19 @@ https://dev.mysql.com/doc/refman/5.7/en/server-shutdown.html
 ### Explain
 
 https://speakerdeck.com/yoshiakiyamasaki/mysqlpahuomansutiyuningutips?slide=39
+
+### SHOW SLAVE STATUS
+
+* マスターのバイナリログのどこまでを読んだか
+  * Master_Log_File
+  * Read_Master_Log_Pos
+* 書き込み中のリレーログのポジション
+  * Relay_Log_File
+  * Relay_Log_Pos
+* SQL スレッドがどこまで実行したか（**マスターのバイナリログ換算**）
+  * Relay_Master_Log_File
+  * Exec_Master_Log_Pos
+
+つまり Read_Master_Log_Pos = Exec_Master_Log_Pos なら SQL スレッドが追い付いている
+
+https://www.slideshare.net/matsunobu/automated-master-failover/14
