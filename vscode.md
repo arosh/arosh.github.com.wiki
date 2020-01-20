@@ -11,6 +11,7 @@
   },
   "diffEditor.ignoreTrimWhitespace": false,
   "editor.fontFamily": "'源柔ゴシック等幅', 'Gen Jyuu Gothic Monospace', Consolas, Meiryo, Osaka-Mono",
+  "explorer.compactFolders": false,
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
   "explorer.openEditors.visible": 0,
