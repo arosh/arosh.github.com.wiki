@@ -97,3 +97,4 @@ location /only-one-if {
 ## 参考資料
 
 * [mod\_rewriteをnginxに移植するコツはifを使わないコト！ \- インフラエンジニアway \- Powered by HEARTBEATS](https://heartbeats.jp/hbblog/2014/12/mod-rewritenginxif.html)
+* [rewrite - nginx url rewriting: difference between break and last - Server Fault](https://serverfault.com/a/829148)
