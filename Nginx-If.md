@@ -93,3 +93,7 @@ location /only-one-if {
 ```
 
 [If Is Evil](https://www.nginx.com/resources/wiki/start/topics/depth/ifisevil/) より
+
+## 参考資料
+
+* [mod\_rewriteをnginxに移植するコツはifを使わないコト！ \- インフラエンジニアway \- Powered by HEARTBEATS](https://heartbeats.jp/hbblog/2014/12/mod-rewritenginxif.html)
