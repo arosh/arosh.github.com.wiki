@@ -64,7 +64,7 @@ location /proxy {
 
 [How nginx "location if" works](http://agentzh.blogspot.com/2011/03/how-nginx-location-if-works.html) より
 
-echo で出力される値は 56 ではなく 76 である。これは [echo_nginx_module](https://www.nginx.com/resources/wiki/modules/echo/) よりも ngx_http_rewrite_module のほうが優先順位が高いため、まず `set $a 32`, `set $a 56` が実行されたあと、`echo "a = $a"` は後回しにされて `set $a 76` が実行される。そのあと `echo "a = $a"` されるためである。
+echo で出力される値は 56 ではなく 76 である。これは [echo_nginx_module](https://www.nginx.com/resources/wiki/modules/echo/) よりも ngx_http_rewrite_module のほうが優先順位が高いためである。まず `set $a 32`, `set $a 56` が実行されたあと、`echo "a = $a"` は後回しにされて `set $a 76` が実行される。`echo "a = $a"` が実行されるのはそのあとであるため、結果的に `$a` には 76 が入っている。
 
 過去にやらかした実例としては以下のものがある。
 
