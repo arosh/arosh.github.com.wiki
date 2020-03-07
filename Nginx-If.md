@@ -7,7 +7,7 @@ https://www.nginx.com/resources/wiki/start/topics/depth/ifisevil/
 
 ## 挙動を解釈するための知識
 
-### ngx_http_rewrite_module に含まれるものと if の組み合わせは期待通りに動く
+### ngx_http_rewrite_module に含まれるものと if の組み合わせはだいたい期待通りに動く
 
 if は [ngx_http_rewrite_module](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html) に含まれる機能である。if 以外に含まれる機能である set, return, rewrite などを if の中に書いた場合はだいたい期待通りに動く。
 
