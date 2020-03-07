@@ -7,20 +7,6 @@ https://www.nginx.com/resources/wiki/start/topics/depth/ifisevil/
 
 ## 挙動を解釈するための知識
 
-### if はディレクティブのようなものを作る
-
-Nginx の設定には、ドキュメントに "if and only if there are no" という記載のある設定項目が多数存在する。
-
-[Nginx どハマりどころ N 選](https://qiita.com/weakboson/items/cc3945dad1b0bff7edc7#%E7%AC%AC1%E4%BD%8D-if-and-only-if-there-are-no-%E5%A4%A7%E6%9D%89)
-
-これは上位のディレクティブでの設定に加えて下位のディレクティブで設定を追加しようとすると上位のディレクティブでの設定が無かったことにされるというものである。
-
-```
-
-```
-
-[How nginx "location if" works](http://agentzh.blogspot.com/2011/03/how-nginx-location-if-works.html) より
-
 ### ngx_http_rewrite_module に含まれるものと if の組み合わせは期待通りに動く
 
 if は [ngx_http_rewrite_module](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html) に含まれる機能である。if 以外に含まれる機能である set, return, rewrite などを if の中に書いた場合はだいたい期待通りに動く。
@@ -42,9 +28,9 @@ location /proxy {
 
 Nginx の設定が上から順に解釈されるわけではないと知っていると身構えてしまうが、if と組み合わせて使われている set は ngx_http_rewrite_module の仲間であり、まるで上から順に解釈されているかのように `http://127.0.0.1:$server_port/76` に proxy される。
 
+しかしながら [If Is Evil](https://www.nginx.com/resources/wiki/start/topics/depth/ifisevil/) にでは if の中に変なものを書いていなくても proxy_pass や try_files が動かなくなる例が紹介されており、油断はできない。
+
 ### if が解釈されるタイミングは結構早い
-
-
 
 Nginx の設定は上から順に解釈されるわけではなく、モジュールごとに決められた優先順位の順番で解釈される。そして ngx_http_rewrite_module の優先順位は結構早い。
 
@@ -79,3 +65,31 @@ location ... {
 ```
 
 if 文の条件が満たされていた場合を考えよう。上から順に解釈されると考えた場合、まず Basic 認証が行われて、それから if 文の中のリダイレクトが解決されると思うかもしれない。しかしながら実際には Basic 認証なしでリダイレクトが解決される。これは [ngx_http_auth_basic_module](http://nginx.org/en/docs/http/ngx_http_auth_basic_module.html) よりも ngx_http_rewrite_module のほうが優先順位が高いためである。
+
+### if はディレクティブのようなものを作る
+
+Nginx の設定には、ドキュメントに "if and only if there are no" という記載のある設定項目が多数存在する。
+
+[Nginx どハマりどころ N 選](https://qiita.com/weakboson/items/cc3945dad1b0bff7edc7#%E7%AC%AC1%E4%BD%8D-if-and-only-if-there-are-no-%E5%A4%A7%E6%9D%89)
+
+これは上位のディレクティブでの設定に加えて下位のディレクティブで設定を追加しようとすると上位のディレクティブでの設定が無かったことにされるというものである。上記の例では上位ディレクティブ (http) で設定した proxy_set_header が無かったことにされてしまっている。
+
+if はディレクティブのようなものを作るということを知っていれば以下の例で add_header が両方とも実行されないことについて納得できるようになるだろう。
+
+```nginx
+location /only-one-if {
+    set $true 1;
+
+    if ($true) {
+        add_header X-First 1;
+    }
+
+    if ($true) {
+        add_header X-Second 2;
+    }
+
+    return 204;
+}
+```
+
+[If Is Evil](https://www.nginx.com/resources/wiki/start/topics/depth/ifisevil/) より
