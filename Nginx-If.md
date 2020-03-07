@@ -21,8 +21,61 @@ Nginx の設定には、ドキュメントに "if and only if there are no" と�
 
 [How nginx "location if" works](http://agentzh.blogspot.com/2011/03/how-nginx-location-if-works.html) より
 
+### ngx_http_rewrite_module に含まれるものと if の組み合わせは期待通りに動く
+
+if は [ngx_http_rewrite_module](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html) に含まれる機能である。if 以外に含まれる機能である set, return, rewrite などを if の中に書いた場合はだいたい期待通りに動く。
+
+たとえば以下の例を考えよう。
+
+```nginx
+location /proxy {
+    set $a 32;
+    if ($a = 32) {
+        set $a 56;
+    }
+    set $a 76;
+    proxy_pass http://127.0.0.1:$server_port/$a;
+}
+```
+
+[How nginx "location if" works](http://agentzh.blogspot.com/2011/03/how-nginx-location-if-works.html) より
+
+Nginx の設定が上から順に解釈されるわけではないと知っていると身構えてしまうが、if と組み合わせて使われている set は ngx_http_rewrite_module の仲間であり、まるで上から順に解釈されているかのように `http://127.0.0.1:$server_port/76` に proxy される。
+
 ### if が解釈されるタイミングは結構早い
 
-if は [ngx_http_rewrite_module](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html) に含まれる機能である。
 
-nginx の設定は上から順に解釈されるわけではなく、モジュールごとに決められた優先順位の順番で解釈される。そして ngx_http_rewrite_module の優先順位は結構早い。
+
+Nginx の設定は上から順に解釈されるわけではなく、モジュールごとに決められた優先順位の順番で解釈される。そして ngx_http_rewrite_module の優先順位は結構早い。
+
+たとえば以下の例を考えよう。
+
+```nginx
+location /proxy {
+    set $a 32;
+    if ($a = 32) {
+        set $a 56;
+        echo "a = $a";
+    }
+    set $a 76;
+    proxy_pass http://127.0.0.1:$server_port/$a;
+}
+```
+
+[How nginx "location if" works](http://agentzh.blogspot.com/2011/03/how-nginx-location-if-works.html) より
+
+echo で出力される値は 56 ではなく 76 である。これは [echo_nginx_module](https://www.nginx.com/resources/wiki/modules/echo/) よりも ngx_http_rewrite_module のほうが優先順位が高いため、まず `set $a 32`, `set $a 56` が実行されたあと、`echo "a = $a"` は後回しにされて `set $a 76` が実行される。そのあと `echo "a = $a"` されるためである。
+
+過去にやらかした実例としては以下のものがある。
+
+```nginx
+location ... {
+  auth_basic $host;
+  auth_basic_user_file $document_root/.htpasswd;
+  if (...) {
+    return 301 ...;
+  }
+}
+```
+
+if 文の条件が満たされていた場合を考えよう。上から順に解釈されると考えた場合、まず Basic 認証が行われて、それから if 文の中のリダイレクトが解決されると思うかもしれない。しかしながら実際には Basic 認証なしでリダイレクトが解決される。これは [ngx_http_auth_basic_module](http://nginx.org/en/docs/http/ngx_http_auth_basic_module.html) よりも ngx_http_rewrite_module のほうが優先順位が高いためである。
