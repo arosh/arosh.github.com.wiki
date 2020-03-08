@@ -3,3 +3,5 @@
 * https://tech.misoca.jp/entry/2019/11/18/150000
 * https://qiita.com/kg0r0/items/954549ff0ea59c411f8a
 * https://qiita.com/okuoku/items/51e12289061ade156107
+* https://www.digitalocean.com/community/tutorials/how-to-protect-private-kubernetes-services-behind-a-github-login-with-oauth2_proxy
+* https://qiita.com/minamijoyo/items/52041ff8628263355810
