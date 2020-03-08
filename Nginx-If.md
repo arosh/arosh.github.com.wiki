@@ -28,7 +28,7 @@ location /proxy {
 
 Nginx の設定が上から順に解釈されるわけではないと知っていると身構えてしまうが、if と組み合わせて使われている set は ngx_http_rewrite_module の仲間であり、まるで上から順に解釈されているかのように `http://127.0.0.1:$server_port/76` に proxy される。
 
-しかしながら [If Is Evil](https://www.nginx.com/resources/wiki/start/topics/depth/ifisevil/) にでは if の中に変なものを書いていなくても proxy_pass や try_files が動かなくなる例が紹介されており、油断はできない。
+しかしながら [If Is Evil](https://www.nginx.com/resources/wiki/start/topics/depth/ifisevil/) では if の中に変なものを書いていなくても proxy_pass や try_files が動かなくなる例が紹介されており、油断はできない。
 
 ### if が解釈されるタイミングは結構早い
 
