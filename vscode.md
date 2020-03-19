@@ -38,13 +38,16 @@
     "no-bare-urls": false,
     "no-duplicate-header": false,
     "no-inline-html": false,
-    "ul-style": false
+    "ul-style": false,
+    "header-style": {
+      "style": "atx"
+    },
   },
   "terminal.integrated.commandsToSkipShell": [
     "-workbench.action.quickOpen"
   ],
   "yaml.format.enable": true,
-  "yaml.format.singleQuote": true
+  "yaml.format.singleQuote": true,
 }
 ```
 
