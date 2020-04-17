@@ -11,6 +11,7 @@
   },
   "diffEditor.ignoreTrimWhitespace": false,
   "editor.fontFamily": "'源柔ゴシック等幅', 'Gen Jyuu Gothic Monospace', Consolas, Meiryo, Osaka-Mono",
+  "editor.renderControlCharacters": true,
   "explorer.compactFolders": false,
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
@@ -34,20 +35,20 @@
   "markdown.extension.list.indentationSize": "inherit",
   "markdownlint.config": {
     "code-block-style": false,
+    "header-style": {
+      "style": "atx"
+    },
     "no-alt-text": false,
     "no-bare-urls": false,
     "no-duplicate-header": false,
     "no-inline-html": false,
-    "ul-style": false,
-    "header-style": {
-      "style": "atx"
-    },
+    "ul-style": false
   },
   "terminal.integrated.commandsToSkipShell": [
     "-workbench.action.quickOpen"
   ],
   "yaml.format.enable": true,
-  "yaml.format.singleQuote": true,
+  "yaml.format.singleQuote": true
 }
 ```
 
