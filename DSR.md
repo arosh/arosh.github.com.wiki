@@ -8,7 +8,6 @@ ARP announcement (a.k.a. GARP) で広報する IP アドレスを制御する。
 
 DSR では VIP を lo につけるが、それを eth0 から広報されると困るので arp_announce = 2 にする必要がある。
 
-
 ## arp_ignore
 
 ARP request が来た時の応答を制御する。
@@ -18,6 +17,12 @@ ARP request が来た時の応答を制御する。
 * 2～8 では、もっと厳しい制限が付く
 
 DSR では lo につけられた VIP の問い合わせを eth0 で応答すると困るので arp_ignore = 1 以上にする必要がある。
+
+## rp_filter
+
+ルーターのような挙動を制限する設定。Linux カーネルのデフォルトでは 0 なのだが、少なくとも Ubuntu 20.04 では 2 になっている。
+
+https://mano.xyz/2008/
 
 ## /proc/sys/net/ipv4/conf/{default,all}
 
