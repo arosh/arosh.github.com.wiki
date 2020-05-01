@@ -19,6 +19,14 @@ ARP request が来た時の応答を制御する。
 
 DSR では lo につけられた VIP の問い合わせを eth0 で応答すると困るので arp_ignore = 1 以上にする必要がある。
 
+## /proc/sys/net/ipv4/conf/{default,all}
+
+default は新たに追加されたインターフェースのデフォルト設定を提供する。
+
+all はインターフェースごとの明示的な設定が行われなかった場合のフォールバックを提供する。
+
+https://access.redhat.com/documentation/ja-jp/red_hat_enterprise_linux/6/html/deployment_guide/s2-proc-dir-sys
+
 ## References
 
 * https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt
