@@ -32,6 +32,12 @@
   "git.confirmSync": false,
   "git.enableSmartCommit": true,
   "go.useLanguageServer": true,
+  "go.lintTool": "golangci-lint",
+  "go.lintFlags": [
+    "--fast",
+    "-E",
+    "bodyclose"
+  ],
   "markdown.extension.list.indentationSize": "inherit",
   "markdownlint.config": {
     "code-block-style": false,
