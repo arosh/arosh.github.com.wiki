@@ -48,7 +48,10 @@
     "no-bare-urls": false,
     "no-duplicate-header": false,
     "no-inline-html": false,
-    "ul-style": false
+    "ul-style": false,
+    "ul-indent": {
+      "indent": 4
+    }
   },
   "terminal.integrated.commandsToSkipShell": [
     "-workbench.action.quickOpen"
