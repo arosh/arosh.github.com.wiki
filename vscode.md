@@ -100,5 +100,5 @@
 ## golangci-lint
 
 ```
---enable-all -D funlen -D gomnd -D goerr113 -D wsl -D gochecknoglobals -D godot -D testpackage -D lll -D gomodguard
+--enable-all -D funlen -D gomnd -D goerr113 -D wsl -D gochecknoglobals -D godot -D testpackage -D lll -D gomodguard -D gochecknoinits
 ```
