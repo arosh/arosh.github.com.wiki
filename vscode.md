@@ -1,6 +1,12 @@
-```javascript
+```jsonc
 {
   "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescript]": {
@@ -12,6 +18,18 @@
   "diffEditor.ignoreTrimWhitespace": false,
   "editor.fontFamily": "'源柔ゴシック等幅', 'Gen Jyuu Gothic Monospace', Consolas, Meiryo, Osaka-Mono",
   "editor.renderControlCharacters": true,
+  "editor.tokenColorCustomizations": {
+    "[Default Dark+]": {
+      "textMateRules": [
+        {
+          "scope": ["variable.other.constant", "variable.other.enummember"],
+          "settings": {
+            "foreground": "#9CDCFE"
+          }
+        }
+      ]
+    }
+  },
   "explorer.compactFolders": false,
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
@@ -31,13 +49,10 @@
   "git.autofetch": true,
   "git.confirmSync": false,
   "git.enableSmartCommit": true,
-  "go.useLanguageServer": true,
+  "go.lintFlags": ["--fast", "-E", "bodyclose"],
   "go.lintTool": "golangci-lint",
-  "go.lintFlags": [
-    "--fast",
-    "-E",
-    "bodyclose"
-  ],
+  "go.testFlags": ["-v"],
+  "go.useLanguageServer": true,
   "markdown.extension.list.indentationSize": "inherit",
   "markdownlint.config": {
     "code-block-style": false,
@@ -48,14 +63,12 @@
     "no-bare-urls": false,
     "no-duplicate-header": false,
     "no-inline-html": false,
-    "ul-style": false,
     "ul-indent": {
       "indent": 4
-    }
+    },
+    "ul-style": false
   },
-  "terminal.integrated.commandsToSkipShell": [
-    "-workbench.action.quickOpen"
-  ],
+  "terminal.integrated.commandsToSkipShell": ["-workbench.action.quickOpen"],
   "yaml.format.enable": true,
   "yaml.format.singleQuote": true
 }
