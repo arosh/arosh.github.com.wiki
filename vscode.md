@@ -17,7 +17,6 @@
   },
   "diffEditor.ignoreTrimWhitespace": false,
   "editor.fontFamily": "'源柔ゴシック等幅', 'Gen Jyuu Gothic Monospace', Consolas, Meiryo, Osaka-Mono",
-  "editor.renderControlCharacters": true,
   "editor.tokenColorCustomizations": {
     // https://github.com/microsoft/vscode/issues/97373
     "[Default Dark+]": {
