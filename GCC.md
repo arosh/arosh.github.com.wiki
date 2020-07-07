@@ -3,3 +3,8 @@
 * https://stackoverflow.com/questions/9398046/useful-gcc-flags-to-improve-security-of-your-programs
 * https://gist.github.com/jrelo/f5c976fdc602688a0fd40288fde6d886
 * https://www.ipa.go.jp/security/awareness/vendor/programmingv2/contents/c905.html
+* https://cansecwest.com/csw08/csw08-holtmann.pdf
+* https://security.stackexchange.com/questions/24444/what-is-the-most-hardened-set-of-options-for-gcc-compiling-c-c
+* https://stackoverflow.com/questions/13544512/what-is-the-most-hardened-set-of-options-for-gcc-compiling-c-c
+* https://wiki.debian.org/Hardening
+* https://wiki.ubuntu.com/ToolChain/CompilerFlags
