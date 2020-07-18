@@ -150,7 +150,7 @@ Basic 認証や Digest 認証でユーザー情報を扱う機会があるが、
 
 認証のためのコアモジュールで、たとえば認証の設定に必要不可欠な AuthType はこのモジュールによって提供されている。
 
-### mod_authz_host
+### mod_authz_host, mod_authz_groupfile, mod_authz_user, mod_authz_dbm, mod_authz_owner, mod_authz_dbd
 
 こちらは認可のためのモジュール。
 
