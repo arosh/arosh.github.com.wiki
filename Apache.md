@@ -133,3 +133,34 @@ LoadModule dir_module modules/mod_dir.so
 LoadModule alias_module modules/mod_alias.so
 #LoadModule rewrite_module modules/mod_rewrite.so
 ```
+
+### mpm_event_module, mpm_prefork_module, mpm_worker_module
+
+Multi-Processing Module (MPM) として何を使うか。Apache 2.4 からは event がデフォルト。
+
+### mod_authn_file, mod_authn_dbm, mod_authn_anon, mod_authn_dbd, mod_authn_socache
+
+Basic 認証や Digest 認証でユーザー情報を扱う機会があるが、ユーザー情報を保存するデータストアは認証のモジュールからは切り出されてプラガブルになっている。
+
+よく使われるものは mod_authn_file で、これは AuthUserFile、つまり `.htpasswd` を使うのに必要。
+
+おもしろいのは mod_authn_dbd で、これを使うといろいろな [SQL データベース](https://httpd.apache.org/docs/2.4/mod/mod_dbd.html#dbdriver) にユーザー情報を格納できる。しかし静的コンテンツへのアクセスごとにデータベースへの問い合わせが発生するのは遅いので mod_authn_socache によって認証情報をキャッシュすることができる。
+
+### mod_authn_core
+
+認証のためのコアモジュールで、たとえば認証の設定に必要不可欠な AuthType はこのモジュールによって提供されている。
+
+### mod_authz_host
+
+こちらは認可のためのモジュール。
+
+* mod_authz_host … 接続元のホストの IP やドメイン名によって認可が行えるモジュール。`Require local` と書くとローカルホストからの接続のみ許可することができる
+* mod_authz_groupfile … `mygroup: bob joe anne` のような書式で書かれたテキストファイルを AuthGroupFile で与えることで特定のグループに含まれるユーザーにアクセスを認可することができる
+* mod_authz_user … `Require user` によって特定のユーザーにアクセスを許可することができる
+* mod_authz_dbm … GDBM などに認可情報を格納できる
+* mod_authz_owner … アクセスしようとしているファイルのオーナー情報とアクセスしようしているユーザー名の比較によってアクセスを許可することができる
+* mod_authz_dbd … [SQL データベース](https://httpd.apache.org/docs/2.4/mod/mod_dbd.html#dbdriver) に認可情報を格納できる
+
+### mod_authz_core
+
+認可のためのコアモジュールで、たとえば認可の設定に必要不可欠な Require はこのモジュールによって提供されている。
