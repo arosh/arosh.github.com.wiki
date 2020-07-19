@@ -207,3 +207,57 @@ RFC 2616、すなわち Cache-Control により動的コンテンツを Apache �
 ### mod_socache_shmcb, mod_socache_dbm, mod_socache_memcache
 
 shared object cache のそれぞれのバックエンドに対応するモジュール。
+
+### mod_watchdog
+
+定期的にタスクを実行する機能を他のモジュールに提供するモジュール。mod_heartbeat, mod_heartmonitor, mod_md, mod_proxy_hcheck が利用するらしい。
+
+### mod_macro
+
+`<Macro>` セクションによってテンプレートを作り `Use` ディレクティブによって実体化可能なマクロを利用するためのモジュール。
+
+### mod_dbd
+
+mod_authz_dbd のように SQL データベースをストレージバックエンドとして利用するモジュールにストレージバックエンドの実体を提供するモジュール。
+
+### mod_bucketeer
+
+ドキュメントなし。
+
+### mod_dumpio
+
+デバッグ用にすべての生のリクエストとレスポンスをログに出力するモジュール。
+
+### mod_echo
+
+プロトコルモジュールの実装例として提供されているエコーサーバー。
+
+### mod_example_hooks
+
+SetHandler によってコールバックとして設定されるモジュールの実装例。
+
+### mod_case_filter, mod_case_filter_in, mod_example_ipc
+
+ドキュメントなし。
+
+### mod_buffer
+
+高コストなバックエンドに接続しているとき、低速なクライアントへのレスポンスの遅延がバックエンドのリソース占有時間を増大させることがある。このような場合はレスポンスを Apache でバッファリングしてバックエンドのリソースを解放することが有効である。mod_buffer はそのためのバッファリングの仕組みを提供するモジュールである。
+
+### mod_data
+
+何に使えるのか不明だが、リソースをリクエストしたときにリソースではなくリソースの RFC2397 data URL 形式のテキストが得られるようになるモジュール。
+
+### mod_ratelimit
+
+`SetOutputFilter RATE_LIMIT` を指定することによりレートリミットを設定することができるモジュール。
+
+### mod_reqtimeout
+
+`RequestReadTimeout` ディレクティブによりタイムアウトを設定できるようになるモジュール。
+
+### mod_ext_filter
+
+外部コマンドをフィルターとしてレスポンスを変換してからクライアントに返すことができるモジュール。レスポンスごとにプロセス呼び出しが発生するため遅いが、シンプルに実装できる。
+
+
