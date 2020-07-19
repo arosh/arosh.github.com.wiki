@@ -197,3 +197,13 @@ IIS の拡張に使われる Internet Server extension API を利用するため
 
 Apache の起動時に指定したファイルをメモリにキャッシュして絶対にオンメモリで処理したいときに使うモジュール。ファイルを変更させた場合には Apache を再起動しなければならないなど不便な点も多い。
 
+### mod_cache, mod_cache_disk, mod_cache_socache
+
+RFC 2616、すなわち Cache-Control により動的コンテンツを Apache でキャッシュするモジュール。キャッシュした内容を保存するストレージバックエンドは切り出されている
+
+* mod_cache_disk … ディスクに書き出す
+* mod_cache_socache … Redis や memcached といった [shared object cache](https://httpd.apache.org/docs/2.4/socache.html) にキャッシュを保存するためのモジュール。実際に利用される shared object cache の実装のモジュールも追加でロードする必要がある
+
+### mod_socache_shmcb, mod_socache_dbm, mod_socache_memcache
+
+shared object cache のそれぞれのバックエンドに対応するモジュール。
