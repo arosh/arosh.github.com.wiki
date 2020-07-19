@@ -1,4 +1,4 @@
-`httpd:2.4.38` の `httpd.conf` には以下のように利用できるモジュールが列挙されている。これをそれぞれ調べた。
+`httpd:2.4.38` の `httpd.conf` には以下のように利用できるモジュールが列挙されている。それぞれのモジュールの目的を簡単に調べた。
 
 ```
 LoadModule mpm_event_module modules/mod_mpm_event.so
