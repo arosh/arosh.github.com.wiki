@@ -142,13 +142,13 @@ Multi-Processing Module (MPM) として何を使うか。Apache 2.4 からは ev
 
 Basic 認証や Digest 認証でユーザー情報を扱う機会があるが、ユーザー情報を保存するデータストアは認証のモジュールからは切り出されてプラガブルになっている。
 
-よく使われるものは mod_authn_file で、これは AuthUserFile、つまり `.htpasswd` を使うのに必要。
+よく使われるものは mod_authn_file で、これは AuthUserFile ディレクティブ、つまり `.htpasswd` を使うのに必要。
 
 おもしろいのは mod_authn_dbd で、これを使うといろいろな [SQL データベース](https://httpd.apache.org/docs/2.4/mod/mod_dbd.html#dbdriver) にユーザー情報を格納できる。しかし静的コンテンツへのアクセスごとにデータベースへの問い合わせが発生するのは遅いので mod_authn_socache によって認証情報をキャッシュすることができる。
 
 ### mod_authn_core
 
-認証のためのコアモジュールで、たとえば認証の設定に必要不可欠な AuthType はこのモジュールによって提供されている。
+認証のためのコアモジュールで、たとえば認証の設定に必要不可欠な AuthType ディレクティブはこのモジュールによって提供されている。
 
 ### mod_authz_host, mod_authz_groupfile, mod_authz_user, mod_authz_dbm, mod_authz_owner, mod_authz_dbd
 
@@ -164,3 +164,24 @@ Basic 認証や Digest 認証でユーザー情報を扱う機会があるが、
 ### mod_authz_core
 
 認可のためのコアモジュールで、たとえば認可の設定に必要不可欠な Require はこのモジュールによって提供されている。
+
+### mod_authnz_ldap, mod_authnz_fcgi
+
+認証認可で共用のモジュールもある。それぞれ LDAP と FastCGI バックエンドに認証認可を委譲する。
+
+### mod_access_compat
+
+古き良き Order, Allow, Deny ディレクティブを使うのに必要。mod_authz_core が提供する Require への移行が推奨されている。
+
+### mod_auth_basic
+
+HTTP Basic 認証の実装を含むモジュール。認証の実装は mod_authn_* に移譲されている。
+
+### mod_auth_form
+
+Basic 認証ではなく HTTP POST と Cookie セッションによって認証が行えるモジュール。典型的には `httpd_username` と `httpd_password` というパラメータで認証情報を送信する `<form>` を作ることで実装できる。
+
+### mod_auth_digest
+
+HTTP Digest 認証の実装を含むモジュール。
+
