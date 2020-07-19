@@ -185,3 +185,15 @@ Basic 認証ではなく HTTP POST と Cookie セッションによって認証�
 
 HTTP Digest 認証の実装を含むモジュール。
 
+### mod_allowmethods
+
+利用可能な HTTP メソッドを制限する AllowMethods ディレクティブが使用可能になる。
+
+### mod_isapi
+
+IIS の拡張に使われる Internet Server extension API を利用するためのモジュール。もちろん Windows 用。
+
+### mod_file_cache
+
+Apache の起動時に指定したファイルをメモリにキャッシュして絶対にオンメモリで処理したいときに使うモジュール。ファイルを変更させた場合には Apache を再起動しなければならないなど不便な点も多い。
+
