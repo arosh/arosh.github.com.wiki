@@ -402,3 +402,16 @@ Apache だけでセッションを実現するモジュール。`SessionHeader` 
 
 `mod_session_crypto` を使えばセッションのデータをシークレットで暗号化できる。`SessionHeader` や `HTTP_SESSION` で読み書きされるデータは平文のまま扱える。
 
+### mod_slotmem_shm, mod_slotmem_plain
+
+謎。モジュールの開発者向け？
+
+### mod_ssl
+
+SSL を有効化するための設定。
+
+### mod_optional_hook_export, mod_optional_hook_import, mod_optional_fn_import, mod_optional_fn_export
+
+謎
+
+### mod_dialup
