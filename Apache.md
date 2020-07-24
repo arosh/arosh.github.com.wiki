@@ -444,3 +444,9 @@ mod_heartbeat が広報したハートビートを mod_heartmonitor で受け取
 
 WebDAV を利用するためのモジュール。
 
+### mod_status
+
+`SetHandler server-status` を設定することで Apache の状態を監視可能なエンドポイントを設定できる。
+
+
+
