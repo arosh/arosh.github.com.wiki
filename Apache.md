@@ -483,3 +483,42 @@ mod_dav モジュールのバックエンドとして Apache が動いている�
 
 mod_dev モジュールのバックエンドから利用するためのロックの API を提供するモジュール。
 
+### mod_vhost_alias
+
+バーチャルホストに応じて `DocumentRoot` と `ScriptAlias` を動的に決定することができるモジュール。それ以外の設定で動的に変更できるのは `.htaccess` を使って変更できるディレクティブに限られるのが惜しい。
+
+### mod_negotiation
+
+HTTP content negotiation、すなわち `Accept-Language` などのリクエストヘッダに応じて適切なレスポンスを返すことができる仕組みを利用するためのモジュール。
+
+### mod_dir
+
+URL にディレクトリ名が指定されたときの挙動をサポートするモジュール。`DirectoryIndex` ディレクティブの指定により `index.html` を返したりする機能を含む。
+
+### mod_imagemap
+
+インフラエンジニアの中で利用経験がある人は少ないのではないかと思うが、HTML image map という仕様により画像中の指定された部分にリンクや代替テキストを付与することができる。例としては以下のページを参照。
+
+https://www.w3schools.com/html/html_images_imagemap.asp
+
+このために必要な map ファイルの生成をサポートするモジュール。
+
+### mod_actions
+
+特定の条件のリクエストがあったとき、指定した CGI を呼び出すモジュール。`Action` ディレクティブでは指定した MIME タイプがリクエストされたときに CGI を呼び出す。`Script` ディレクティブでは指定した HTTP メソッドがリクエストされたときに CGI を呼び出す。
+
+### mod_speling
+
+リクエストされたドキュメントは見つからないが、それによく似た名前のドキュメントが見つかった場合に代わりにレスポンスを返す機能を提供するモジュール。大文字小文字の区別と、一文字までの綴りの間違いに対応する。
+
+### mod_userdir
+
+しばしば見かける `http://example.com/~user/` のリクエストによりユーザーディレクトリを返す機能を提供するモジュール。
+
+### mod_alias
+
+`Alias`, `Redirect`, `ScriptAlias` を提供するモジュール。
+
+### mod_rewrite
+
+URL の書き換え、すなわち内部リダイレクトを実現するためのモジュール。nginx でいう `rewrite` である。
