@@ -364,3 +364,32 @@ Cookie ベースのユーザートラッキングを提供するモジュール�
 
 リクエストの情報（たとえば User-Agent や Remote_Host）がパターンにマッチするかどうかによって環境変数に値を設定する SetEnvIf などのディレクティブを提供するモジュール。
 
+### mod_version
+
+`IfVersion` セクションによりバージョン依存の設定を入れる。
+
+### mod_remoteip
+
+L7LB 配下に Apache がいるとき接続元 IP アドレスが L7LB になってしまう問題の対処として `RemoteIPHeader` ディレクティブにより指定された `X-Forwarded-For` などのリクエストヘッダを接続元 IP アドレスと解釈して上書きする機能を提供するモジュール。
+
+### mod_proxy
+
+フォワードプロキシ、またはリバースプロキシの機能を提供するモジュール。関連するモジュールが多数ある。
+
+以下はプロキシしたいプロトコルによって必要となるモジュールである。
+
+* mod_proxy_connect … SSL をトンネリングする場合に必要となる CONNECT メソッドをサポート
+* mod_proxy_ftp
+* mod_proxy_http
+* mod_proxy_fcgi
+* mod_proxy_scgi
+* mod_proxy_uwsgi
+* mod_proxy_fdpass … AF_UNIX domain socket へのプロキシをサポート
+* mod_proxy_wstunnel … WebSocket のトンネリングをサポート
+* mod_proxy_ajp … Apache JServ Protocol をサポート
+
+以下はそのほかの機能を提供するモジュールである。
+
+* mod_proxy_balancer … ロードバランシングのアルゴリズムを実装したモジュール
+* mod_proxy_express … DBM ファイルに ServerName とバックエンドの URL を書き込むことにより動的にリバースプロキシを構成するためのモジュール
+* mod_proxy_hcheck … ヘルスチェックの機能を実装したモジュール
