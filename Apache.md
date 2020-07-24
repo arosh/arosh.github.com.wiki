@@ -393,3 +393,12 @@ L7LB 配下に Apache がいるとき接続元 IP アドレスが L7LB になっ
 * mod_proxy_balancer … ロードバランシングのアルゴリズムを実装したモジュール
 * mod_proxy_express … DBM ファイルに ServerName とバックエンドの URL を書き込むことにより動的にリバースプロキシを構成するためのモジュール
 * mod_proxy_hcheck … ヘルスチェックの機能を実装したモジュール
+
+### mod_session
+
+Apache だけでセッションを実現するモジュール。`SessionHeader` ディレクティブで指定したリクエストヘッダを設定することでセッションに書き込み、`SessionEnv On` を設定して `HTTP_SESSION` 環境変数を読みだすことでセッションを読み出すことができる。
+
+`mod_session_cookie` を使えばセッションのデータの保存先が Cookie に、`mod_session_dbd` を使えば `mod_dbd` に対応しているデータベースが保存先になる。
+
+`mod_session_crypto` を使えばセッションのデータをシークレットで暗号化できる。`SessionHeader` や `HTTP_SESSION` で読み書きされるデータは平文のまま扱える。
+
