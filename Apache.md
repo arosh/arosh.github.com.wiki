@@ -446,7 +446,40 @@ WebDAV を利用するためのモジュール。
 
 ### mod_status
 
-`SetHandler server-status` を設定することで Apache の状態を監視可能なエンドポイントを設定できる。
+`SetHandler server-status` を設定することで Apache の状態を、たとえば処理中のリクエスト数などを出力するエンドポイントを作成できる。
 
+### mod_autoindex
 
+[公開リポジトリ](http://ftp.jaist.ac.jp/pub/) でよく見かけるようなディレクトリインデックスを表示するためのモジュール。
+
+### mod_asis
+
+ファイルの内容をそのまま HTTP のレスポンスとして返す `send-as-is` ハンドラーを提供する。たとえばファイルの先頭に
+
+```text
+Status: 301 Moved Permanently
+Location: http://example.com/
+```
+
+のように書いたファイルを設置すれば 301 が返せるようになる。
+
+### mod_info
+
+`SetHandler server-info` を設定することで Apache の情報、たとえばバージョンや利用可能なモジュールを出力するエンドポイントを作成できる。
+
+### mod_suexec
+
+`SuexecUserGroup` ディレクティブにより CGI を実行するときのユーザーとグループを設定できる。
+
+### mod_cgi, mod_cgid
+
+`cgi-script` ハンドラーを設定することで CGI を実行することができるようになるモジュール。mpm_prefork_module 以外を使っているときは mod_cgid を使う必要がある。
+
+### mod_dav_fs
+
+mod_dav モジュールのバックエンドとして Apache が動いているファイルシステムを利用するためのモジュール。基本的な使い方なので、単に `Dav On` と指定するだけで `Dav filesystem` と指定したのと同じことになる。
+
+### mod_dav_lock
+
+mod_dev モジュールのバックエンドから利用するためのロックの API を提供するモジュール。
 
