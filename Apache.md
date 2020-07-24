@@ -390,7 +390,7 @@ L7LB 配下に Apache がいるとき接続元 IP アドレスが L7LB になっ
 
 以下はそのほかの機能を提供するモジュールである。
 
-* mod_proxy_balancer … ロードバランシングのアルゴリズムを実装したモジュール
+* mod_proxy_balancer … リバースプロキシをロードバランサーとして利用するためのコア機能を提供するモジュール。ロードバランシングのアルゴリズムの実装は別で提供されている
 * mod_proxy_express … DBM ファイルに ServerName とバックエンドの URL を書き込むことにより動的にリバースプロキシを構成するためのモジュール
 * mod_proxy_hcheck … ヘルスチェックの機能を実装したモジュール
 
@@ -427,3 +427,20 @@ https://httpd.apache.org/docs/2.4/howto/http2.html
 ### mod_proxy_http2
 
 mod_proxy を HTTP/2 に対応させるモジュール。HTTP/2 over TCP (h2c) も使える。
+
+### mod_lbmethod_byrequests, mod_lbmethod_bytraffic, mod_lbmethod_bybusyness, mod_lbmethod_heartbeat
+
+mod_proxy_balancer で利用されるロードバランシングのアルゴリズムの実装を提供するモジュール。
+
+### mod_unixd
+
+指定された `User` や `Group` に降格したり `ChrootDir` で指定したディレクトリに chroot するなどの簡易的なセキュリティ対策を実現するためのモジュール。
+
+### mod_heartbeat, mod_heartmonitor
+
+mod_heartbeat が広報したハートビートを mod_heartmonitor で受け取って mod_lbmethod_heartbeat で利用するといった機能を提供するモジュール。
+
+### mod_dav
+
+WebDAV を利用するためのモジュール。
+
