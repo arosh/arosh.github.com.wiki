@@ -415,3 +415,15 @@ SSL を有効化するための設定。
 謎
 
 ### mod_dialup
+
+ダイヤルアップモデムに適した帯域制限を設定することができるモジュール。
+
+### mod_http2
+
+Apache で HTTP/2 を利用するためのモジュール。HTTP/2 対応については以下のチュートリアルがある。
+
+https://httpd.apache.org/docs/2.4/howto/http2.html
+
+### mod_proxy_http2
+
+mod_proxy を HTTP/2 に対応させるモジュール。HTTP/2 over TCP (h2c) も使える。
