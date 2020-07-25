@@ -408,7 +408,7 @@ Apache だけでセッションを実現するモジュール。`SessionHeader` 
 
 ### mod_ssl
 
-SSL を有効化するための設定。
+SSL を有効化するためのモジュール。
 
 ### mod_optional_hook_export, mod_optional_hook_import, mod_optional_fn_import, mod_optional_fn_export
 
