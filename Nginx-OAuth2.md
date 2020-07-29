@@ -6,3 +6,4 @@
 * https://www.digitalocean.com/community/tutorials/how-to-protect-private-kubernetes-services-behind-a-github-login-with-oauth2_proxy
 * https://qiita.com/minamijoyo/items/52041ff8628263355810
 * https://mikan.github.io/2018/05/23/enable-oauth-to-your-nginx-by-oauth2-proxy-and-auth0/
+* https://github.com/vouch/vouch-proxy
