@@ -6,7 +6,7 @@ https://github.com/torvalds/linux/commit/a5089a95d84c1e861e2d1f549ae368c8e89e367
 
 https://kernel.ubuntu.com/~kernel-ppa/mainline/v5.8-rc7/amd64/
 
-以下のファイルををダウンロードしてきて `dpkg -i` する。
+以下のファイルをダウンロードしてきて `dpkg -i` する。
 
 * linux-image-unsigned-5.8.0-050800rc7-generic_5.8.0-050800rc7.202007262231_amd64.deb
 * linux-modules-5.8.0-050800rc7-generic_5.8.0-050800rc7.202007262231_amd64.deb
