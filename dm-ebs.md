@@ -61,5 +61,10 @@ loop0           0   4096      0    4096    4096    1 mq-deadline     256 128    
 sda             0   4096      0    4096     512    1 none            332 128    0B
 ├─sda1          0   4096      0    4096     512    1 none            332 128    0B
 └─sda2          0   4096      0    4096     512    1 none            332 128    0B
+sho_iizuka@dm-ebs:~/ebs$ sudo mount /dev/mapper/hello /mnt/
+sho_iizuka@dm-ebs:~/ebs$ ls /mnt/
+hello.txt
+sho_iizuka@dm-ebs:~/ebs$ cat /mnt/hello.txt
+Hello, world!
 sho_iizuka@dm-ebs:~/ebs$
 ```
