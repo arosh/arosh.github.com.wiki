@@ -16,5 +16,6 @@ https://kernel.ubuntu.com/~kernel-ppa/mainline/v5.8-rc7/amd64/
 ```shell
 fallocate -l 128M disk.img
 sudo losetup --sector-size 4096 -f disk.img
+DEV=/dev/loop0
 echo "0 $(sudo blockdev --getsz ${DEV}) ebs ${DEV} 0 1" | sudo dmsetup create foo
 ```
