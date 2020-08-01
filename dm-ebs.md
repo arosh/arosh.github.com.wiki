@@ -13,3 +13,8 @@ https://kernel.ubuntu.com/~kernel-ppa/mainline/v5.8-rc7/amd64/
 * linux-headers-5.8.0-050800rc7_5.8.0-050800rc7.202007262231_all.deb
 * linux-headers-5.8.0-050800rc7-generic_5.8.0-050800rc7.202007262231_amd64.deb
 
+```shell
+fallocate -l 128M disk.img
+sudo losetup --sector-size 4096 -f disk.img
+echo "0 $(sudo blockdev --getsz ${DEV}) ebs ${DEV} 0 1" | sudo dmsetup create foo
+```
