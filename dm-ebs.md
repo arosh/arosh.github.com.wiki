@@ -99,7 +99,20 @@ loop1              0   4096      0    4096    4096    1 mq-deadline     256 128 
 sda                0   4096      0    4096     512    1 none            332 128    0B
 ├─sda1             0   4096      0    4096     512    1 none            332 128    0B
 └─sda2             0   4096      0    4096     512    1 none            332 128    0B
+sho_iizuka@dm-ebs:~/ebs$ sudo mkfs.xfs /dev/vg/lvol0
+meta-data=/dev/vg/lvol0          isize=512    agcount=4, agsize=7936 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=0, rmapbt=0, reflink=0
+data     =                       bsize=4096   blocks=31744, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0 ftype=1
+log      =internal log           bsize=4096   blocks=855, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+sho_iizuka@dm-ebs:~/ebs$ sudo mount /dev/vg/lvol0 /mnt/
+sho_iizuka@dm-ebs:~/ebs$ echo "Hello, world!" | sudo tee /mnt/hello.txt
+Hello, world!
+sho_iizuka@dm-ebs:~/ebs$ cat /mnt/hello.txt
+Hello, world!
 sho_iizuka@dm-ebs:~/ebs$
-
-
 ```
