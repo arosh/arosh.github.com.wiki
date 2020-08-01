@@ -72,3 +72,34 @@ sho_iizuka@dm-ebs:~/ebs$ cat /mnt/hello.txt
 Hello, dm-ebs!
 sho_iizuka@dm-ebs:~/ebs$
 ```
+
+```
+sho_iizuka@dm-ebs:~/ebs$ fallocate -l 128M disk0.img
+sho_iizuka@dm-ebs:~/ebs$ fallocate -l 128M disk1.img
+sho_iizuka@dm-ebs:~/ebs$ sudo losetup -f disk0.img
+sho_iizuka@dm-ebs:~/ebs$ sudo losetup --sector-size 4096 -f disk1.img
+sho_iizuka@dm-ebs:~/ebs$ lsblk -t
+NAME   ALIGNMENT MIN-IO OPT-IO PHY-SEC LOG-SEC ROTA SCHED       RQ-SIZE  RA WSAME
+loop0          0    512      0     512     512    1 mq-deadline     256 128    0B
+loop1          0   4096      0    4096    4096    1 mq-deadline     256 128    0B
+sda            0   4096      0    4096     512    1 none            332 128    0B
+├─sda1         0   4096      0    4096     512    1 none            332 128    0B
+└─sda2         0   4096      0    4096     512    1 none            332 128    0B
+sho_iizuka@dm-ebs:~/ebs$ sudo pvcreate /dev/loop0
+  Physical volume "/dev/loop0" successfully created.
+sho_iizuka@dm-ebs:~/ebs$ sudo vgcreate vg /dev/loop0
+  Volume group "vg" successfully created
+sho_iizuka@dm-ebs:~/ebs$ sudo lvcreate -l 100%FREE vg
+  Logical volume "lvol0" created.
+sho_iizuka@dm-ebs:~/ebs$ lsblk -t
+NAME       ALIGNMENT MIN-IO OPT-IO PHY-SEC LOG-SEC ROTA SCHED       RQ-SIZE  RA WSAME
+loop0              0    512      0     512     512    1 mq-deadline     256 128    0B
+└─vg-lvol0         0    512      0     512     512    1                 128 128    0B
+loop1              0   4096      0    4096    4096    1 mq-deadline     256 128    0B
+sda                0   4096      0    4096     512    1 none            332 128    0B
+├─sda1             0   4096      0    4096     512    1 none            332 128    0B
+└─sda2             0   4096      0    4096     512    1 none            332 128    0B
+sho_iizuka@dm-ebs:~/ebs$
+
+
+```
