@@ -66,5 +66,9 @@ sho_iizuka@dm-ebs:~/ebs$ ls /mnt/
 hello.txt
 sho_iizuka@dm-ebs:~/ebs$ cat /mnt/hello.txt
 Hello, world!
+sho_iizuka@dm-ebs:~/ebs$ echo "Hello, dm-ebs!" | sudo tee /mnt/hello.txt
+Hello, dm-ebs!
+sho_iizuka@dm-ebs:~/ebs$ cat /mnt/hello.txt
+Hello, dm-ebs!
 sho_iizuka@dm-ebs:~/ebs$
 ```
