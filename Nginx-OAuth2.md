@@ -8,3 +8,7 @@
 * https://mikan.github.io/2018/05/23/enable-oauth-to-your-nginx-by-oauth2-proxy-and-auth0/
 * https://github.com/vouch/vouch-proxy
 * https://github.com/keycloak/keycloak
+* https://developers.redhat.com/blog/2018/10/08/configuring-nginx-keycloak-oauth-oidc/
+* https://github.com/zmartzone/lua-resty-openidc
+* https://selmertsx.hatenablog.com/entry/2018/07/10/135923
+* https://qiita.com/kg0r0/items/954549ff0ea59c411f8a
