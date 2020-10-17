@@ -18,3 +18,18 @@
 - 自分がリーダーであるかどうか頻繁に確認する
 - リーダーシップの変化ログを保存する
 
+https://aws.amazon.com/jp/builders-library/avoiding-fallback-in-distributed-systems/
+
+https://aws.amazon.com/jp/builders-library/implementing-health-checks/
+
+https://aws.amazon.com/jp/builders-library/challenges-with-distributed-systems/
+
+https://aws.amazon.com/jp/builders-library/caching-challenges-and-strategies/
+
+https://aws.amazon.com/jp/builders-library/avoiding-insurmountable-queue-backlogs/
+
+https://aws.amazon.com/jp/builders-library/using-load-shedding-to-avoid-overload/
+
+https://aws.amazon.com/jp/builders-library/timeouts-retries-and-backoff-with-jitter/
+
+https://aws.amazon.com/jp/builders-library/instrumenting-distributed-systems-for-operational-visibility/
