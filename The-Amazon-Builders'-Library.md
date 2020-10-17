@@ -1,5 +1,4 @@
-## [分散システムのリーダー選挙
-](https://aws.amazon.com/jp/builders-library/leader-election-in-distributed-systems/)
+## [分散システムのリーダー選挙](https://aws.amazon.com/jp/builders-library/leader-election-in-distributed-systems/)
 
 リーダー選挙はシンプルなアイデアによって多くの問題を解決できるよい方法のように思えるが、いくつかの落とし穴があり事前に慎重な評価が必要である。
 
