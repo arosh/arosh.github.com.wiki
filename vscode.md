@@ -42,7 +42,8 @@
     "**/.hg": true,
     "**/.svn": true,
     "**/CVS": true,
-    "**/__pycache__": true
+    "**/__pycache__": true,
+    "**/*.pyc": true
   },
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
