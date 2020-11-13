@@ -66,7 +66,7 @@ http://dsas.blog.klab.org/archives/52191467.html
 
 DATE や DATETIME を time.Time に自動的に変換してくれる。`loc` も参照せよ。
 
-## ❗ readTimeout
+## readTimeout
 
 read のタイムアウトを設定する。`writeTimeout` もあるのでそちらも参照せよ。
 
