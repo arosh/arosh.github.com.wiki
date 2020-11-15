@@ -20,9 +20,10 @@ DSR では lo につけられた VIP の問い合わせを eth0 で応答する�
 
 ## rp_filter
 
-ルーターのような挙動を制限する設定。Linux カーネルのデフォルトでは 0 なのだが、少なくとも Ubuntu 20.04 では 2 になっている。
+入力トラフィックと出力トラフィックのインターフェースが異なるような通信をフィルターする設定。Linux カーネルのデフォルトでは 0 で制限がないが、ディストリビューション側でデフォルト値が変わっていることが多く、Ubuntu 20.04 では 2 になっている。
 
-https://mano.xyz/2008/
+- https://mano.xyz/2008/
+- https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt
 
 ## /proc/sys/net/ipv4/conf/{default,all}
 
