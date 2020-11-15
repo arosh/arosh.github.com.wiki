@@ -1,4 +1,4 @@
-https://github.com/go-sql-driver/mysql/blob/master/README.md
+https://github.com/go-sql-driver/mysql/blob/cf72fd249522a0cc5e1ce727dfa15189dcb6411f/README.md
 
 ## allowAllFiles
 
