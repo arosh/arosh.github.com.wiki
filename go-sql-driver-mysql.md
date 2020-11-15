@@ -40,7 +40,7 @@ UPDATE 文は通常は変更された行の数を返すが、オンにすると�
 
 ## ❗ columnsWithAlias
 
-たとえば `SELECT u.id FROM users as u` というクエリを実行したとき `sql.Rows.Columns()` が id ではなく u.id を返すようになる。
+たとえば `SELECT u.id FROM users as u` というクエリを実行したとき `sql.Rows.Columns()` が `id` ではなく `u.id` を返すようになる。
 
 お好みでどうぞ。
 
