@@ -34,7 +34,7 @@ http://dsas.blog.klab.org/archives/52191467.html
 
 ## clientFoundRows
 
-UPDATE 文は通常は変更された行の数を返すが、オンにすると条件にマッチした行を返す。デフォルトではオフ。
+UPDATE 文は通常は変更された行の数を返すが、オンにすると変更されなかった行も含めて条件にマッチした行を返す。デフォルトではオフ。
 
 ## ❗ columnsWithAlias
 
