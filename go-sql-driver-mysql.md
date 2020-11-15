@@ -36,6 +36,8 @@ http://dsas.blog.klab.org/archives/52191467.html
 
 UPDATE 文は通常は変更された行の数を返すが、オンにすると変更されなかった行も含めて条件にマッチした行を返す。デフォルトではオフ。
 
+`SELECT COUNT(*) FROM ... WHERE cond` と `UPDATE ... FROM ... WHERE cond` をロック無しでアトミックに実行したい場合には便利なのかもしれない。
+
 ## ❗ columnsWithAlias
 
 たとえば `SELECT u.id FROM users as u` というクエリを実行したとき `sql.Rows.Columns()` が id ではなく u.id を返すようになる。
