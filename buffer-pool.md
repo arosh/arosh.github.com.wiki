@@ -1,6 +1,6 @@
 ## SHOW ENGINE INNODB STATUS の読み方
 
-https://gihyo.jp/dev/serial/01/mysql-road-construction-news/0101
+https://dev.mysql.com/doc/refman/8.0/en/innodb-buffer-pool.html#innodb-buffer-pool-monitoring
 
 ## 手法
 
