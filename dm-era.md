@@ -51,7 +51,7 @@ https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0ef
 | 4 | metadata_block_size | |
 | 4 | nr_blocks | |
 | 4 | current_era | |
-| 3 | current_detail | nr_bits:1 + writeset_root:2 |
+| 12 | current_detail | nr_bits:4 + writeset_root:8 |
 | 8 | writeset_tree_root | |
 | 8 | era_array_root | |
 | 8 | metadata_snap | |
