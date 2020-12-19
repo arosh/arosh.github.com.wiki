@@ -49,7 +49,7 @@ https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0ef
 | 128 | metadata_space_map_root | |
 | 4 | data_block_size | dmsetup の第三引数の sectors_per_block |
 | 4 | metadata_block_size | DM_ERA_METADATA_BLOCK_SIZE(4096) >> SECTOR_SHIFT(9) = 4096/512 = 8 |
-| 4 | nr_blocks | |
+| 4 | nr_blocks | ⌈ti->len / sectors_per_block⌉ |
 | 4 | current_era | |
 | 12 | current_detail | nr_bits:4 + writeset_root:8 |
 | 8 | writeset_tree_root | |
