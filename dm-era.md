@@ -41,13 +41,13 @@ https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0ef
 | bytes | name | note |
 | ----- | ---- | ---- |
 | 4 | csum | |
-| 4 | flags | |
+| 4 | flags | 0 |
 | 8 | blocknr | |
-| 16 | uuid | |
+| 16 | uuid | 0x0000000000000000 |
 | 8 | magic | #define SUPERBLOCK_MAGIC 2126579579 |
 | 4 | version | #define MAX_ERA_VERSION 1 |
 | 128 | metadata_space_map_root | |
-| 4 | data_block_size | |
+| 4 | data_block_size | dmsetup の第三引数の sectors_per_block |
 | 4 | metadata_block_size | |
 | 4 | nr_blocks | |
 | 4 | current_era | |
