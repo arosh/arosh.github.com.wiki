@@ -14,6 +14,23 @@ https://github.com/jthornber/thin-provisioning-tools/blob/443b3c8f0b99086ead83f9
 
 https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0efe5dbb212fe9adc12c8/persistent-data/block.h#L38
 
+## source
+
+era を記録しているのはここ
+
+https://elixir.bootlin.com/linux/v4.15/source/drivers/md/dm-era-target.c#L1240
+
+bitset_info は dm_disk_bitset である。これは dm_array を 64bit words 用に特殊化したものらしい。dm_array は永続二分木？らしくディスクに書き出すと root が変わる。
+
+* https://elixir.bootlin.com/linux/v4.15/source/drivers/md/persistent-data/dm-array.h#L14
+* https://elixir.bootlin.com/linux/v4.15/source/drivers/md/persistent-data/dm-bitset.h#L14
+
+| name | description |
+| ---- | ----------- |
+| dm_bitset_del | dm_disk_bitset を解放したことを宣言して dm_transaction_manager の領域を空ける |
+| dm_disk_bitset_init | dm_disk_bitset を初期化して dm_transaction_manager の領域を確保する |
+| dm_bitset_flush | dm_disk_bitset を root で示したディスク領域に書き出す。書き換え後の root を受け取るための第3引数があるが、dm-era では同じ `md->current_writeset->md.root` を使いまわしている |
+
 ## References
 
 * [Cloud&Heat \| Block\-Level data tracking using device mapper’s dm\-era](https://www.cloudandheat.com/block-level-data-tracking-using-davice-mappers-dm-era/)
