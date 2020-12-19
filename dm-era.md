@@ -33,6 +33,30 @@ https://github.com/jthornber/thin-provisioning-tools/blob/443b3c8f0b99086ead83f9
 
 https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0efe5dbb212fe9adc12c8/persistent-data/block.h#L38
 
+## layout (super block)
+
+* https://github.com/jthornber/thin-provisioning-tools/blob/443b3c8f0b99086ead83f96c87d161341d05aa45/era/superblock.cc#L22-L45
+* https://elixir.bootlin.com/linux/v4.15/source/drivers/md/dm-era-target.c#L160
+
+| bytes | name | note |
+| ----- | ---- | ---- |
+| 4 | csum | |
+| 4 | flags | |
+| 8 | blocknr | |
+| 16 | uuid | |
+| 8 | magic | #define SUPERBLOCK_MAGIC 2126579579 |
+| 4 | version | #define MAX_ERA_VERSION 1 |
+| 128 | metadata_space_map_root | |
+| 4 | data_block_size | |
+| 4 | metadata_block_size | |
+| 4 | nr_blocks | |
+| 4 | current_era | |
+| 3 | current_detail | nr_bits:1 + writeset_root:2 |
+| 8 | writeset_tree_root | |
+| 8 | era_array_root | |
+| 8 | metadata_snap | |
+
+
 ## References
 
 * [Cloud&Heat \| Block\-Level data tracking using device mapper’s dm\-era](https://www.cloudandheat.com/block-level-data-tracking-using-davice-mappers-dm-era/)
