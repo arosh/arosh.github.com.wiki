@@ -33,6 +33,10 @@ https://github.com/jthornber/thin-provisioning-tools/blob/443b3c8f0b99086ead83f9
 
 https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0efe5dbb212fe9adc12c8/persistent-data/block.h#L38
 
+era::check_superblock に渡される nr_metadata_blocks は デバイスのファイル長 / MD_BLOCK_SIZE
+
+https://github.com/jthornber/thin-provisioning-tools/blob/main/persistent-data/file_utils.cc#L29-L34
+
 ## layout (super block)
 
 * https://github.com/jthornber/thin-provisioning-tools/blob/443b3c8f0b99086ead83f96c87d161341d05aa45/era/superblock.cc#L22-L45
