@@ -4,16 +4,6 @@
 
 https://www.kernel.org/doc/html/latest/admin-guide/device-mapper/era.html
 
-## thin-provisioning-tools
-
-スーパーブロックは metadata device の先頭から始まる
-
-https://github.com/jthornber/thin-provisioning-tools/blob/443b3c8f0b99086ead83f96c87d161341d05aa45/era/superblock.h#L40
-
-メタデータのブロックサイズは 4096
-
-https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0efe5dbb212fe9adc12c8/persistent-data/block.h#L38
-
 ## source
 
 era を記録しているのはここ
@@ -30,6 +20,18 @@ bitset_info は dm_disk_bitset である。これは dm_array を 64bit words �
 | dm_bitset_del | dm_disk_bitset を解放したことを宣言して dm_transaction_manager の領域を空ける |
 | dm_disk_bitset_init | dm_disk_bitset を初期化して dm_transaction_manager の領域を確保する |
 | dm_bitset_flush | dm_disk_bitset を root で示したディスク領域に書き出す。書き換え後の root を受け取るための第3引数があるが、dm-era では同じ `md->current_writeset->md.root` を使いまわしている |
+
+どれだけの大きさの metadata device が必要か調べたかったが、dm_array の実装に依存しそうということしか分からなかった。
+
+## thin-provisioning-tools
+
+スーパーブロックは metadata device の先頭から始まる
+
+https://github.com/jthornber/thin-provisioning-tools/blob/443b3c8f0b99086ead83f96c87d161341d05aa45/era/superblock.h#L40
+
+メタデータのブロックサイズは 4096
+
+https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0efe5dbb212fe9adc12c8/persistent-data/block.h#L38
 
 ## References
 
