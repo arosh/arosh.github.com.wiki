@@ -60,6 +60,13 @@ https://github.com/jthornber/thin-provisioning-tools/blob/main/persistent-data/f
 | 8 | era_array_root | |
 | 8 | metadata_snap | |
 
+## btree
+
+tm_.read_lock からは最終的に block_cache::lookup_or_read_block が呼ばれる。block_address は writeset_tree_root
+
+https://github.com/jthornber/thin-provisioning-tools/blob/0372e689e5e29e1d2ed0efe5dbb212fe9adc12c8/persistent-data/data-structures/btree.tcc#L1033
+https://github.com/jthornber/thin-provisioning-tools/blob/443b3c8f0b99086ead83f96c87d161341d05aa45/block-cache/block_cache.cc#L471
+
 
 ## References
 
