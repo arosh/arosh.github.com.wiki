@@ -7,7 +7,6 @@
 * https://www.slideshare.net/ssuser88ff5b/gocon2017go
 * https://dev.to/shiguredo/zerolog-lumberjack-io-multiwriter-2a7k
 * https://github.com/kubernetes/klog
-* https://github.com/apex/log
 * https://github.com/inconshreveable/log15
 * https://github.com/Sirupsen/logrus
 * https://github.com/natefinch/lumberjack
