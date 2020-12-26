@@ -10,6 +10,7 @@
 * https://github.com/inconshreveable/log15
 * https://github.com/Sirupsen/logrus
 * https://github.com/natefinch/lumberjack
-* https://github.com/cihub/seelog
+* https://github.com/cihub/seelog  
+  設定が XML
 * https://github.com/uber-go/zap
 * https://github.com/rs/zerolog
