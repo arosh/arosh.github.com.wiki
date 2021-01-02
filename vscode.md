@@ -9,6 +9,9 @@
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+  },
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
@@ -22,7 +25,10 @@
     "[Default Dark+]": {
       "textMateRules": [
         {
-          "scope": ["variable.other.constant", "variable.other.enummember"],
+          "scope": [
+            "variable.other.constant",
+            "variable.other.enummember"
+          ],
           "settings": {
             "foreground": "#9CDCFE"
           }
@@ -37,23 +43,28 @@
   "files.autoSave": "afterDelay",
   "files.eol": "\n",
   "files.exclude": {
+    "**/*.pyc": true,
     "**/.DS_Store": true,
     "**/.git": true,
     "**/.hg": true,
     "**/.svn": true,
     "**/CVS": true,
-    "**/__pycache__": true,
-    "**/*.pyc": true
+    "**/__pycache__": true
   },
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
   "git.autofetch": true,
   "git.confirmSync": false,
   "git.enableSmartCommit": true,
-  "go.lintFlags": ["--fast", "-E", "bodyclose"],
+  "go.lintFlags": [
+    "--fast",
+    "-E",
+    "bodyclose"
+  ],
   "go.lintTool": "golangci-lint",
-  "go.testFlags": ["-v"],
-  "go.useLanguageServer": true,
+  "go.testFlags": [
+    "-v"
+  ],
   "markdown.extension.list.indentationSize": "inherit",
   "markdownlint.config": {
     "code-block-style": false,
@@ -69,7 +80,12 @@
     },
     "ul-style": false
   },
-  "terminal.integrated.commandsToSkipShell": ["-workbench.action.quickOpen"],
+  "python.linting.pycodestyleArgs": [
+    "--ignore=E221"
+  ],
+  "terminal.integrated.commandsToSkipShell": [
+    "-workbench.action.quickOpen"
+  ],
   "yaml.format.enable": true,
   "yaml.format.singleQuote": true
 }
