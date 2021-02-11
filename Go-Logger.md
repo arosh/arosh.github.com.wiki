@@ -14,3 +14,4 @@
   設定が XML
 * https://github.com/uber-go/zap
 * https://github.com/rs/zerolog
+* https://github.com/go-logr/logr
