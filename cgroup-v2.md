@@ -35,3 +35,17 @@ $ dd if=/dev/zero of=foo bs=4096 count=2560 conv=fsync
 10485760 bytes (10 MB, 10 MiB) copied, 10.5144 s, 997 kB/s
 $
 ```
+
+```shell
+$ echo '253:0 rbps=1000000' | sudo tee /sys/fs/cgroup/foo/io.max
+253:0 rbps=1000000
+$ cat /sys/fs/cgroup/foo/io.max
+253:0 rbps=1000000 wbps=1000000 riops=max wiops=max
+$ echo 3 | sudo tee /proc/sys/vm/drop_caches
+3
+$ dd if=foo of=/dev/null bs=4096 count=2560
+2560+0 records in
+2560+0 records out
+10485760 bytes (10 MB, 10 MiB) copied, 10.7862 s, 972 kB/s
+$
+```
