@@ -7,6 +7,10 @@ tee: /sys/fs/cgroup/unified/cgroup.controllers: Invalid argument
 $
 ```
 
+よってブートオプションを設定する。`GRUB_CMDLINE_LINUX_DEFAULT` は通常起動モード（≠ リカバリーモード）で追加するオプションを指定する。
+
+https://askubuntu.com/a/780545
+
 ```shell
 sudoedit /etc/default/grub
 # GRUB_CMDLINE_LINUX_DEFAULT に systemd.unified_cgroup_hierarchy=1 を追加
@@ -49,3 +53,13 @@ $ dd if=foo of=/dev/null bs=4096 count=2560
 10485760 bytes (10 MB, 10 MiB) copied, 10.7862 s, 972 kB/s
 $
 ```
+
+関連情報
+
+- https://gihyo.jp/admin/serial/01/linux_containers/0037
+- https://gihyo.jp/admin/serial/01/linux_containers/0038
+- https://gihyo.jp/admin/serial/01/linux_containers/0039
+- https://gihyo.jp/admin/serial/01/linux_containers/0040
+- https://gihyo.jp/admin/serial/01/linux_containers/0041
+- https://gihyo.jp/admin/serial/01/linux_containers/0045
+- https://gihyo.jp/admin/serial/01/linux_containers/0046
