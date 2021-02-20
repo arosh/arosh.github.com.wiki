@@ -56,6 +56,7 @@ $
 
 関連情報
 
+- https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html
 - https://gihyo.jp/admin/serial/01/linux_containers/0037
 - https://gihyo.jp/admin/serial/01/linux_containers/0038
 - https://gihyo.jp/admin/serial/01/linux_containers/0039
@@ -63,3 +64,10 @@ $
 - https://gihyo.jp/admin/serial/01/linux_containers/0041
 - https://gihyo.jp/admin/serial/01/linux_containers/0045
 - https://gihyo.jp/admin/serial/01/linux_containers/0046
+- https://qiita.com/kakinaguru_zo/items/ed5941639daafa3ef9d9
+- https://qiita.com/kakinaguru_zo/items/cb18bd8f7aa92c11f6bf
+- https://facebookmicrosites.github.io/cgroup2/docs/io-controller.html
+- https://access.redhat.com/documentation/ja-jp/red_hat_enterprise_linux/8/html/managing_monitoring_and_updating_the_kernel/setting-limits-for-applications_managing-monitoring-and-updating-the-kernel
+- https://access.redhat.com/documentation/ja-jp/red_hat_enterprise_linux/7/html/resource_management_guide/index
+- https://tenforward.hatenablog.com/entry/20160414/1460560309
+- https://blog.kit494way.dev/2020/05/linux-cgroup-v2/
