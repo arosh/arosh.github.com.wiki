@@ -22,3 +22,16 @@ $ cat /sys/fs/cgroup/cgroup.controllers
 cpuset cpu io memory pids rdma
 $
 ```
+
+```
+$ sudo mkdir /sys/fs/cgroup/foo
+$ echo $$ | sudo tee /sys/fs/cgroup/foo/cgroup.procs
+824
+$ echo '253:0 wbps=1000000' | sudo tee /sys/fs/cgroup/foo/io.max
+253:0 wbps=1000000
+$ dd if=/dev/zero of=foo bs=4096 count=2560 conv=fsync
+2560+0 records in
+2560+0 records out
+10485760 bytes (10 MB, 10 MiB) copied, 10.5144 s, 997 kB/s
+$
+```
