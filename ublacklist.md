@@ -9,3 +9,13 @@
 - master を生成物置き場にする
 - develop を YAML 置き場にする
 - CI で develop から master を生成する
+
+## シェル芸
+
+```shell
+cat domain-list.yml | python3 -c 'import yaml; import json; import sys; print(json.dumps(yaml.safe_load(sys.stdin)));' | jq -r '"*://" + .[].domain + "/*"' > uBlacklist.txt
+```
+
+```shell
+cat domain-list.yml | python3 -c 'import yaml; import json; import sys; print(json.dumps(yaml.safe_load(sys.stdin)));' | jq -r '.[] | ["`" + .domain + "`", .evidence, .original, .note] | "| " + join(" | ") + " |"' > evidence.md
+```
