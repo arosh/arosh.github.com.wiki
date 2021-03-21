@@ -24,3 +24,30 @@ https://suzupy.tumblr.com/post/147489073920/linux-from-scratch-%E6%96%B0%E3%81%9
 チェックサムが合わない…
 
 779bd6dbfcfd77d4ef964a4bacd30538  lfs-bootscripts-20210201.tar.xz
+
+## 途中から再開する
+
+```shell
+LFS=/mnt/lfs
+ROOT=/dev/sdb2
+SWAP=/dev/sdb3
+sudo mount -v -t ext4 $ROOT $LFS
+sudo swapon -v $SWAP
+
+sudo mount -v --bind /dev $LFS/dev
+sudo mount -v --bind /dev/pts $LFS/dev/pts
+sudo mount -vt proc proc $LFS/proc
+sudo mount -vt sysfs sysfs $LFS/sys
+sudo mount -vt tmpfs tmpfs $LFS/run
+
+sudo chroot "$LFS" /usr/bin/env -i   \
+    HOME=/root                  \
+    TERM="$TERM"                \
+    PS1='(lfs chroot) \u:\w\$ ' \
+    PATH=/bin:/usr/bin:/sbin:/usr/sbin \
+    /bin/bash --login +h
+```
+
+* http://lfsbookja.osdn.jp/10.1-ja/chapter02/mounting.html
+* http://lfsbookja.osdn.jp/10.1-ja/chapter07/kernfs.html
+* http://lfsbookja.osdn.jp/10.1-ja/chapter07/chroot.html
