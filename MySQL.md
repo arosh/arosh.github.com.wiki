@@ -169,12 +169,6 @@ MySQL5.7では`innodb_file_format`のデフォルト値がBarracudaになって�
 
 http://methane.hatenablog.jp/entry/2014/10/27/mysqlclient_%E3%81%8C_Django_%E3%81%AE%E6%8E%A8%E5%A5%A8%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%97%E3%81%9F
 
-## トランザクション分離レベル
-
-* READ-UNCOMMITTED … commit していないデータが読める（ダーティリード）
-* READ-COMMITTED … 複数回のSELECTの間にUPDATEがcommitされると結果が違う（ファジィリード）
-* REPEATABLE-READ … 複数回のSELECTの間にINSERTがcommitされると結果が違う（ファントムリード）
-
 ## IO周りのパラメータ
 
 ### innodb\_log\_file\_size
@@ -252,3 +246,20 @@ https://speakerdeck.com/yoshiakiyamasaki/mysqlpahuomansutiyuningutips?slide=39
 つまり Read_Master_Log_Pos = Exec_Master_Log_Pos なら SQL スレッドが追い付いている。Relay_Log_Pos ではないので注意
 
 https://www.slideshare.net/matsunobu/automated-master-failover/14
+
+## トランザクション分離レベル
+
+* READ-UNCOMMITTED … commit していないデータが読める（ダーティリード）
+* READ-COMMITTED … 複数回のSELECTの間にUPDATEがcommitされると結果が違う（ファジィリード）
+* REPEATABLE-READ … 複数回のSELECTの間にINSERTがcommitされると結果が違う（ファントムリード）
+
+ロックに関わる仕様は ANSI で標準化されていない領域であって、製品ごとに差異がある。結局のところ公式ドキュメントを読むのが一番よい。
+
+https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html
+
+* REPEATABLE-READ
+  * non-locking read、すなわち普通の SELECT は何回呼び出しても同じ結果を返す
+  * SELECT with FOR UPDATE or FOR SHARE, UPDATE, DELETE はロックを取るが、条件によって挙動は変わる
+    * UNIQUE インデックス + UNIQUE 検索条件 の場合には見つかったレコードのインデックスレコードにのみロックが取られてギャップロックなし（※注意：「見つかった」というところに注意。空打ちならギャップロックが取られる）
+    * そうでない場合はギャップロックとネクストキーロックが取られる
+
