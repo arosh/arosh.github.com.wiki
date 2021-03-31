@@ -262,4 +262,5 @@ https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html
   * SELECT with FOR UPDATE or FOR SHARE, UPDATE, DELETE はロックを取るが、条件によって挙動は変わる
     * UNIQUE インデックス + UNIQUE 検索条件 の場合には見つかったレコードのインデックスレコードにのみロックが取られてギャップロックなし（※注意：「見つかった」というところに注意。空打ちならギャップロックが取られる）
     * そうでない場合はギャップロックとネクストキーロックが取られる
-
+* SERIALIZABLE
+  * すべての SELECT に FOR SHARE が付いたのと同じ状態になる
