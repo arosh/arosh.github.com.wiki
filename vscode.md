@@ -59,12 +59,15 @@
   "go.lintFlags": [
     "--fast",
     "-E",
-    "bodyclose"
+    "bodyclose",
+    "-D",
+    "nlreturn",
+    "-D",
+    "gci"
   ],
   "go.lintTool": "golangci-lint",
-  "go.testFlags": [
-    "-v"
-  ],
+  "go.testTimeout": "10s",
+  "go.useLanguageServer": true,
   "markdown.extension.list.indentationSize": "inherit",
   "markdownlint.config": {
     "code-block-style": false,
@@ -85,6 +88,13 @@
   ],
   "terminal.integrated.commandsToSkipShell": [
     "-workbench.action.quickOpen"
+  ],
+  "window.zoomLevel": 1,
+  "workbench.editorAssociations": [
+    {
+      "filenamePattern": "*.ipynb",
+      "viewType": "jupyter.notebook.ipynb"
+    }
   ],
   "yaml.format.enable": true,
   "yaml.format.singleQuote": true
