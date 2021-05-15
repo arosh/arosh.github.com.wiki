@@ -4,7 +4,7 @@ OUT=
 sudo perf script -i ${OUT} | ~/workspace/FlameGraph/stackcollapse-perf.pl | ~/workspace/FlameGraph/flamegraph.pl > flamegraph.svg
 ```
 
-
+https://qiita.com/k0kubun/items/b094c4b9bd4fe0027a48
 
 ## FlameGraph でメモリリークを可視化する
 
