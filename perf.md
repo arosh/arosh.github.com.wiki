@@ -38,3 +38,7 @@ eBPF を使うのが難しい Linux 4.9 未満のカーネルでは offcputime �
 
 * http://mysqlentomologist.blogspot.com/2021/01/linux-proc-filesystem-for-mysql-dbas_8.html
 * http://mysqlentomologist.blogspot.com/2021/01/linux-proc-filesystem-for-mysql-dbas_16.html
+
+以下にあるように perf でもサンプリングできるはずなのでこちらのほうが素直なやり方かも
+
+http://www.brendangregg.com/blog/2015-02-26/linux-perf-off-cpu-flame-graph.html
