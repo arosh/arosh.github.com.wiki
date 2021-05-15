@@ -18,3 +18,12 @@ http://www.brendangregg.com/FlameGraphs/memoryflamegraphs.html
 2. perf record で syscalls:sys_enter_brk をサンプリングするか、bcc の stackcount で brk システムコールをトレースする
 3. mmap をトレースする
 4. page-fault をトレースする。実際にメモリに書き込まれたタイミングを知ることができる
+
+## offcputime
+
+https://github.com/iovisor/bcc/blob/master/INSTALL.md
+
+```
+sudo offcputime-bpfcc -u -f 10 > out.offcpustack
+~/workspace/FlameGraph/flamegraph.pl --colors=io --countname=ns < out.offcpustack > offcpu.svg
+```
