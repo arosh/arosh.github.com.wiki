@@ -1,0 +1,10 @@
+## FlameGraph でメモリリークを可視化する
+
+http://www.brendangregg.com/FlameGraphs/memoryflamegraphs.html
+
+1. bcc の stackcount で malloc などをトレースして stackcollapse.pl
+  * これだと malloc の回数しか分からないが mallocstacks を使うと確保したサイズも考慮してくれる
+  * 欠点としてはプログラムが4倍くらい遅くなる。それでも tcmalloc のトレース（6倍くらい遅くなる）よりは高速
+2. perf record で syscalls:sys_enter_brk をサンプリングするか、bcc の stackcount で brk システムコールをトレースする
+3. mmap をトレースする
+4. page-fault をトレースする。実際にメモリに書き込まれたタイミングを知ることができる
