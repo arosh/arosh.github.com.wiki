@@ -1,9 +1,9 @@
 ```
 # --call-graph を付けると -g も有効になる
 # -T はタイムスタンプなので FlameGraph 用途なら不要かも
-sudo perf record -ag -F 99 -T -o $(date +'%Y%m%dT%H%M%S').perf --call-graph dwarf -- sleep 10
-OUT=
-sudo perf script -i ${OUT} | ~/workspace/FlameGraph/stackcollapse-perf.pl | ~/workspace/FlameGraph/flamegraph.pl > flamegraph.svg
+OUT="$(date +'%Y%m%dT%H%M%S').perf"
+sudo perf record -ag -F 99 -T -o "${OUT}" --call-graph dwarf -- sleep 10
+sudo perf script -i "${OUT}" | ~/workspace/FlameGraph/stackcollapse-perf.pl | ~/workspace/FlameGraph/flamegraph.pl > ${OUT%.perf}.svg
 ```
 
 https://qiita.com/k0kubun/items/b094c4b9bd4fe0027a48
