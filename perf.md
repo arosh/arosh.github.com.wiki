@@ -28,7 +28,9 @@ sudo offcputime-bpfcc -u -f 10 > out.offcpustack
 ~/workspace/FlameGraph/flamegraph.pl --colors=io --countname=ns < out.offcpustack > offcpu.svg
 ```
 
-http://mysqlentomologist.blogspot.com/2021/05/off-cpu-analysis-attempt-to-find-reason.html
+* http://mysqlentomologist.blogspot.com/2021/05/off-cpu-analysis-attempt-to-find-reason.html
+* http://www.brendangregg.com/FlameGraphs/offcpuflamegraphs.html
+* http://www.brendangregg.com/offcpuanalysis.html
 
 ## 0xtools
 
