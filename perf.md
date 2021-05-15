@@ -27,3 +27,14 @@ https://github.com/iovisor/bcc/blob/master/INSTALL.md
 sudo offcputime-bpfcc -u -f 10 > out.offcpustack
 ~/workspace/FlameGraph/flamegraph.pl --colors=io --countname=ns < out.offcpustack > offcpu.svg
 ```
+
+http://mysqlentomologist.blogspot.com/2021/05/off-cpu-analysis-attempt-to-find-reason.html
+
+## 0xtools
+
+eBPF を使うのが難しい Linux 4.9 未満のカーネルでは offcputime の代わりに /proc を見る方法もある。
+
+[psn](https://github.com/tanelpoder/0xtools/blob/ad61a4d90f2b9158866d2b5e290ebaa832e216cf/bin/psn) というツールの出力を加工して flamegraph.pl に入力することで Off-CPU Flame Graph が表示可能
+
+* http://mysqlentomologist.blogspot.com/2021/01/linux-proc-filesystem-for-mysql-dbas_8.html
+* http://mysqlentomologist.blogspot.com/2021/01/linux-proc-filesystem-for-mysql-dbas_16.html
