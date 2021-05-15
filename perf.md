@@ -1,4 +1,6 @@
 ```
+# --call-graph を付けると -g も有効になる
+# -T はタイムスタンプなので FlameGraph 用途なら不要かも
 sudo perf record -ag -F 99 -T -o $(date +'%Y%m%dT%H%M%S').perf --call-graph dwarf -- sleep 10
 OUT=
 sudo perf script -i ${OUT} | ~/workspace/FlameGraph/stackcollapse-perf.pl | ~/workspace/FlameGraph/flamegraph.pl > flamegraph.svg
