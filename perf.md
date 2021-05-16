@@ -24,7 +24,8 @@ http://www.brendangregg.com/FlameGraphs/memoryflamegraphs.html
 https://github.com/iovisor/bcc/blob/master/INSTALL.md
 
 ```
-# -d を付けることも多いみたい
+# -d を付けるとフレームグラフでユーザー関数とカーネル関数の間に - というエントリが入る
+# offcputime 自体が割り込みを引き起こすこともあるので --state=2 を付けて TASK_UNINTERRUPTIBLE のみ表示すると意味のあるグラフを作りやすい
 sudo offcputime-bpfcc -u -f 10 > out.offcpustack
 ~/workspace/FlameGraph/flamegraph.pl --colors=io --countname=ns < out.offcpustack > offcpu.svg
 ```
