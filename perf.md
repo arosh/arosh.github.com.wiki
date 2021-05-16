@@ -24,6 +24,7 @@ http://www.brendangregg.com/FlameGraphs/memoryflamegraphs.html
 https://github.com/iovisor/bcc/blob/master/INSTALL.md
 
 ```
+# -d を付けることも多いみたい
 sudo offcputime-bpfcc -u -f 10 > out.offcpustack
 ~/workspace/FlameGraph/flamegraph.pl --colors=io --countname=ns < out.offcpustack > offcpu.svg
 ```
