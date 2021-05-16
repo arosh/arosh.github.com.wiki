@@ -34,6 +34,8 @@ sudo offcputime-bpfcc -u -f 10 > out.offcpustack
 * http://www.brendangregg.com/FlameGraphs/offcpuflamegraphs.html
 * http://www.brendangregg.com/offcpuanalysis.html
 
+wakeuptime で待たせていた時間をもとにフレームグラフを描画したり、offwaketime で下から offcputime、上から wakeuptime を描画することができる。
+
 ## 0xtools
 
 eBPF を使うのが難しい Linux 4.9 未満のカーネルでは offcputime の代わりに /proc を見る方法もある。
