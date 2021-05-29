@@ -1,0 +1,7 @@
+`increase(counter[5s])` は `rate(counter[5s]) * 5` と等しいらしい。スクレイピングの間隔は一定とは限らないことを考慮した計算をしたいときに必要になりそうだが、普通は `delta(counter[5s])` でよさそう。
+
+https://stackoverflow.com/questions/54494394/do-i-understand-prometheuss-rate-vs-increase-functions-correctly
+
+irate や idelta を使う場合には `[5s]` みたいな指定はほとんど意味なくなる？
+
+https://gavin-zhou.medium.com/%E3%83%97%E3%83%AD%E3%83%A1%E3%83%86%E3%82%A6%E3%82%B9%E3%81%AEirate%E3%81%8C%E3%82%B9%E3%83%91%E3%82%A4%E3%82%AF%E3%82%92%E3%82%AD%E3%83%A3%E3%83%97%E3%83%81%E3%83%A3%E3%83%BC%E3%81%97%E3%81%AA%E3%81%84%E7%90%86%E7%94%B1-ee25419b61b0
