@@ -4,4 +4,4 @@
 * gitbook ← プロプライエタリになった
 * Docusaurus
 * Gatsby Markdown Starter
-* Hugo
+* Hugo ← k8s.io で使われている。Go 製
