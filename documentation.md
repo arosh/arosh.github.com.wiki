@@ -4,3 +4,4 @@
 * gitbook ← プロプライエタリになった
 * Docusaurus
 * Gatsby Markdown Starter
+* Hugo
