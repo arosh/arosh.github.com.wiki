@@ -9,3 +9,5 @@ https://gavin-zhou.medium.com/%E3%83%97%E3%83%AD%E3%83%A1%E3%83%86%E3%82%A6%E3%8
 `deriv()` は guage に対して使うことが想定されているらしい
 
 https://prometheus.io/docs/prometheus/latest/querying/functions/#deriv
+
+Grafana の legend format は `{{instance}}` のように指定することが期待されている
