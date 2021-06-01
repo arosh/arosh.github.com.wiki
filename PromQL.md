@@ -19,3 +19,5 @@ https://qiita.com/nekonok/items/4390a2db8be34da9d238#without%E3%81%A8by
 on/ignoring は vector matching という機能。2つのベクトルに対する二項演算のマッチングに使うラベルを指定する。
 
 https://prometheus.io/docs/prometheus/latest/querying/operators/#vector-matching
+
+group_left/group_right は many-to-many の防止のためだけの目的？
