@@ -23,7 +23,8 @@ DSR では lo につけられた VIP の問い合わせを eth0 で応答する�
 入力トラフィックと出力トラフィックのインターフェースが異なるような通信をフィルターする設定。Linux カーネルのデフォルトでは 0 で制限がないが、ディストリビューション側でデフォルト値が変わっていることが多く、Ubuntu 20.04 では 2 になっている。
 
 - https://mano.xyz/2008/
-- https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt
+- https://incarose86.hatenadiary.org/entry/20150314/1426340659
+- https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html
 
 ## /proc/sys/net/ipv4/conf/{default,all}
 
