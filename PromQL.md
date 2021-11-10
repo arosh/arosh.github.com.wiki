@@ -1,6 +1,7 @@
-`increase(counter[5s])` は `rate(counter[5s]) * 5` と等しいらしい。スクレイピングの間隔は一定とは限らないことを考慮した計算をしたいときに必要になりそうだが、普通は `delta(counter[5s])` でよさそう。
+`increase(counter[5s])` は `rate(counter[5s]) * 5` と等しい。この計算式は delta と違ってサンプリングの間隔が range 指定の整数倍と一致していなくてもいい感じに計算してくれる。さらに COUNTER に使われることを前提にカウンタがリセットされた場合なども考慮されている。一方、COUNTER ではなく GUAGE を使う場合は delta を使ったほうがよい
 
-https://stackoverflow.com/questions/54494394/do-i-understand-prometheuss-rate-vs-increase-functions-correctly
+* https://stackoverflow.com/questions/54494394/do-i-understand-prometheuss-rate-vs-increase-functions-correctly
+* https://prometheus.io/docs/prometheus/latest/querying/functions/#increase
 
 irate や idelta を使う場合には `[5s]` みたいな指定はほとんど意味なくなる？
 
