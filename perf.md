@@ -50,3 +50,21 @@ eBPF を使うのが難しい Linux 4.9 未満のカーネルでは offcputime �
 以下にあるように perf でもサンプリングできるはずなのでこちらのほうが素直なやり方かも
 
 http://www.brendangregg.com/blog/2015-02-26/linux-perf-off-cpu-flame-graph.html
+
+## カスタムカーネル対策
+
+現在の Flatcar Container Linux の Stable で採用されている 5.10.77 に対応した perf を用意することを考える。
+
+以下によると tools/perf を make & make install すればよいと書いてある。
+
+https://gist.github.com/nidhi-ag/0eed632509a79ebc75218a8485a1ebe1
+
+おそらくコンテナ側ではなくホスト側のカーネルに合わせる必要があるので、Ubuntu の mainline カーネルのことは気にしなくてよさそう。Flatcar が使っているカーネルを取ってくる必要がある。
+
+パッチバージョンまで気にする必要が無いのであれば linux-oem-5.10 パッケージが使えるのかもしれない。
+
+https://people.canonical.com/~kernel/info/kernel-version-map.html
+
+真っ当にビルドするなら以下のような方法を使う必要がありそう。
+
+https://qiita.com/yoichiwo7/items/78532ef3dd7bcb770749
