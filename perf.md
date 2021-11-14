@@ -1,3 +1,5 @@
+https://valinux.hatenablog.com/entry/20201112
+
 ```
 # --call-graph を付けると -g も有効になる
 # -T はタイムスタンプなので FlameGraph 用途なら不要かも
