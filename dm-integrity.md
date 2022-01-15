@@ -18,3 +18,7 @@ log2_buffer_sectors は dm_bufio_client_create の引数となるバッファサ
 
 * https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4129
 * https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4420
+
+block_size は block（チェックサムひとつに対応するディスク領域のサイズ）のサイズで 512 ～ 4096。sectors_per_bit は何セクタがビットマップの1ビットに対応するか。`512*sectors_per_bit >= block_size`
+
+https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4328
