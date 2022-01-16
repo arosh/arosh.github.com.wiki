@@ -31,3 +31,7 @@ interleave と area について。meta_dev モードでない場合はタグ領
 
 * https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L418
 * https://ipsj.ixsq.nii.ac.jp/ej/?action=repository_uri&item_id=196121&file_id=1&file_no=1
+
+internal_hash を渡さなかったときは仮想アドレスが書き込まれるらしい。
+
+https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L1822
