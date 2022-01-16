@@ -26,3 +26,8 @@ https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4328
 block_size を 4096 としたとき、40TB のボリュームに対するチェックサムの数は 10^10 程度になる。もしチェックサムが4バイト (2^32) しかなかったら1回のバックアップで数個くらいは意図せずチェックサムが重複してしまう。よってチェックサムは8バイトくらいは欲しい。このときチェックサムの総容量は 80GB。crc64 は無いので md5 か sha1 か sha256 か
 
 https://elixir.bootlin.com/linux/v5.15.14/source/crypto/hash_info.c#L11
+
+interleave と area について。meta_dev モードでない場合はタグ領域とデータ領域が交互に並ぶようなデータフォーマットになる。タグ領域とデータ領域の一組を area と呼び、ひとつの area に含まれるデータ領域のセクタ数を --interleave-sectors で渡している。つまり data_sector / interleave_sectors で何番目の area なのか分かるし、data_sector % interleave_sectors で area 内の何番目のセクタなのか (offset) が分かる。ちなみにこれは meta_dev モードでない場合の話で、meta_dev モードでは area = 0, offset = data_sector である。
+
+* https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L418
+* https://ipsj.ixsq.nii.ac.jp/ej/?action=repository_uri&item_id=196121&file_id=1&file_no=1
