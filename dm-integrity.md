@@ -22,3 +22,5 @@ log2_buffer_sectors は dm_bufio_client_create の引数となるバッファサ
 block_size は block（チェックサムひとつに対応するディスク領域のサイズ）のサイズで 512 ～ 4096。sectors_per_bit は何セクタがビットマップの1ビットに対応するか。`512*sectors_per_bit >= block_size`
 
 https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4328
+
+block_size を 4096 としたとき、40TB のボリュームに対するチェックサムの数は 10^10 程度になる。もしチェックサムが4バイト (2^32) しかなかったら1回のバックアップで数個くらいは意図せずチェックサムが重複してしまう。よってチェックサムは8バイトくらい必要になる。このときチェックサムの総容量は 80GB。
