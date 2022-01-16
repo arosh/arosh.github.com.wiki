@@ -32,6 +32,10 @@ interleave と area について。meta_dev モードでない場合はタグ領
 * https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L418
 * https://ipsj.ixsq.nii.ac.jp/ej/?action=repository_uri&item_id=196121&file_id=1&file_no=1
 
+area と offset から data_sector に該当するタグの sector と offset を入れているのが dio->metadata_block と dio->metadata_offset である。tag_size が計算に入るのは分かるのだが buffer_sectors が入る理由がよく分からない。
+
+https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L1931
+
 internal_hash を渡さなかったときは仮想アドレスが書き込まれるらしい。
 
 https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L1822
