@@ -36,6 +36,10 @@ area と offset から data_sector に該当するタグの sector と offset �
 
 https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L1931
 
+--tag_size には2冪以外の整数も与えることができる。2冪の場合は log2_tag_size が設定され、そうでない場合は -1 になる。
+
+https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4155
+
 internal_hash を渡さなかったときは仮想アドレスが書き込まれるらしい。
 
 https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L1822
