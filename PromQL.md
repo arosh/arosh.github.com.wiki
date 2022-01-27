@@ -22,3 +22,10 @@ on/ignoring は vector matching という機能。2つのベクトルに対す�
 https://prometheus.io/docs/prometheus/latest/querying/operators/#vector-matching
 
 group_left/group_right は many-to-many の防止のためだけの目的？
+
+## client_golang
+
+公式ドキュメントを見るのが一番いい
+
+* https://pkg.go.dev/github.com/prometheus/client_golang/prometheus
+* https://github.com/prometheus/client_golang/tree/main/examples
