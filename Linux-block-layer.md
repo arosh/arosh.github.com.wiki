@@ -8,3 +8,6 @@
 * http://ari-ava.blogspot.com/2014/11/linux-quick-debugging-example-feat.html?m=0
 * https://linux-kernel-labs.github.io/refs/heads/master/labs/block_device_drivers.html
 * https://www.kernel.org/doc/html/latest/block/biodoc.html
+* https://gauravmmh1.medium.com/writing-your-own-device-mapper-target-539689d19a89
+* https://wiki.bit-hive.com/linuxkernelmemo/pg/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AFI%2FO
+* https://qiita.com/Matz_Shin/items/56b15232a5fe90c535f6
