@@ -1,4 +1,14 @@
 * https://lwn.net/Articles/736534/
+* https://lwn.net/Articles/738449/
+* https://lwn.net/Articles/719772/
+* https://lwn.net/Articles/874643/
+* https://lwn.net/Articles/837053/
+* https://lwn.net/Articles/799807/
+* https://lwn.net/Articles/789600/
+* https://lwn.net/Articles/789538/
+* https://lwn.net/Articles/782876/
+* https://lwn.net/Articles/774440/
+* https://lwn.net/Articles/753650/
 * https://users.suse.com/~sjayaraman/talks/IO_Journey_osidays.pdf
 * https://chemnitzer.linux-tage.de/2021/media/programm/folien/165.pdf
 * http://ari-ava.blogspot.com/2014/06/opw-linux-block-io-layer-part-1-base.html?m=0
