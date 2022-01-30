@@ -1,0 +1,10 @@
+* https://lwn.net/Articles/736534/
+* https://users.suse.com/~sjayaraman/talks/IO_Journey_osidays.pdf
+* https://chemnitzer.linux-tage.de/2021/media/programm/folien/165.pdf
+* http://ari-ava.blogspot.com/2014/06/opw-linux-block-io-layer-part-1-base.html?m=0
+* http://ari-ava.blogspot.com/2014/06/opw-linux-block-io-layer-part-2-request.html?m=0
+* http://ari-ava.blogspot.com/2014/07/opw-linux-block-io-layer-part-3-make.html?m=0
+* http://ari-ava.blogspot.com/2014/07/opw-linux-block-io-layer-part-4-multi.html?m=0
+* http://ari-ava.blogspot.com/2014/11/linux-quick-debugging-example-feat.html?m=0
+* https://linux-kernel-labs.github.io/refs/heads/master/labs/block_device_drivers.html
+* https://www.kernel.org/doc/html/latest/block/biodoc.html
