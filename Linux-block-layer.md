@@ -22,3 +22,7 @@
 * https://wiki.bit-hive.com/linuxkernelmemo/pg/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AFI%2FO
 * https://qiita.com/Matz_Shin/items/56b15232a5fe90c535f6
 * https://xuechendi.github.io/2013/11/14/device-mapper-deep-dive
+* https://qiita.com/juntaki/items/ed9026e27acc7065870e
+* https://qiita.com/juntaki/items/04e971e3236444fcb1a2
+* https://qiita.com/juntaki/items/f0ac717c38d6ccd85306
+* https://wiki.bit-hive.com/north/pg/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AFIO%E3%81%AE%E6%93%8D%E4%BD%9C
