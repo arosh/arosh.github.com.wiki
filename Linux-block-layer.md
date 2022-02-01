@@ -21,3 +21,4 @@
 * https://gauravmmh1.medium.com/writing-your-own-device-mapper-target-539689d19a89
 * https://wiki.bit-hive.com/linuxkernelmemo/pg/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AFI%2FO
 * https://qiita.com/Matz_Shin/items/56b15232a5fe90c535f6
+* https://xuechendi.github.io/2013/11/14/device-mapper-deep-dive
