@@ -116,15 +116,15 @@ https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
 | legacy_recalculate |
 
 ```shell
-sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --tag-size 8 --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 32768
-sudo integritysetup open ${META_DEV} tbs --data-device ${DATA_DEV} --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 32768
+sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --tag-size 8 --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1
+sudo integritysetup open ${META_DEV} tbs --data-device ${DATA_DEV} --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1
 ```
 
 * integritysetup の --sector-size は dmsetup の block_size と同じ？
-* --buffer-sectors は大きくする価値がありそう。
+* --buffer-sectors は大きくすると性能が落ちる。謎
 
 ```text
-tbs: 0 83886080 integrity 253:1 0 4 B 7 meta_device:253:0 journal_sectors:130944 interleave_sectors:1 buffer_sectors:128 sectors_per_bit:32768 bitmap_flush_interval:10000 internal_hash:xxhash64
+tbs: 0 83886080 integrity 253:1 0 8 B 7 meta_device:253:0 journal_sectors:130944 interleave_sectors:1 buffer_sectors:1 sectors_per_bit:32768 bitmap_flush_interval:10000 internal_hash:xxhash64
 ```
 
 なんかバグってるし…
