@@ -108,7 +108,7 @@ https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
 | internal_hash | xxhash64 指定できるのかな？ |
 | meta_device | /dev/sdX か major:minor で |
 | recalculate | |
-| sectors_per_bit | bitmap mode で1ビットに対応する512Bセクタ数。タグ本体に比べれば eps |
+| sectors_per_bit | bitmap mode でビットに対応するデータデバイスのセクタ数。タグ本体に比べれば ε だが大きいほどビットマップの書き換えが増える |
 | bitmap_flush_interval | ここで指定したミリ秒ごとに bitmap をフラッシュする。commit_time と同様に FLUSH のときは強制的にフラッシュしてくれるよね？？ |
 | fix_padding | 互換性のためのパラメータらしい。meta_dev を使っている場合は関係なし |
 | allow_discards | allow とはいったいどういう意味で言っているのか |
