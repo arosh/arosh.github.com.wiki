@@ -62,6 +62,21 @@ internal_hash を渡さなかったときは仮想アドレスが書き込まれ
 
 https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L1822
 
+## calculate_device_limits におけるサイズの計算
+
+```c
+// タグの数 * タグサイズ
+__u64 meta_size = (ic->provided_data_sectors >> ic->sb->log2_sectors_per_block) * ic->tag_size;
+
+// meta_size が buffer_sectors * 512 の倍数でなければその分だけ拡張する
+// ceil(meta_size / (buffer_sectors * 2^SECTOR_SHIFT))
+meta_size = (meta_size + ((1U << (ic->log2_buffer_sectors + SECTOR_SHIFT)) - 1))
+		>> (ic->log2_buffer_sectors + SECTOR_SHIFT);
+
+// SECTOR_SHIFT が入っていないので、meta_size は最終的にセクタ数である
+meta_size <<= ic->log2_buffer_sectors;
+```
+
 ## 設定
 
 https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
