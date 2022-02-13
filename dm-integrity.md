@@ -27,6 +27,10 @@ block_size を 4096 としたとき、40TB のボリュームに対するチェ�
 
 https://elixir.bootlin.com/linux/v5.15.14/source/crypto/hash_info.c#L11
 
+xxhash64 も使えるのか？
+
+https://elixir.bootlin.com/linux/v5.15.14/source/crypto/xxhash_generic.c
+
 interleave と area について。meta_dev モードでない場合はタグ領域とデータ領域が交互に並ぶようなデータフォーマットになる。タグ領域とデータ領域の一組を area と呼び、ひとつの area に含まれるデータ領域のセクタ数を --interleave-sectors で渡している。つまり data_sector / interleave_sectors で何番目の area なのか分かるし、data_sector % interleave_sectors で area 内の何番目のセクタなのか (offset) が分かる。ちなみにこれは meta_dev モードでない場合の話で、meta_dev モードでは area = 0, offset = data_sector である。
 
 * https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L418
