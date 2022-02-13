@@ -61,3 +61,19 @@ https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4155
 internal_hash を渡さなかったときは仮想アドレスが書き込まれるらしい。
 
 https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L1822
+
+## 設定
+
+https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
+
+| key | value |
+| --- | ----- |
+| start_sector | 0 で OK |
+| size | 最終的なデバイスのサイズ（512B セクターで） |
+| taget name | integrity |
+| data_dev | /dev/sdX か major:minor で |
+| offset | デバイスのどこからを対象とするか（通常は 0） |
+| tag_size | セクタ当たりのタグサイズ（バイト）。8 (64bits) は欲しい。確かデフォルトで internal_hash のサイズが使われたような気がする |
+| mode | bitmap mode を表す B |
+| interleave_sectors | meta_dev モードの場合には関係なかった気がする |
+| buffer_sectors | 
