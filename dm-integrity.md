@@ -101,4 +101,16 @@ https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
 | tag_size | セクタ当たりのタグサイズ（バイト）。8 (64bits) は欲しい。確かデフォルトで internal_hash のサイズが使われたような気がする |
 | mode | bitmap mode を表す B |
 | interleave_sectors | meta_dev モードの場合には関係なかった気がする |
-| buffer_sectors | 
+| buffer_sectors | デフォルト値は 128 |
+| block_size | デフォルト値は 512 だがそれだと tag_size=8 のとき 1/64 のサイズになってしまって結構大きい |
+| journal_watermark | bitmap mode では関係ないはず |
+| commit_time | bitmap mode では関係ないはず |
+| internal_hash | xxhash64 指定できるのかな？ |
+| meta_device | /dev/sdX か major:minor で |
+| recalculate | |
+| sectors_per_bit | bitmap mode で1ビットに対応する512Bセクタ数 |
+| bitmap_flush_interval | ここで指定したミリ秒ごとに bitmap をフラッシュする。commit_time と同様に FLUSH のときは強制的にフラッシュしてくれるよね？？ |
+| fix_padding | 互換性のためのパラメータらしい。meta_dev を使っている場合は関係なし |
+| allow_discards | allow とはいったいどういう意味で言っているのか |
+| fix_hmac |
+| legacy_recalculate |
