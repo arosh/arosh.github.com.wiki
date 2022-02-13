@@ -65,6 +65,16 @@ https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L1822
 ## calculate_device_limits におけるサイズの計算
 
 ```c
+// * SB_SECTORS は dm-integrity.c 内に定義されているスーパーブロックのサイズで 8
+// * ic->journal_section_sectors = (ic->journal_section_entries << ic->sb->log2_sectors_per_block) + JOURNAL_BLOCK_SECTORS;
+//   https://elixir.bootlin.com/linux/v5.15.23/source/drivers/md/dm-integrity.c#L3370
+// * ic->journal_sections は 
+initial_sectors = SB_SECTORS + (__u64)ic->journal_section_sectors * ic->journal_sections;
+```
+
+`ic->journal_section_sectors * ic->journal_sections` はビットマップのサイズになるはず。ならないと困る。
+
+```c
 // タグの数 * タグサイズ
 __u64 meta_size = (ic->provided_data_sectors >> ic->sb->log2_sectors_per_block) * ic->tag_size;
 
