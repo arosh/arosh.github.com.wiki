@@ -31,6 +31,20 @@ xxhash64 も使えるのか？
 
 https://elixir.bootlin.com/linux/v5.15.14/source/crypto/xxhash_generic.c
 
+get_mac から結局 crypt_larval_lookup が呼ばれる
+
+* https://elixir.bootlin.com/linux/v5.15.23/source/drivers/md/dm-integrity.c#L3655
+* https://elixir.bootlin.com/linux/v5.15.23/source/crypto/api.c#L217
+
+crypto_alg_list に登録されていればよい
+
+https://elixir.bootlin.com/linux/v5.15.23/source/crypto/api.c#L61
+
+__crypto_register_alg 経由で登録されてそう。
+
+* https://elixir.bootlin.com/linux/v5.15.23/source/crypto/algapi.c#L423
+* https://elixir.bootlin.com/linux/v5.15.23/source/crypto/algapi.c#L269
+
 interleave と area について。meta_dev モードでない場合はタグ領域とデータ領域が交互に並ぶようなデータフォーマットになる。タグ領域とデータ領域の一組を area と呼び、ひとつの area に含まれるデータ領域のセクタ数を --interleave-sectors で渡している。つまり data_sector / interleave_sectors で何番目の area なのか分かるし、data_sector % interleave_sectors で area 内の何番目のセクタなのか (offset) が分かる。ちなみにこれは meta_dev モードでない場合の話で、meta_dev モードでは area = 0, offset = data_sector である。
 
 * https://elixir.bootlin.com/linux/v5.15.15/source/drivers/md/dm-integrity.c#L418
