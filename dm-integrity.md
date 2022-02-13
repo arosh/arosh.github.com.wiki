@@ -108,9 +108,20 @@ https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
 | internal_hash | xxhash64 指定できるのかな？ |
 | meta_device | /dev/sdX か major:minor で |
 | recalculate | |
-| sectors_per_bit | bitmap mode で1ビットに対応する512Bセクタ数 |
+| sectors_per_bit | bitmap mode で1ビットに対応する512Bセクタ数。タグ本体に比べれば eps |
 | bitmap_flush_interval | ここで指定したミリ秒ごとに bitmap をフラッシュする。commit_time と同様に FLUSH のときは強制的にフラッシュしてくれるよね？？ |
 | fix_padding | 互換性のためのパラメータらしい。meta_dev を使っている場合は関係なし |
 | allow_discards | allow とはいったいどういう意味で言っているのか |
 | fix_hmac |
 | legacy_recalculate |
+
+```shell
+integritysetup format ${META_DEV} --data-device ${DATA_DEV} --integrity xxhash64 --integrity-bitmap-mode
+```
+
+* integritysetup の --sector-size は dmsetup の block_size と同じ？
+* --buffer-sectors は大きくする価値がありそう。
+
+```text
+tbs: 0 83886080 integrity 253:1 0 4 B 7 meta_device:253:0 journal_sectors:130944 interleave_sectors:1 buffer_sectors:128 sectors_per_bit:32768 bitmap_flush_interval:10000 internal_hash:xxhash64
+```
