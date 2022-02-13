@@ -13,7 +13,7 @@ fio --direct=1 --ioengine=libaio --iodepth=64 --readwrite=randwrite --bs=16k --n
 #!/bin/sh
 set -uex
 
-DIR=/mnt/tbs-data
+DIR=
 IODEPTHs="1 2 4 8 16 32 64"
 NUMJOBSs="1 2 4 8"
 
@@ -29,7 +29,7 @@ done
 #!/bin/sh
 set -ue
 
-DIR=/mnt/tbs-data
+DIR=
 IODEPTHs="1 2 4 8 16 32 64"
 NUMJOBSs="1 2 4 8"
 
