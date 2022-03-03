@@ -127,6 +127,22 @@ sudo integritysetup open ${META_DEV} tbs --data-device ${DATA_DEV} --integrity-r
 tbs: 0 83886080 integrity 253:1 0 8 B 7 meta_device:253:0 journal_sectors:130944 interleave_sectors:1 buffer_sectors:1 sectors_per_bit:32768 bitmap_flush_interval:10000 internal_hash:xxhash64
 ```
 
-なんかバグってるし…
+meta_dev を指定しても data_dev が勝手に初期化される。なんてバグだ… --no-wipe と --integrity-recalculate を使う必要がある。
 
 https://gitlab.com/cryptsetup/cryptsetup/-/issues/679
+
+--bitma-sectors-per-bit を指定するとなぜか Invalid argument になる。
+
+https://gitlab.com/cryptsetup/cryptsetup/-/blob/00859854191b27dd62e277e8adba4e575d6e7dca/lib/libcryptsetup.h#L564-567
+
+```text
+$ sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --tag-size 8 --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1 --bitmap-sectors-per-bit 32768
+
+WARNING!
+========
+This will overwrite data on /dev/mapper/tbs-meta irrevocably.
+
+Are you sure? (Type uppercase yes): YES
+device-mapper: reload ioctl on   failed: Invalid argument
+Cannot format integrity for device /dev/mapper/tbs-meta.
+```
