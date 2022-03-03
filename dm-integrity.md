@@ -116,8 +116,8 @@ https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
 | legacy_recalculate |
 
 ```shell
-sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --tag-size 8 --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1
-sudo integritysetup open ${META_DEV} tbs --data-device ${DATA_DEV} --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1
+sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --no-wipe --tag-size 8 --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1 --bitmap-sectors-per-bit 128
+sudo integritysetup open ${META_DEV} tbs --data-device ${DATA_DEV} --integrity-recalculate --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1 --bitmap-sectors-per-bit 128
 ```
 
 * integritysetup の --sector-size は dmsetup の block_size と同じ？
