@@ -161,3 +161,38 @@ uretprobe:/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1:dm_task_add_target {
   printf("%s %d\n", comm, retval);
 }
 ```
+
+```text
+sho_iizuka@golang:~/integrity$ cat fio.sh
+#!/bin/sh
+set -uex
+
+DIR=/mnt/tbs-data
+IODEPTHs="1 2 4 8 16 32 64"
+NUMJOBSs="1 2 4 8"
+
+for NUMJOBS in ${NUMJOBSs}; do
+  for IODEPTH in ${IODEPTHs}; do
+    NAME="iodepth_${IODEPTH}-numjobs_${NUMJOBS}"
+    fio --direct=1 --ioengine=libaio --iodepth=${IODEPTH} --readwrite=randwrite --bs=16k --numjobs=${NUMJOBS} --directory=${DIR} --size=4g --runtime=30 --time_based --ramp_time=2s --group_reporting -name=fio --output-format=json > ${NAME}.json
+  done
+done
+sho_iizuka@golang:~/integrity$ cat show.sh
+#!/bin/sh
+set -ue
+
+DIR=/mnt/tbs-data
+IODEPTHs="1 2 4 8 16 32 64"
+NUMJOBSs="1 2 4 8"
+
+for NUMJOBS in ${NUMJOBSs}; do
+  for IODEPTH in ${IODEPTHs}; do
+    NAME="iodepth_${IODEPTH}-numjobs_${NUMJOBS}"
+    IOPS=$(cat ${NAME}.json | jq '.jobs[0].write.iops')
+    echo -n "${IOPS}"
+    echo -n -e "\t"
+  done
+  echo
+done
+sho_iizuka@golang:~/integrity$
+```
