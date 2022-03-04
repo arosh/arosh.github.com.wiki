@@ -154,3 +154,10 @@ _dm_create_device でこけている気がする。
 
 https://gitlab.com/cryptsetup/cryptsetup/-/blob/00859854191b27dd62e277e8adba4e575d6e7dca/lib/libdevmapper.c#L1352
 
+これが1なので add_target でこけてる？
+
+```bpftrace
+uretprobe:/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1:dm_task_add_target {
+  printf("%s %d\n", comm, retval);
+}
+```
