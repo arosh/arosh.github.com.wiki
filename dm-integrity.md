@@ -146,3 +146,11 @@ Are you sure? (Type uppercase yes): YES
 device-mapper: reload ioctl on   failed: Invalid argument
 Cannot format integrity for device /dev/mapper/tbs-meta.
 ```
+
+_dm_create_device でこけている気がする。
+
+* _add_dm_targets → uprobe:/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1:dm_task_add_target
+* dm_task_run → uprobe:/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1:dm_task_run
+
+https://gitlab.com/cryptsetup/cryptsetup/-/blob/00859854191b27dd62e277e8adba4e575d6e7dca/lib/libdevmapper.c#L1352
+
