@@ -116,7 +116,7 @@ https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
 | legacy_recalculate |
 
 ```shell
-sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --no-wipe --tag-size 8 --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1 --bitmap-sectors-per-bit 128
+sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --no-wipe --tag-size 8 --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1
 sudo integritysetup open ${META_DEV} tbs --data-device ${DATA_DEV} --integrity-recalculate --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors 1 --bitmap-sectors-per-bit 128
 ```
 
@@ -163,6 +163,8 @@ kprobe:dm_table_add_target {
 なるほどね
 
 https://github.com/torvalds/linux/blob/ea4424be16887a37735d6550cfd0611528dbe5d9/drivers/md/dm-integrity.c#L4065-L4066
+
+format のときは --bitmap-sectors-per-bit を付けなければいいらしい
 
 ```text
 sho_iizuka@golang:~/integrity$ cat fio.sh
