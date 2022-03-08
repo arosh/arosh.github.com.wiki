@@ -147,20 +147,22 @@ device-mapper: reload ioctl on   failed: Invalid argument
 Cannot format integrity for device /dev/mapper/tbs-meta.
 ```
 
-_dm_create_device でこけている気がする。
-
-* _add_dm_targets → uprobe:/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1:dm_task_add_target
-* dm_task_run → uprobe:/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1:dm_task_run
-
-https://gitlab.com/cryptsetup/cryptsetup/-/blob/00859854191b27dd62e277e8adba4e575d6e7dca/lib/libdevmapper.c#L1352
-
-これが1なので add_target でこけてる？
-
 ```bpftrace
-uretprobe:/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1:dm_task_add_target {
-  printf("%s %d\n", comm, retval);
+kprobe:dm_table_add_target {
+  printf("%s\n", str(arg4));
 }
 ```
+
+`sudo env BPFTRACE_STRLEN=200 bpftrace trace.bt` すると以下の出力が得られた
+
+```text
+/dev/mapper/tbs-data 0 8 J 4 block_size:512 buffer_sectors:1 internal_hash:xxhash64 meta_device:/dev/mapper/tbs-meta
+/dev/mapper/tbs-data 0 8 J 5 journal_watermark:128 block_size:512 buffer_sectors:1 internal_hash:xxhash64 meta_device:/dev/mapper/tbs-meta
+```
+
+なるほどね
+
+https://github.com/torvalds/linux/blob/ea4424be16887a37735d6550cfd0611528dbe5d9/drivers/md/dm-integrity.c#L4065-L4066
 
 ```text
 sho_iizuka@golang:~/integrity$ cat fio.sh
@@ -196,3 +198,6 @@ for NUMJOBS in ${NUMJOBSs}; do
 done
 sho_iizuka@golang:~/integrity$
 ```
+
+
+
