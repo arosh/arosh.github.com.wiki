@@ -8,7 +8,7 @@ https://github.com/docker-mailserver/docker-mailserver/blob/v10.5.0/README.md#in
 * Dovecot 要らないのかな。aliases が代用できるかどうかによる
   * これかな？ https://docker-mailserver.github.io/docker-mailserver/v10.5/config/user-management/aliases/
 * Amavis, SpamAssassin, ClamAV スパム対策。いったん抜きで
-* OpenDKIM, OpenDMARC いったん省略してもよい
+* OpenDKIM, OpenDMARC 使わないと厳しいんだよなぁ…
 * Fail2ban 使いたくなることがある
 * Fetchmail 外部のメールサーバーのメールを集約できるらしい。要らない
 * Postscreen, Postgrey これらもスパム対策
@@ -16,3 +16,15 @@ https://github.com/docker-mailserver/docker-mailserver/blob/v10.5.0/README.md#in
 ## msmtp
 
 https://marlam.de/msmtp/msmtp.html
+
+## setup.sh
+
+https://github.com/docker-mailserver/docker-mailserver/blob/v10.5.0/setup.sh
+
+設定ファイルのディレクトリの場所を指定する `-p` くらいしか有用なものはない。
+
+```shell
+sudo ./setup.sh -i docker.io/mailserver/docker-mailserver:10.5.0 help
+```
+
+docker-compose.yml を使うほうがいいな
