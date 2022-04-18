@@ -28,3 +28,16 @@ sudo ./setup.sh -i docker.io/mailserver/docker-mailserver:10.5.0 help
 ```
 
 docker-compose.yml を使うほうがいいな
+
+## mailserver.env
+
+```
+      - ENABLE_SPAMASSASSIN=1
+      - SPAMASSASSIN_SPAM_TO_INBOX=1
+      - ENABLE_CLAMAV=1
+      - ENABLE_FAIL2BAN=1
+      - ENABLE_POSTGREY=1
+      - ENABLE_SASLAUTHD=0
+      - ONE_DIR=1
+      - DMS_DEBUG=0
+```
