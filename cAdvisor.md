@@ -1,0 +1,18 @@
+## cAdvisor
+
+https://github.com/google/cadvisor/blob/v0.44.1/metrics/prometheus.go#L363
+
+| name | description |
+| ---- | ----------- |
+| container_memory_cache | ContainerStats.Memory.Cache
+| container_memory_failcnt | ContainerStats.Memory.Failcnt
+| container_memory_failures_total | ContainerStats.{ContainerData.Pgfault,ContainerData.Pgmajfault,HierarchicalData.Pgfault,HierarchicalData.Pgmajfault}
+| container_memory_mapped_file | ContainerStats.Memory.MappedFile
+| container_memory_max_usage_bytes | ContainerStats.Memory.MaxUsage
+| container_memory_rss | ContainerStats.Memory.RSS
+| container_memory_swap | ContainerStats.Memory.Swap
+| container_memory_usage_bytes | ContainerStats.Memory.Usage
+| container_memory_working_set_bytes | ContainerStats.Memory.WorkingSet
+
+https://github.com/google/cadvisor/blob/v0.44.1/container/libcontainer/handler.go#L801
+
