@@ -30,3 +30,13 @@ https://github.com/google/cadvisor/blob/v0.44.1/container/libcontainer/handler.g
 | ContainerStats.Memory.Swap | | Stats["swap"] | Stats["total_swap"] | SwapUsage.Usage - Usage.Usage
 | ContainerStats.Memory.Usage | Usage.Usage
 | ContainerStats.Memory.WorkingSet | | Usage.Usage - Stats["total_inactive_file"] | Usage.Usage - Stats["total_inactive_file"] | Usage.Usage - Stats["inactive_file"]
+
+* https://github.com/opencontainers/runc/blob/v1.1.1/libcontainer/cgroups/fs/memory.go#L142
+* https://github.com/opencontainers/runc/blob/v1.1.1/libcontainer/cgroups/fs2/memory.go#L76
+
+| name | v1 | v2 |
+| ---- | -- | -- |
+| Usage.Usage | memory.usage_in_bytes | memory.current |
+| Usage.MaxUsage | memory.max_usage_in_bytes |
+| Usage.Failcnt | memory.failcnt |
+| SwapUsage.Usage | memory.memsw.usage_in_bytes | memory.current + memory.swap.current |
