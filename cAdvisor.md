@@ -16,3 +16,17 @@ https://github.com/google/cadvisor/blob/v0.44.1/metrics/prometheus.go#L363
 
 https://github.com/google/cadvisor/blob/v0.44.1/container/libcontainer/handler.go#L801
 
+| name | all | v1 | hierarchy | v2unified |
+| ---- | ----------- | -- | --------- | --------- |
+| ContainerStats.Memory.Cache | | Stats["cache"] | Stats["total_cache"] | Stats["file"]
+| ContainerStats.Memory.Failcnt | Usage.Failcnt
+| ContainerStats.ContainerData.Pgfault | Stats["pgfault"]
+| ContainerStats.ContainerData.Pgmajfault | Stats["pgmajfault"]
+| ContainerStats.HierarchicalData.Pgfault | Stats["pgfault"]
+| ContainerStats.HierarchicalData.Pgmajfault | Stats["pgmajfault"]
+| ContainerStats.Memory.MappedFile | | Stats["mapped_file"] | Stats["total_mapped_file"] | Stats["file_mapped"]
+| ContainerStats.Memory.MaxUsage | Usage.MaxUsage
+| ContainerStats.Memory.RSS | | Stats["rss"] | Stats["total_rss"] | Stats["anon"]
+| ContainerStats.Memory.Swap | | Stats["swap"] | Stats["total_swap"] | SwapUsage.Usage - Usage.Usage
+| ContainerStats.Memory.Usage | Usage.Usage
+| ContainerStats.Memory.WorkingSet | | Usage.Usage - Stats["total_inactive_file"] | Usage.Usage - Stats["total_inactive_file"] | Usage.Usage - Stats["inactive_file"]
