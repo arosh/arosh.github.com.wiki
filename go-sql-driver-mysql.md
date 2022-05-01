@@ -1,5 +1,9 @@
 https://github.com/go-sql-driver/mysql/blob/cf72fd249522a0cc5e1ce727dfa15189dcb6411f/README.md
 
+`&mysql.Config{}` したくなるときは代わりに `mysql.NewConfig()` を使うべき
+
+https://pkg.go.dev/github.com/go-sql-driver/mysql#NewConfig
+
 ## allowAllFiles
 
 `LOAD DATA LOCAL INFILE` を使うときは事前にディレクトリを明示的に許可しておかないといけなくなるという変更が MySQL に入った。このオプションで true を設定すると全部許可されるが、非推奨である。
