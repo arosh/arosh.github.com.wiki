@@ -40,3 +40,13 @@ https://github.com/google/cadvisor/blob/v0.44.1/container/libcontainer/handler.g
 | Usage.MaxUsage | memory.max_usage_in_bytes |
 | Usage.Failcnt | memory.failcnt |
 | SwapUsage.Usage | memory.memsw.usage_in_bytes | memory.current + memory.swap.current |
+
+### Web 情報
+
+* https://github.com/kubernetes/kubernetes/issues/43916
+* https://community.ibm.com/community/user/aiops/blogs/riley-zimmerman/2021/07/02/memory-measurements-complexities-part2
+* https://mihai-albert.com/2022/02/13/out-of-memory-oom-in-kubernetes-part-3-memory-metrics-sources-and-tools-to-collect-them/
+* https://www.magalix.com/blog/memory_working_set-vs-memory_rss
+* https://stackoverflow.com/questions/65428558/what-is-the-difference-between-container-memory-working-set-bytes-and-contain
+* https://blog.freshtracks.io/a-deep-dive-into-kubernetes-metrics-part-3-container-resource-metrics-361c5ee46e66
+* https://faun.pub/how-much-is-too-much-the-linux-oomkiller-and-used-memory-d32186f29c9d
