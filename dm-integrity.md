@@ -87,6 +87,10 @@ meta_size = (meta_size + ((1U << (ic->log2_buffer_sectors + SECTOR_SHIFT)) - 1))
 meta_size <<= ic->log2_buffer_sectors;
 ```
 
+## bio のフラグ (REQ_OP_FLUSH, REQ_FUA, REQ_PREFLUSH)
+
+https://qiita.com/rarul/items/4465db56a5cd546a3462#req_op_flush-req_fua-req_preflush
+
 ## 設定
 
 https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
