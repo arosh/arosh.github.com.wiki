@@ -101,7 +101,7 @@ queue_work で呼ばれる処理の実態である &ic->commit_work は integrit
 
 https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L4224
 
-container_of(ptr, type, member) は構造体 type のインスタンス x があり x.member = ptr の関係にあるような x を取ってくるというマクロ。
+container_of(ptr, type, member) は構造体 type のインスタンスであり x.member = ptr の関係にあるような x を取ってくるというマクロ。
 
 https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L2339
 
