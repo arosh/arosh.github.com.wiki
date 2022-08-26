@@ -87,6 +87,24 @@ meta_size = (meta_size + ((1U << (ic->log2_buffer_sectors + SECTOR_SHIFT)) - 1))
 meta_size <<= ic->log2_buffer_sectors;
 ```
 
+## dm_integrity_map
+
+### REQ_PREFLUSH が付いていたとき
+
+https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L1867
+
+dm_integrity_io から bio を取り出して &ic->flush_bio_list という連結リストに追加してからワークキューを呼ぶ
+
+https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L1571
+
+queue_work で呼ばれる処理の実態である &ic->commit_work は integrity_commit である
+
+https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L4224
+
+container_of(ptr, type, member) は構造体 type のインスタンス x があり x.member = ptr の関係にあるような x を取ってくるというマクロ。
+
+https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L2339
+
 ## bio のフラグ (REQ_OP_FLUSH, REQ_FUA, REQ_PREFLUSH)
 
 https://qiita.com/rarul/items/4465db56a5cd546a3462#req_op_flush-req_fua-req_preflush
