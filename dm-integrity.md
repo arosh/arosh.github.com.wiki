@@ -223,5 +223,16 @@ done
 sho_iizuka@golang:~/integrity$
 ```
 
+## 疑問
 
+### bitmap のフォーマットは？
+
+スーパーブロックの後ろに詰め込んでいるだけっぽい
+
+* https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L1079
+* https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L2789
+
+### bitmap への SET の FLUSH が終わるまでデータ領域の変更に関する bio を発行できないと思うが？
+
+### --buffer-sectors は結局何が変わるパラメータなのか？
 
