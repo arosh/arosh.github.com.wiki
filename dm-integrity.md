@@ -14,7 +14,7 @@ metadata device を分割したコミット
 
 https://github.com/torvalds/linux/commit/356d9d52e1221ba0c9f10b8b38652f78a5298329
 
-log2_buffer_sectors は dm_bufio_client_create の引数となるバッファサイズ。`1 << SECTOR_SIZE << log2_buffer_sectors` がよく計算される。
+log2_buffer_sectors は dm_bufio_client_create の第二引数 block_size などに関係してくる。`1 << SECTOR_SIZE << log2_buffer_sectors` がよく計算される。
 
 * https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4129
 * https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-integrity.c#L4420
