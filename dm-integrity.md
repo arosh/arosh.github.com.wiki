@@ -234,5 +234,12 @@ sho_iizuka@golang:~/integrity$
 
 ### bitmap への SET の FLUSH が終わるまでデータ領域の変更に関する bio を発行できないと思うが？
 
+フラグに REQ_SYNC が付いているが同期 I/O という意味ではないという情報もあるのでよく分からない。ということは REQ_FUA のほうか？
+
+* https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L2788
+* https://www.akiradeveloper.com/post/device-mapper-io-submit/
+
+dm_io の引数では io_req.notify.fn = NULL になっているのでこれでは検知できない。commit_wq のキューをつかってうまく制御している？
+
 ### --buffer-sectors は結局何が変わるパラメータなのか？
 
