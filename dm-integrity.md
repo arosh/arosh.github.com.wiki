@@ -241,6 +241,10 @@ sho_iizuka@golang:~/integrity$
 
 dm_io の引数では io_req.notify.fn = NULL になっているのでこれでは検知できない。commit_wq のキューをつかってうまく制御している？
 
+結論：io_req.notify.fn == NULL だったら同期 I/O になる
+
+https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-io.c#L547
+
 ### integrity_commit の中で呼んでいる dm_integrity_flush_buffers で ic->bufio を書き出しているが ic->bufio にはどういうものが書かれているか？
 
 ### --buffer-sectors は結局何が変わるパラメータなのか？
