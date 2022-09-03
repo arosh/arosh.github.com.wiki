@@ -249,3 +249,8 @@ https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-io.c#L547
 
 ### --buffer-sectors は結局何が変わるパラメータなのか？
 
+以下のように初期化されている。`31 - SECTOR_SHIFT` は `1 << log2_buffer_sectors << SECTOR_SHIFT` が 2^31 になるようにということだろう。2^32-1 以下の2冪ということだろうか。
+
+```
+ic->log2_buffer_sectors = min((int)__fls(buffer_sectors), 31 - SECTOR_SHIFT);
+```
