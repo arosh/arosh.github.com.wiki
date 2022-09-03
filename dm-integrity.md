@@ -131,7 +131,7 @@ https://gitlab.com/cryptsetup/cryptsetup/-/wikis/DMIntegrity
 | meta_device | /dev/sdX か major:minor で |
 | recalculate | |
 | sectors_per_bit | bitmap mode でビットに対応するデータデバイスのセクタ数。タグ本体に比べれば ε だが大きいほどビットマップの書き換えが増える |
-| bitmap_flush_interval | ここで指定したミリ秒ごとに bitmap をフラッシュする。commit_time と同様に FLUSH のときは強制的にフラッシュしてくれるよね？？ |
+| bitmap_flush_interval | ここで指定したミリ秒ごとに CLEAR の bitmap をフラッシュする。~~commit_time と同様に FLUSH のときは強制的にフラッシュしてくれるよね？？~~ SET は FLUSH であろうがなかろうが即フラッシュ（正確には同期書き込み）。このパラメータは CLEAR の場合 |
 | fix_padding | 互換性のためのパラメータらしい。meta_dev を使っている場合は関係なし |
 | allow_discards | allow とはいったいどういう意味で言っているのか |
 | fix_hmac |
