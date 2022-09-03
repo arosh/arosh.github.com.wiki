@@ -249,6 +249,8 @@ https://elixir.bootlin.com/linux/v5.15.14/source/drivers/md/dm-io.c#L547
 
 ### --buffer-sectors は結局何が変わるパラメータなのか？
 
+チェックサムの読み書きをするのに使われる ic->bufio インスタンスを生成する際に dm_bufio_client_create() の block_size というパラメータで与えられる。そのサイズを基準として読み書きをするのでチェックサムのディスクレイアウトも block_size の倍数になるようにする必要があるし、読み書きの際に与えるポジションも block_size を基準に与えなければならない。ただしディスクレイアウトに関しては meta_dev != NULL の場合には結局は連続して配置されるのであまり気にしなくてよい。
+
 以下のように初期化されている。`31 - SECTOR_SHIFT` は `1 << log2_buffer_sectors << SECTOR_SHIFT` が 2^31 になるようにということだろう。2^32-1 以下の2冪ということだろうか。
 
 ```
