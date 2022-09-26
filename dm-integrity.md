@@ -259,9 +259,13 @@ ic->log2_buffer_sectors = min((int)__fls(buffer_sectors), 31 - SECTOR_SHIFT);
 
 ### meta_dev には スーパーブロック、ビットマップ、チェックサムが並ぶが、ビットマップのサイズはどうやって決まるか？
 
+チェックサムの読み書きに使われる dm_bufio_client の初期化時に ic->initial_sectors を基準位置に設定している。ic->start は dmsetup で与えるオフセットなので気にしなくてよい。
+
 https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L4433
 
-チェックサムの読み書きに使われる dm_bufio_client の初期化時に ic->initial_sectors を基準位置に設定している。ic->start は dmsetup で与えるオフセットなので気にしなくてよい。
+ic->initial_sectors は calculate_device_limits() で設定される。
+
+https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L3381
 
 ### ビットマップを CLEAR してよいのはデータとチェックサムの FLUSH 後だが、どうやって保証しているか？
 
