@@ -267,6 +267,10 @@ ic->initial_sectors は calculate_device_limits() で設定される。
 
 https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L3381
 
+ビットマップ用の領域のサイズに関するアサーションが入っていないではないか！とびっくりするが、必要なビットマップ領域がディスクのサイズに収まるように sectors_per_bit を大きくするような調整が入る。
+
+https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L4336
+
 ### ビットマップを CLEAR してよいのはデータとチェックサムの FLUSH 後だが、どうやって保証しているか？
 
 ここで dm_integrity_range が登場している。bitmap_block_work() の使い方を見たところ、データとチェックサムが一致していないかもしれない状態に入ったら remove_range() している。
