@@ -43,3 +43,9 @@ for NUMJOBS in ${NUMJOBSs}; do
   echo
 done
 ```
+
+### seq write
+
+```shell
+fio --ioengine=psync --readwrite=write --fsync_on_close=1 --bs=64k --numjobs=1 --directory=${DIR} --size=4g --runtime=60 --time_based --ramp_time=5s --unlink=1 --group_reporting --name=write
+```
