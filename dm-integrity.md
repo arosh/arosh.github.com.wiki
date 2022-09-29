@@ -319,4 +319,11 @@ Usage: integritysetup [-?VvqDRB] [-?|--help] [--usage] [-V|--version] [-v|--verb
         [-B|--integrity-bitmap-mode] // これを使う
         [--integrity-recalculate]
         [OPTION...] <action> <action-specific>
+
+sudo mkfs.ext4 /dev/mapper/tbs
+sudo mount /dev/mapper/tbs /mnt/tbs-data
+sudo chown sho_iizuka /mnt/tbs-data/
+fio --direct=1 --ioengine=libaio --iodepth=64 --readwrite=randwrite --bs=16k --numjobs=8 --directory=/mnt/tbs-data --size=4g --runtime=30 --time_based --ramp_time=2s --group_reporting -name=fio --output-format=json | tee fio.json
+sudo umount /mnt/tbs-data
+sudo integritysetup close tbs
 ```
