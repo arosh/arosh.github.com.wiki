@@ -277,3 +277,46 @@ https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L4336
 
 * https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L2775
 * https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L2798
+
+## ベンチマーク
+
+```text
+META_DEV=/dev/mapper/tbs-meta
+DATA_DEV=/dev/mapper/tbs-data
+SECTORS_PER_BIT=128 2048 32768
+BUFFER_SECTORS=1 16 128
+sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --no-wipe --integrity xxhash64 --sector-size 4096 --integrity-bitmap-mode --buffer-sectors ${BUFFER_SECTORS}
+sudo integritysetup open ${META_DEV} tbs --data-device ${DATA_DEV} --integrity-recalculate --integrity xxhash64 --sector-size 4096 --integrity-bitmap-mode --buffer-sectors ${BUFFER_SECTORS} --bitmap-sectors-per-bit ${SECTORS_PER_BIT}
+
+チューニングが必要なパラメータ
+- --bitmap-sectors-per-bit
+- --buffer-sectors
+
+Usage: integritysetup [-?VvqDRB] [-?|--help] [--usage] [-V|--version] [-v|--verbose] [--debug] [-q|--batch-mode]
+        [--progress-frequency=secs]
+        [--no-wipe]
+        [--data-device=path]
+        [-j|--journal-size=bytes] // これは bitmap 領域のサイズに関係しそう
+        [--interleave-sectors=SECTORS] // meta_dev なら関係なし
+        [--journal-watermark=percent] // 関係なし
+        [--journal-commit-time=ms] // 関係なし
+        [--bitmap-sectors-per-bit=INT] // sectors_per_bit
+        [--bitmap-flush-time=ms] // bitmap_flush_interval
+        [-t|--tag-size=bytes] // tag_size
+        [-s|--sector-size=bytes] // たぶん dmsetup でいうところの block_size。512 ～ 4096 が設定可能
+        [--buffer-sectors=SECTORS] // buffer_sectors
+        [-I|--integrity=STRING] // ハッシュ関数
+        [--integrity-key-size=BITS]
+        [--integrity-key-file=STRING]
+        [--journal-integrity=STRING]
+        [--journal-integrity-key-size=BITS]
+        [--journal-integrity-key-file=STRING]
+        [--journal-crypt=STRING]
+        [--journal-crypt-key-size=BITS]
+        [--journal-crypt-key-file=STRING]
+        [-D|--integrity-no-journal]
+        [-R|--integrity-recovery-mode]
+        [-B|--integrity-bitmap-mode] // これを使う
+        [--integrity-recalculate]
+        [OPTION...] <action> <action-specific>
+```
