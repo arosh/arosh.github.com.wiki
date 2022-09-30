@@ -281,12 +281,14 @@ https://elixir.bootlin.com/linux/v5.15.63/source/drivers/md/dm-integrity.c#L4336
 ## ベンチマーク
 
 ```text
-META_DEV=/dev/mapper/tbs-meta
-DATA_DEV=/dev/mapper/tbs-data
+sudo lvcreate -L 40g -n data crypt
+sudo lvcreate -L 4g -n meta crypt
+META_DEV=/dev/crypt/meta
+DATA_DEV=/dev/crypt/data
 SECTORS_PER_BIT=128 2048 32768
 BUFFER_SECTORS=1 16 128
 sudo integritysetup format ${META_DEV} --data-device ${DATA_DEV} --no-wipe --integrity xxhash64 --sector-size 4096 --integrity-bitmap-mode --buffer-sectors ${BUFFER_SECTORS}
-sudo integritysetup open ${META_DEV} tbs --data-device ${DATA_DEV} --integrity-recalculate --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors ${BUFFER_SECTORS} --bitmap-sectors-per-bit ${SECTORS_PER_BIT}
+sudo integritysetup open ${META_DEV} integrity --data-device ${DATA_DEV} --integrity-recalculate --integrity xxhash64 --integrity-bitmap-mode --buffer-sectors ${BUFFER_SECTORS} --bitmap-sectors-per-bit ${SECTORS_PER_BIT}
 
 チューニングが必要なパラメータ
 - --bitmap-sectors-per-bit
@@ -320,10 +322,10 @@ Usage: integritysetup [-?VvqDRB] [-?|--help] [--usage] [-V|--version] [-v|--verb
         [--integrity-recalculate]
         [OPTION...] <action> <action-specific>
 
-sudo mkfs.ext4 /dev/mapper/tbs
-sudo mount /dev/mapper/tbs /mnt/tbs-data
-sudo chown sho_iizuka /mnt/tbs-data/
-fio --direct=1 --ioengine=libaio --iodepth=64 --readwrite=randwrite --bs=16k --numjobs=8 --directory=/mnt/tbs-data --size=4g --runtime=30 --time_based --ramp_time=2s --group_reporting -name=fio --output-format=json | tee fio.json
-sudo umount /mnt/tbs-data
-sudo integritysetup close tbs
+sudo mkfs.ext4 /dev/mapper
+sudo mount /dev/mapper/integrity /mnt/data
+sudo chown sho_iizuka /mnt/data/
+fio --direct=1 --ioengine=libaio --iodepth=64 --readwrite=randwrite --bs=16k --numjobs=8 --directory=/mnt/data --size=2g --runtime=60 --time_based --ramp_time=5s --group_reporting -name=fio
+sudo umount /mnt/data
+sudo integritysetup close integrity
 ```
