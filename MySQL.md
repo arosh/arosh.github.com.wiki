@@ -264,3 +264,11 @@ https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html
     * そうでない場合はギャップロックとネクストキーロックが取られる
 * SERIALIZABLE
   * すべての SELECT に FOR SHARE が付いたのと同じ状態になる
+
+## 文字コード
+
+* character_set_client はクライアントが送信するステートメントの文字セットの宣言
+* character_set_connection, collation_connection はサーバーがステートメントを受信した後にサーバー内で利用されるために変換する文字セットと照合順序
+* character_set_results はサーバーからクライアントに返送する際にサーバーが変換する文字セット
+
+https://dev.mysql.com/doc/refman/8.0/ja/charset-connection.html
