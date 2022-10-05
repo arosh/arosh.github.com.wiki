@@ -271,4 +271,8 @@ https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html
 * character_set_connection, collation_connection はサーバーがステートメントを受信した後にサーバー内で利用されるために変換する文字セットと照合順序
 * character_set_results はサーバーからクライアントに返送する際にサーバーが変換する文字セット
 
-https://dev.mysql.com/doc/refman/8.0/ja/charset-connection.html
+MySQL 4.0 ではクライアントに文字セットを決めさせず、MySQL server の管理者が一括で決めるという不思議な設計だった。この挙動に戻すオプションが --skip-character-set-client-handshake である
+
+* https://dev.mysql.com/doc/refman/8.0/ja/charset-connection.html
+* https://dev.mysql.com/doc/refman/8.0/en/faqs-cjk.html#faq-cjk-how-use-4-0-charset
+* https://www.slideshare.net/nippondanji/mysql-charset-13130243/29
