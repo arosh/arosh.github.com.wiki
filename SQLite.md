@@ -11,11 +11,7 @@
 
 読み取りでは read lock を取得する。書き込みのときは reserved lock というものをまず取得する。実際に書き換えるときには exclusive lock を取得する。
 
-| name | read | reserved | exclusive |
-| ---- | ---- | -------- | --------- |
-| read | OK | OK | NG |
-| reserved | OK | NG | NG |
-| exclusive | NG | NG | NG |
+WAL モードではないロールバックモードでは、書き換え前に変更前の状態をロールバックジャーナルに書き込む。UNDO ログみたいな感じかな？
 
 ## https://www.sqlite.org/howtocorrupt.html
 
