@@ -27,3 +27,4 @@
 * https://qiita.com/juntaki/items/04e971e3236444fcb1a2
 * https://qiita.com/juntaki/items/f0ac717c38d6ccd85306
 * https://wiki.bit-hive.com/north/pg/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AFIO%E3%81%AE%E6%93%8D%E4%BD%9C
+* https://github.com/huachaohuang/awesome-dbdev#storage-device
