@@ -322,7 +322,7 @@ Usage: integritysetup [-?VvqDRB] [-?|--help] [--usage] [-V|--version] [-v|--verb
         [--integrity-recalculate]
         [OPTION...] <action> <action-specific>
 
-sudo mkfs.ext4 /dev/mapper
+sudo mkfs.ext4 /dev/mapper/integrity
 sudo mount /dev/mapper/integrity /mnt/data
 sudo chown sho_iizuka /mnt/data/
 fio --direct=1 --ioengine=libaio --iodepth=64 --readwrite=randwrite --bs=16k --numjobs=8 --directory=/mnt/data --size=2g --runtime=60 --time_based --ramp_time=5s --group_reporting -name=fio
