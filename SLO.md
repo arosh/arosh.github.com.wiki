@@ -2,10 +2,10 @@ https://sre.google/workbook/alerting-on-slos/
 
 ## 1: Target Error Rate ≥ SLO Threshold
 
-月間の SLO が 99.9% であるとき、10分間のエラーレートが 0.1% を超えたらアラートにする方法。
+月間の SLO が 99.9% であるとき、たとえば10分間のエラーレートが 0.1% を超えたらアラートにする方法。
 
 * good: アラートが一度も起きなければ確実に SLO 達成
-* bad: 過敏すぎる。具体的には 0.6 秒止まるだけで 0.1% を超える
+* bad: 過敏すぎる。この例では 0.6 秒止まるだけで 0.1% を超える
 
 ## 2: Increased Alert Window
 
