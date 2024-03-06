@@ -34,3 +34,26 @@ targetPort は 1～65535 の整数を指定するか、Pod の ports の name �
 コードを読むのがよさそう
 
 https://qiita.com/nakamasato/items/13698c24af0a60f71bcd
+
+未確認だが、こういうことになるのだと仮定すると腑に落ちる。
+
+### selector を指定しない & headless でない Service を作って自前で Endpoints を管理する場合
+
+ServicePort の name と EndpointPort の name が一致するものを探して ServicePort → EndpointPort の DNAT を設定する
+（"This must match the 'name' field in the corresponding ServicePort." のような記述があるのでこれは正しそう）
+
+ServicePort の targetPort は無視される？（無視されるようになっていないとおかしい）
+
+### selector を指定しない & headless のとき
+
+DNS で addresses フィールドの IP アドレスが提供されるだけで ports は関係ない。
+
+### selector を指定する場合
+
+Service が selector と ports.targetPort から Endpoints が作成される
+
+Q. headless Service では ports は指定しなくてもいい？
+A. 無くてもいいが、環境変数で注入されるサービスディスカバリが提供されなくなるので不便かも
+
+Q. headless Service なら Endpoints の ports は指定しなくてもいい？
+A. 無くてもいいが、headless でない Service を新たに作らないといけなくなったときには追加してね
