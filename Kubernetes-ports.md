@@ -29,4 +29,8 @@ name は実質必須。その Service に含まれる ports が一つだけの�
 
 targetPort は 1～65535 の整数を指定するか、Pod の ports の name を文字列で指定する。指定しなければ port の値が利用される（ただし port には整数しか指定できない）。clusterIP=None すなわち headless service の場合は port!=targetPort に指定することに意味がないことから、指定しない or port と同じ値であることが要求される。
 
-## EndpointSlice, EndpointPort 
+## EndpointSlice, EndpointPort
+
+コードを読むのがよさそう
+
+https://qiita.com/nakamasato/items/13698c24af0a60f71bcd
