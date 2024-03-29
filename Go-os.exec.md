@@ -1,4 +1,4 @@
-Go で起動した外部プロセス周りで問題になりやすいのは2点
+## 外部プロセスを起動する際の注意点
 
 1. タイムアウト時には「まず SIGKILL 以外のプロセスを送って、それでも止まらなかったら SIGKILL」を実装すべき
 2. 子プロセスが起動した孫プロセスも一緒に止めるようにできているか？
@@ -17,3 +17,23 @@ GNU timeout では自分自身（timeout コマンド）のプロセスグルー
 - https://makiuchi-d.github.io/2020/05/10/go-kill-child-process.ja.html
 - https://techblog.szksh.cloud/go-timeout/
 
+## 避けられるなら避けたい関数
+
+### Start+Wait → Run
+
+`Start()` 後に `Wait()` を忘れるとリソースがリークする。`Run()` で済むならこちらにしよう。
+
+### CombinedOutput
+
+stdout と stderr を混ぜてキャプチャする。これが便利な状況はあんまりない。
+
+### StdinPipe, StdoutPipe, StderrPipe
+
+それぞれ Stdin, Stdout, Stderr が使えるならそっちのほうがハマりどころが少ない。Hoge と HogePipe の違いは、Stdin には io.Reader を渡さないといけないところ、`StdinPipe()` では戻り値の io.Writer に書き込む、のように、使うインターフェースが逆になっているというものである。実装としては `os.Pipe` を使ってラップしているだけである。
+
+ハマりどころとしては
+
+- `StdinPipe()` を使うときは書き終えた時に `.Close()` してやらないといけない
+- `StdoutPipe()`, `StderrPipe()` を使うときは `.Run()` や `.Wait()` する前に出力を読み切る必要がある
+
+https://hackmysql.com/post/reading-os-exec-cmd-output-without-race-conditions/
