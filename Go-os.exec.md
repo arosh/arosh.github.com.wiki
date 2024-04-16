@@ -23,6 +23,10 @@ GNU timeout では自分自身（timeout コマンド）のプロセスグルー
 
 `Start()` 後に `Wait()` を忘れるとリソースがリークする。`Run()` で済むならこちらにしよう。
 
+### .Stdout, .Stderr
+
+もし stdout をキャプチャすることが主目的なら .Output() が適切。
+
 ### CombinedOutput
 
 stdout と stderr を混ぜてキャプチャする。これが便利な状況はあんまりない。
