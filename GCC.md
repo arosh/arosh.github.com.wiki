@@ -8,3 +8,4 @@
 * https://stackoverflow.com/questions/13544512/what-is-the-most-hardened-set-of-options-for-gcc-compiling-c-c
 * https://wiki.debian.org/Hardening
 * https://wiki.ubuntu.com/ToolChain/CompilerFlags
+* https://www.linuxfoundation.jp/openssf/2023/12/compiler-options-hardening-guide-for-c-and-cpp-jp/
