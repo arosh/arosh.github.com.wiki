@@ -25,7 +25,7 @@ GNU timeout では自分自身（timeout コマンド）のプロセスグルー
 
 ### .Stdout, .Stderr
 
-もし stdout をキャプチャすることが主目的なら .Output() が適切。
+もし stdout をキャプチャすることが主目的なら .Output() に任せるのが簡単。stdout, stderr を bytes.Buffer に書き出した結果を (out, err) で返してくれる。
 
 ### CombinedOutput
 
