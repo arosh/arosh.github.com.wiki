@@ -4,6 +4,10 @@
 
 リポジトリから無くなったリソースを消す
 
+### [APPLY ONLY](https://github.com/argoproj/argo-cd/discussions/5387)
+
+pre/post sync hooks は実行せず、単に kubectl apply だけする。
+
 ### [SKIP SCHEMA VALIDATION](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#disable-kubectl-validation)
 
 一部のオブジェクトは `kubectl apply --validate=false` する必要がある。そういうオブジェクトを同期したいときに有効にする。
