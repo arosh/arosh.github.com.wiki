@@ -20,6 +20,12 @@ pre/post sync hooks は実行せず、単に kubectl apply だけする。
 
 ouf-of-sync なリソースだけ sync する。デフォルトでは全オブジェクトを apply する。
 
+### [RESPECT IGNORE DIFFERENCE](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#respect-ignore-difference-configs)
+
+デフォルトでは application が synced かどうかの判定のみに `.spec.ignoreDifferences` が使われ、実際に apply する際 (sync stage) にはマニフェストに書かれた通りのリソースを client-side apply で 3-way-merge する。
+
+このオプションが有効なときは sync stage の 3-way-merge でも `.spec.ignoreDifferences` が考慮されるようになる。
+
 ### [SERVER SIDE APPLY](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#server-side-apply)
 
 デフォルトでは client-side apply である。
