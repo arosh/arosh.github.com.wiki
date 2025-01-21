@@ -34,3 +34,6 @@ ouf-of-sync なリソースだけ sync する。デフォルトでは全オブ�
 
 `kubectl apply` の代わりに `kubectl create` or `kubectl replace` を使う。`kubectl.kubernetes.io/last-applied-configuration` が長すぎるときなどに有効
 
+## その他関連情報
+
+* https://ca-srg.dev/28baefb78f0f44169b1879555dc81dbd
