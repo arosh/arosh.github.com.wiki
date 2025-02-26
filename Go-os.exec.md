@@ -16,6 +16,7 @@ GNU timeout では自分自身（timeout コマンド）のプロセスグルー
 - https://junkyard.song.mu/slides/gocon2019-spring/
 - https://makiuchi-d.github.io/2020/05/10/go-kill-child-process.ja.html
 - https://techblog.szksh.cloud/go-timeout/
+- https://diary.sorah.jp/2025/01/09/executor-and-sidecar
 
 ## 避けられるなら避けたい関数
 
