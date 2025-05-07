@@ -18,3 +18,15 @@ https://tech.nitoyon.com/ja/blog/2013/03/26/rsync-include-exclude/
 `--links --safe-links` を指定すると、シンボリックリンクは原則シンボリックリンクのままコピー、絶対パス指定のシンボリックリンクや親ディレクトリから抜け出すシンボリックリンクはスキップする。
 
 https://download.samba.org/pub/rsync/rsync.1#SYMBOLIC_LINKS
+
+## -a
+
+`-rlptgoD` の意味である。
+
+- --recursive, -r          recurse into directories
+- --links, -l              copy symlinks as symlinks
+- --perms, -p              preserve permissions
+- --times, -t              preserve modification times
+- --group, -g              preserve group
+- --owner, -o              preserve owner (super-user only)
+- -D                       same as --devices --specials
