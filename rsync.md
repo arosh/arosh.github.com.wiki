@@ -110,3 +110,13 @@ https://download.samba.org/pub/rsync/rsync.1#opt--link-dest
 --bwlimit=RATE           limit socket I/O bandwidth
 --fsync                  fsync every written file
 ```
+
+## 未読
+
+* https://qiita.com/wancom/items/988db214b7ccaedca27c
+* https://wiki.archlinux.jp/index.php/Rsync
+* https://fumiyas.github.io/linux/rsync.html
+* http://x68000.q-e-d.net/~68user/unix/pickup?rsync
+* https://ttbe.jp/rsync_gen/
+* https://ttbe.jp/rsync_gen2/
+* https://hackers-high.com/linux/rsync-backup-part2/#i-10
