@@ -2,7 +2,7 @@
 
 > A trailing slash on the source changes this behavior to avoid creating an additional directory level at the destination. You can think of a trailing / on a source as meaning "copy the contents of this directory" as opposed to "copy the directory by name", but in both cases the attributes of the containing directory are transferred to the containing directory on the destination. In other words, each of the following commands copies the files in the same way, including their setting of the attributes of /dest/foo:
 >
-> 転送元パスの末尾のスラッシュは、転送先で追加のディレクトリ階層が作成されるのを避けるようにこの動作を変更します。転送元の末尾の / は、「このディレクトリの内容をコピーする」という意味であるのに対し、「ディレクトリを名前でコピーする」という意味だと考えることができます
+> 転送元パスの末尾のスラッシュは、転送先で追加のディレクトリ階層が作成されるのを避けるようにこの動作を変更します。転送元の末尾の / は、「ディレクトリを名前でコピーする 」という意味ではなく、「このディレクトリの内容をコピーする 」という意味と考えることができます。
 >
 > ```
 > rsync -av /src/foo /dest
