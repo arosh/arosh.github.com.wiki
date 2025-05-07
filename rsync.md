@@ -30,3 +30,83 @@ https://download.samba.org/pub/rsync/rsync.1#SYMBOLIC_LINKS
 - --group, -g              preserve group
 - --owner, -o              preserve owner (super-user only)
 - -D                       same as --devices --specials
+
+## 重複排除
+
+* --fuzzy: 同じディレクトリの似たファイルを使ってネットワーク帯域の節約を試みる
+* --compare-dest=DIR: DIR に同じファイルがあれば転送しない
+* --copy-dest=DIR: DIR に同じファイルがあれば、そこからコピーする
+* --link-dest=DIR: DIR に同じファイルがあればハードリンクする
+
+`--link-dest` など使うとハードリンクを活用して重複排除可能
+
+https://download.samba.org/pub/rsync/rsync.1#opt--link-dest
+
+## 使いそうなオプション一覧
+
+```
+--checksum, -c           skip based on checksum, not mod-time & size
+--archive, -a            archive mode is -rlptgoD (no -A,-X,-U,-N,-H)
+--no-OPTION              turn off an implied OPTION (e.g. --no-D)
+--recursive, -r          recurse into directories
+
+--links, -l              copy symlinks as symlinks
+--copy-links, -L         transform symlink into referent file/dir
+--copy-unsafe-links      only "unsafe" symlinks are transformed
+--safe-links             ignore symlinks that point outside the tree
+--munge-links            munge symlinks to make them safe & unusable
+--copy-dirlinks, -k      transform symlink to dir into referent dir
+--keep-dirlinks, -K      treat symlinked dir on receiver as dir
+--hard-links, -H         preserve hard links
+
+--perms, -p              preserve permissions
+--chmod=CHMOD            affect file and/or directory permissions
+--owner, -o              preserve owner (super-user only)
+--group, -g              preserve group
+
+--devices                preserve device files (super-user only)
+--copy-devices           copy device contents as a regular file
+--write-devices          write to devices as files (implies --inplace)
+--specials               preserve special files
+-D                       same as --devices --specials
+
+--times, -t              preserve modification times
+--atimes, -U             preserve access (use) times
+--open-noatime           avoid changing the atime on opened files
+--crtimes, -N            preserve create times (newness)
+
+--dry-run, -n            perform a trial run with no changes made
+
+--del                    an alias for --delete-during
+--delete                 delete extraneous files from dest dirs
+--delete-before          receiver deletes before xfer, not during
+--delete-during          receiver deletes during the transfer
+--delete-delay           find deletions during, delete after
+--delete-after           receiver deletes after transfer, not during
+--delete-excluded        also delete excluded files from dest dirs
+
+--force                  force deletion of dirs even if not empty
+
+--numeric-ids            don't map uid/gid values by user/group name
+--usermap=STRING         custom username mapping
+--groupmap=STRING        custom groupname mapping
+--chown=USER:GROUP       simple username/groupname mapping
+
+--ignore-times, -I       don't skip files that match size and time
+
+--fuzzy, -y              find similar file for basis if no dest file
+--compare-dest=DIR       also compare destination files relative to DIR
+--copy-dest=DIR          ... and include copies of unchanged files
+--link-dest=DIR          hardlink to files in DIR when unchanged
+
+--compress, -z           compress file data during the transfer
+--skip-compress=LIST     skip compressing files with suffix in LIST
+
+--copy-as=USER[:GROUP]   specify user & optional group for the copy
+--stats                  give some file-transfer stats
+--human-readable, -h     output numbers in a human-readable format
+
+--list-only              list the files instead of copying them
+--bwlimit=RATE           limit socket I/O bandwidth
+--fsync                  fsync every written file
+```
