@@ -93,6 +93,7 @@ https://download.samba.org/pub/rsync/rsync.1#opt--link-dest
 --chown=USER:GROUP       simple username/groupname mapping
 
 --ignore-times, -I       don't skip files that match size and time
+--modify-window=NUM, -@  set the accuracy for mod-time comparisons
 
 --fuzzy, -y              find similar file for basis if no dest file
 --compare-dest=DIR       also compare destination files relative to DIR
