@@ -1,7 +1,7 @@
 ## まとめ
 
 ```
-rsync -rlpt --safe-links --delete --modify-window=-1 --compress --stats --human-readable
+rsync -rlpt --safe-links --delete --modify-window=-1 --compress --compress-choice=zstd --stats --human-readable
 ```
 
 ## 末尾のスラッシュの意味
@@ -72,6 +72,10 @@ https://github.com/RsyncProject/rsync/commit/839dbff2aaf0277471e1986a3cd0f869e0b
 --archive, -a            archive mode is -rlptgoD (no -A,-X,-U,-N,-H)
 --no-OPTION              turn off an implied OPTION (e.g. --no-D)
 --recursive, -r          recurse into directories
+
+--inplace                update destination files in-place
+--append                 append data onto shorter files
+--append-verify          --append w/old data in file checksum
 
 --links, -l              copy symlinks as symlinks
 --copy-links, -L         transform symlink into referent file/dir
