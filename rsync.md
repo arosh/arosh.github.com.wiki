@@ -59,6 +59,12 @@ https://download.samba.org/pub/rsync/rsync.1#opt--link-dest
 
 https://github.com/RsyncProject/rsync/commit/839dbff2aaf0277471e1986a3cd0f869e0bdda24
 
+## ctime はコピーするべきか？
+
+以下のような理由があってデフォルトや -a ではコピーしないようになっている。
+
+> Your OS & filesystem must support the setting of arbitrary creation (birth) times for this option to be supported.
+
 ## 使いそうなオプション一覧
 
 ```
