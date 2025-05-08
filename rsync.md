@@ -1,3 +1,9 @@
+## まとめ
+
+```
+rsync -rlpt --safe-links --delete --modify-window=-1 --compress --stats --human-readable
+```
+
 ## 末尾のスラッシュの意味
 
 > A trailing slash on the source changes this behavior to avoid creating an additional directory level at the destination. You can think of a trailing / on a source as meaning "copy the contents of this directory" as opposed to "copy the directory by name", but in both cases the attributes of the containing directory are transferred to the containing directory on the destination. In other words, each of the following commands copies the files in the same way, including their setting of the attributes of /dest/foo:
