@@ -48,6 +48,17 @@ https://download.samba.org/pub/rsync/rsync.1#SYMBOLIC_LINKS
 
 https://download.samba.org/pub/rsync/rsync.1#opt--link-dest
 
+## ナノ秒タイムスタンプ
+
+`--modify-window` を設定すると、この秒数以下のタイムスタンプの差は無視する、という意味になる。デフォルトではゼロ秒の意味。`--modify-window=-1` は特別な値で、新しめのファイルシステムでサポートされているナノ秒単位のタイムスタンプを利用する。
+
+ナノ秒単位のタイムスタンプが利用できるファイルシステムを使っているなら気にせず `--modify-window=-1` を使ってよい。これがデフォルトになっていない理由としては、
+
+* ext4 はナノ秒タイムスタンプをサポートしているが、ext3 はサポートしていない。ext4 から ext3 に rsync するとナノ秒部分がゼロになるので、実際にはファイルが書き換わっていなくても、常にタイムスタンプの差が誤って検出されてしまう
+* この変更は非互換をもたらす
+
+https://github.com/RsyncProject/rsync/commit/839dbff2aaf0277471e1986a3cd0f869e0bdda24
+
 ## 使いそうなオプション一覧
 
 ```
