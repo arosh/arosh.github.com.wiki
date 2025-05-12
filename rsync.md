@@ -1,7 +1,7 @@
 ## まとめ
 
 ```
-rsync -rlpt --safe-links --delete --modify-window=-1 --compress --compress-choice=zstd --stats --human-readable
+rsync -rlpt --safe-links --delete --modify-window=-1 --compress --compress-choice=zstd -P --stats --human-readable
 ```
 
 ## 末尾のスラッシュの意味
