@@ -102,6 +102,8 @@ https://github.com/RsyncProject/rsync/commit/839dbff2aaf0277471e1986a3cd0f869e0b
 --open-noatime           avoid changing the atime on opened files
 --crtimes, -N            preserve create times (newness)
 
+--preallocate            allocate dest files before writing
+--whole-file, -W         copy files whole (w/o delta-xfer algorithm)
 --dry-run, -n            perform a trial run with no changes made
 
 --del                    an alias for --delete-during
