@@ -10,7 +10,7 @@ https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.29/#containerpo
 * containerPort
 * protocol (TCP, UDP, SCTP. defaults to TCP)
 
-name は Service から名前で参照できる用途で利用される。ここでポートを指定しなくても expose されているので極論を言えば指定しなくても動かすことはできる ("Not specifying a port here DOES NOT prevent that port from being exposed.")。
+name は Service から名前で参照できる用途で利用される。ここでポートを指定しなくても外には公開されている（ファイアウォールの許可ポートを指定しているわけではない）。よって極端な話、何も指定しなくても動かすことはできる ("Not specifying a port here DOES NOT prevent that port from being exposed.")。
 
 ## Service の .spec.ports
 
