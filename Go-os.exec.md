@@ -38,7 +38,7 @@ stdout と stderr を混ぜてキャプチャする。これが便利な状況�
 
 ハマりどころとしては
 
-- `StdinPipe()` を使うときは書き終えた時に `.Close()` してやらないといけない
-- `StdoutPipe()`, `StderrPipe()` を使うときは `.Run()` や `.Wait()` する前に出力を読み切る必要がある
+- [StdinPipe()](https://pkg.go.dev/os/exec#Cmd.StdinPipe) を使うときは書き終えた時に `.Close()` してやらないといけない (if the command being run will not exit until standard input is closed, the caller must close the pipe)
+- `StdoutPipe()`, `StderrPipe()` を使うときは `.Close()` する必要はない。その代わり `.Run()` や `.Wait()` する前に出力を読み切る必要がある
 
 https://hackmysql.com/post/reading-os-exec-cmd-output-without-race-conditions/
