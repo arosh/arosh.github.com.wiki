@@ -39,6 +39,7 @@ stdout と stderr を混ぜてキャプチャする。これが便利な状況�
 ハマりどころとしては
 
 - [StdinPipe()](https://pkg.go.dev/os/exec#Cmd.StdinPipe) を使うときは書き終えた時に `.Close()` してやらないといけない (if the command being run will not exit until standard input is closed, the caller must close the pipe)
-- `StdoutPipe()`, `StderrPipe()` を使うときは `.Close()` する必要はない。その代わり `.Run()` や `.Wait()` する前に出力を読み切る必要がある。よって `StdoutPipe()`, `StderrPipe()` したあと `Cmd.Run()` していたら何かの間違いである。多くの場合 `Cmd.Start()` する、読み出し側の処理が完了するのを待つ、 `Cmd.Wait()` する、という流れになるはず
+- `StdoutPipe()`, `StderrPipe()` を使うときは `.Close()` する必要はない。その代わり `.Run()` や `.Wait()` する前に出力を読み切る必要がある。よって、 `StdoutPipe()`, `StderrPipe()` したあと `Cmd.Run()` していたら何かの間違いである。多くの場合 `Cmd.Start()` する、読み出し側の処理が完了するのを待つ、 `Cmd.Wait()` する、という流れになるはず。 `cmd1.Start()`, `cmd2.Start()`, `cmd1.Wait()`, `cmd2.Wait()` でもよい
 
-https://hackmysql.com/post/reading-os-exec-cmd-output-without-race-conditions/
+* https://hackmysql.com/post/reading-os-exec-cmd-output-without-race-conditions/
+* https://github.com/mattn/go-pipeline/blob/32d779b32768279a50d2312b513e498ed71885b4/pipeline.go
