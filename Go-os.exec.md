@@ -43,3 +43,5 @@ stdout と stderr を混ぜてキャプチャする。これが便利な状況�
 
 * https://hackmysql.com/post/reading-os-exec-cmd-output-without-race-conditions/
 * https://github.com/mattn/go-pipeline/blob/32d779b32768279a50d2312b513e498ed71885b4/pipeline.go
+
+余談だが `os.Pipe` と `io.Pipe` の違いを実感できるのがおもしろいところである。別のプロセスと通信できなければいけないのでファイルディスクリプタとして作られる `os.Pipe` である必要がある。
