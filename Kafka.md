@@ -17,3 +17,7 @@ p.183 kafka-topics.sh には --under-replicated-partitions や --unavailable-par
 p.210 UnderReplicatedPartitions は通常安定しているはず。ブローカーが壊れれば 0 より大きくなることはあるが、低い値で安定するはず。不安定なら、特定の Broker が in-sync になったりならなかったりしている可能性がある。
 
 p.212 パーティション数、リーダーパーティション数、入出力バイトレート、入出力メッセージレートは Broker 間でバランスがとれていることが望ましい。
+
+p.220 オフラインのパーティション数 (OfflinePartitionsCount) は Broker が全て停止していたり、リーダーになれる in-sync レプリカがいない状態。緊急対応が必要
+
+p.236 Consumer group の遅延のモニタリングは [Burrow](https://github.com/linkedin/Burrow) というツールが紹介されているが、現代ではどうなんだろう…
