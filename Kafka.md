@@ -21,3 +21,25 @@ p.212 パーティション数、リーダーパーティション数、入出�
 p.220 オフラインのパーティション数 (OfflinePartitionsCount) は Broker が全て停止していたり、リーダーになれる in-sync レプリカがいない状態。緊急対応が必要
 
 p.236 Consumer group の遅延のモニタリングは [Burrow](https://github.com/linkedin/Burrow) というツールが紹介されているが、現代ではどうなんだろう…
+
+## ストリーム処理におけるウィンドウの種類
+
+### Tumbling Window
+
+ウィンドウ同士が重ならない。「日時」や「1時間ごと」などの集計に使う
+
+### Hopping Window, Sliding Window
+
+製品によって用語が異なるのでよく確認したほうがよい。以下の2種類ある
+
+1. ウィンドウの幅は固定で、ウィンドウが前進していく幅も固定。「1分毎に、過去5分間の平均分間アクセス数」
+2. ウィンドウの幅は固定で、イベントが到着する度にウィンドウを作成する「過去5分間の平均分間アクセス数」
+
+マイクロソフトは前者を Hopping Window、後者を Sliding Window と呼んでいる。
+
+- https://learn.microsoft.com/ja-jp/stream-analytics-query/hopping-window-azure-stream-analytics
+- https://learn.microsoft.com/ja-jp/stream-analytics-query/sliding-window-azure-stream-analytics
+
+Google Cloud Dataflow は前者を Hopping Window と呼んでいる。後者の機能は無い。Apache Beam は前者を Sliding Window と呼んでいる。
+
+- https://docs.cloud.google.com/dataflow/docs/concepts/streaming-pipelines?hl=ja
