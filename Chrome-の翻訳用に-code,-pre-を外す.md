@@ -1,5 +1,5 @@
 ```
-document.querySelectorAll('code').forEach(el => {
+document.querySelectorAll('code:not(.hljs)').forEach(el => {
     // <code>タグの直前に中身のテキスト（または子要素）を挿入
     while (el.firstChild) {
         el.parentNode.insertBefore(el.firstChild, el);
